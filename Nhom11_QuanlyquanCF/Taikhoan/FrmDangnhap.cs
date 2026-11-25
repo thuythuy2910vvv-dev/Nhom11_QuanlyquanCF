@@ -8,11 +8,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Nhom11_QuanlyquanCF
+namespace Nhom11_QuanlyquanCF.Taikhoan
 {
-    public partial class Form1 : Form
+    public partial class FrmDangnhap : Form
     {
-        public Form1()
+        public FrmDangnhap()
         {
             InitializeComponent();
         }
