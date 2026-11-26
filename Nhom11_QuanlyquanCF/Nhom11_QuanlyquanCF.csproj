@@ -76,5 +76,19 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="_BLL\" />
+    <Folder Include="_DAL\" />
+    <Folder Include="_FORMS\DanhMuc\" />
+    <Folder Include="_FORMS\GoiMon\" />
+    <Folder Include="_FORMS\Kho\" />
+    <Folder Include="_FORMS\TaiKhoan\" />
+    <Folder Include="_FORMS\ThongKe\" />
+    <Folder Include="_HELPERS\" />
+    <Folder Include="_MODELS\" />
+    <Folder Include="_PROPERTIES\" />
+    <Folder Include="_RESOURCE\_ICON\" />
+    <Folder Include="_RESOURCE\_IMG\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
