@@ -47,6 +47,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Quanlydouong\FrmDouong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Quanlydouong\FrmDouong.Designer.cs">
+      <DependentUpon>FrmDouong.cs</DependentUpon>
+    </Compile>
     <Compile Include="Taikhoan\FrmDangnhap.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -61,6 +67,9 @@
     <Compile Include="_Form\Quanlyban\FrmQLBan.Designer.cs">
       <DependentUpon>FrmQLBan.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Quanlydouong\FrmDouong.resx">
+      <DependentUpon>FrmDouong.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Taikhoan\FrmDangnhap.resx">
       <DependentUpon>FrmDangnhap.cs</DependentUpon>
     </EmbeddedResource>
