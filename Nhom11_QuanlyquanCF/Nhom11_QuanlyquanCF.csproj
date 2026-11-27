@@ -67,6 +67,12 @@
     <Compile Include="_Form\Quanlyban\FrmQLBan.Designer.cs">
       <DependentUpon>FrmQLBan.cs</DependentUpon>
     </Compile>
+    <Compile Include="_Form\QuanlyTK\FrmQuanlyTK.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_Form\QuanlyTK\FrmQuanlyTK.Designer.cs">
+      <DependentUpon>FrmQuanlyTK.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="Quanlydouong\FrmDouong.resx">
       <DependentUpon>FrmDouong.cs</DependentUpon>
     </EmbeddedResource>
@@ -80,6 +86,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="_Form\Quanlyban\FrmQLBan.resx">
       <DependentUpon>FrmQLBan.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="_Form\QuanlyTK\FrmQuanlyTK.resx">
+      <DependentUpon>FrmQuanlyTK.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
