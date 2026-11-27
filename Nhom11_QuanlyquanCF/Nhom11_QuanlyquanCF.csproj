@@ -53,6 +53,12 @@
     <Compile Include="Quanlydouong\FrmDouong.Designer.cs">
       <DependentUpon>FrmDouong.cs</DependentUpon>
     </Compile>
+    <Compile Include="Quanlydouong\FrmNhomdouong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Quanlydouong\FrmNhomdouong.Designer.cs">
+      <DependentUpon>FrmNhomdouong.cs</DependentUpon>
+    </Compile>
     <Compile Include="Taikhoan\FrmDangnhap.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -67,8 +73,17 @@
     <Compile Include="_Form\Quanlyban\FrmQLBan.Designer.cs">
       <DependentUpon>FrmQLBan.cs</DependentUpon>
     </Compile>
+    <Compile Include="_Form\QuanlyTK\FrmQuanlyTK.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_Form\QuanlyTK\FrmQuanlyTK.Designer.cs">
+      <DependentUpon>FrmQuanlyTK.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="Quanlydouong\FrmDouong.resx">
       <DependentUpon>FrmDouong.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Quanlydouong\FrmNhomdouong.resx">
+      <DependentUpon>FrmNhomdouong.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Taikhoan\FrmDangnhap.resx">
       <DependentUpon>FrmDangnhap.cs</DependentUpon>
@@ -80,6 +95,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="_Form\Quanlyban\FrmQLBan.resx">
       <DependentUpon>FrmQLBan.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="_Form\QuanlyTK\FrmQuanlyTK.resx">
+      <DependentUpon>FrmQuanlyTK.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
