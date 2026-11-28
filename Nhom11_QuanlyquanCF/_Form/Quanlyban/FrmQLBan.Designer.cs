@@ -29,36 +29,37 @@
         private void InitializeComponent()
         {
             this.pnlSideBar = new System.Windows.Forms.Panel();
-            this.btnTrangchu = new System.Windows.Forms.Button();
-            this.btnQuanlyban = new System.Windows.Forms.Button();
-            this.btnGoimon = new System.Windows.Forms.Button();
-            this.btnThucdon = new System.Windows.Forms.Button();
-            this.btnHD = new System.Windows.Forms.Button();
-            this.btnNhanvien = new System.Windows.Forms.Button();
-            this.btnThongke = new System.Windows.Forms.Button();
             this.btnCaidat = new System.Windows.Forms.Button();
+            this.btnThongke = new System.Windows.Forms.Button();
+            this.btnNhanvien = new System.Windows.Forms.Button();
+            this.btnHD = new System.Windows.Forms.Button();
+            this.btnThucdon = new System.Windows.Forms.Button();
+            this.btnGoimon = new System.Windows.Forms.Button();
+            this.btnQuanlyban = new System.Windows.Forms.Button();
+            this.btnTrangchu = new System.Windows.Forms.Button();
             this.pnlHeader = new System.Windows.Forms.Panel();
-            this.lblTieude = new System.Windows.Forms.Label();
-            this.lblMota = new System.Windows.Forms.Label();
-            this.lblTenNV = new System.Windows.Forms.Label();
-            this.pctAvatar = new System.Windows.Forms.PictureBox();
             this.btnThongbao = new System.Windows.Forms.Button();
+            this.pctAvatar = new System.Windows.Forms.PictureBox();
+            this.lblTenNV = new System.Windows.Forms.Label();
+            this.lblMota = new System.Windows.Forms.Label();
+            this.lblTieude = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
+            this.btnB6 = new System.Windows.Forms.Button();
+            this.btnB2 = new System.Windows.Forms.Button();
+            this.btnB3 = new System.Windows.Forms.Button();
+            this.btnB4 = new System.Windows.Forms.Button();
+            this.btnB5 = new System.Windows.Forms.Button();
+            this.btnB7 = new System.Windows.Forms.Button();
+            this.btnB10 = new System.Windows.Forms.Button();
+            this.btnB9 = new System.Windows.Forms.Button();
+            this.btnB8 = new System.Windows.Forms.Button();
+            this.btnB1 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            this.button5 = new System.Windows.Forms.Button();
-            this.button9 = new System.Windows.Forms.Button();
-            this.button10 = new System.Windows.Forms.Button();
-            this.button11 = new System.Windows.Forms.Button();
-            this.button12 = new System.Windows.Forms.Button();
-            this.button13 = new System.Windows.Forms.Button();
-            this.button14 = new System.Windows.Forms.Button();
-            this.button15 = new System.Windows.Forms.Button();
-            this.button16 = new System.Windows.Forms.Button();
+            this.button2 = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
+            this.label1 = new System.Windows.Forms.Label();
+            this.btnDongban = new System.Windows.Forms.Button();
             this.pnlSideBar.SuspendLayout();
             this.pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pctAvatar)).BeginInit();
@@ -83,86 +84,18 @@
             this.pnlSideBar.Size = new System.Drawing.Size(180, 653);
             this.pnlSideBar.TabIndex = 0;
             // 
-            // btnTrangchu
+            // btnCaidat
             // 
-            this.btnTrangchu.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.btnTrangchu.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnTrangchu.FlatAppearance.BorderSize = 0;
-            this.btnTrangchu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTrangchu.ForeColor = System.Drawing.Color.White;
-            this.btnTrangchu.Location = new System.Drawing.Point(0, 106);
-            this.btnTrangchu.Name = "btnTrangchu";
-            this.btnTrangchu.Size = new System.Drawing.Size(180, 48);
-            this.btnTrangchu.TabIndex = 0;
-            this.btnTrangchu.Text = "\t🏠 Trang chủ";
-            this.btnTrangchu.UseVisualStyleBackColor = true;
-            // 
-            // btnQuanlyban
-            // 
-            this.btnQuanlyban.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnQuanlyban.FlatAppearance.BorderSize = 0;
-            this.btnQuanlyban.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnQuanlyban.ForeColor = System.Drawing.Color.White;
-            this.btnQuanlyban.Location = new System.Drawing.Point(0, 149);
-            this.btnQuanlyban.Name = "btnQuanlyban";
-            this.btnQuanlyban.Size = new System.Drawing.Size(180, 48);
-            this.btnQuanlyban.TabIndex = 1;
-            this.btnQuanlyban.Text = "☕ Quản lý bàn";
-            this.btnQuanlyban.UseVisualStyleBackColor = true;
-            this.btnQuanlyban.Click += new System.EventHandler(this.btnQuanlyban_Click);
-            // 
-            // btnGoimon
-            // 
-            this.btnGoimon.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnGoimon.FlatAppearance.BorderSize = 0;
-            this.btnGoimon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnGoimon.ForeColor = System.Drawing.Color.White;
-            this.btnGoimon.Location = new System.Drawing.Point(-3, 198);
-            this.btnGoimon.Name = "btnGoimon";
-            this.btnGoimon.Size = new System.Drawing.Size(180, 48);
-            this.btnGoimon.TabIndex = 2;
-            this.btnGoimon.Text = "☕ Gọi món";
-            this.btnGoimon.UseVisualStyleBackColor = true;
-            this.btnGoimon.Click += new System.EventHandler(this.btnGoimon_Click);
-            // 
-            // btnThucdon
-            // 
-            this.btnThucdon.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnThucdon.FlatAppearance.BorderSize = 0;
-            this.btnThucdon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnThucdon.ForeColor = System.Drawing.Color.White;
-            this.btnThucdon.Location = new System.Drawing.Point(0, 247);
-            this.btnThucdon.Name = "btnThucdon";
-            this.btnThucdon.Size = new System.Drawing.Size(180, 48);
-            this.btnThucdon.TabIndex = 3;
-            this.btnThucdon.Text = "☷ Thực đơn";
-            this.btnThucdon.UseVisualStyleBackColor = true;
-            // 
-            // btnHD
-            // 
-            this.btnHD.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnHD.FlatAppearance.BorderSize = 0;
-            this.btnHD.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnHD.ForeColor = System.Drawing.Color.White;
-            this.btnHD.Location = new System.Drawing.Point(0, 296);
-            this.btnHD.Name = "btnHD";
-            this.btnHD.Size = new System.Drawing.Size(180, 48);
-            this.btnHD.TabIndex = 4;
-            this.btnHD.Text = "▤ Hóa đơn\n";
-            this.btnHD.UseVisualStyleBackColor = true;
-            // 
-            // btnNhanvien
-            // 
-            this.btnNhanvien.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnNhanvien.FlatAppearance.BorderSize = 0;
-            this.btnNhanvien.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnNhanvien.ForeColor = System.Drawing.Color.White;
-            this.btnNhanvien.Location = new System.Drawing.Point(0, 345);
-            this.btnNhanvien.Name = "btnNhanvien";
-            this.btnNhanvien.Size = new System.Drawing.Size(180, 48);
-            this.btnNhanvien.TabIndex = 5;
-            this.btnNhanvien.Text = "♙ Nhân viên\n";
-            this.btnNhanvien.UseVisualStyleBackColor = true;
+            this.btnCaidat.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCaidat.FlatAppearance.BorderSize = 0;
+            this.btnCaidat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCaidat.ForeColor = System.Drawing.Color.White;
+            this.btnCaidat.Location = new System.Drawing.Point(0, 443);
+            this.btnCaidat.Name = "btnCaidat";
+            this.btnCaidat.Size = new System.Drawing.Size(180, 48);
+            this.btnCaidat.TabIndex = 7;
+            this.btnCaidat.Text = "⚙ Cài đặt";
+            this.btnCaidat.UseVisualStyleBackColor = true;
             // 
             // btnThongke
             // 
@@ -178,18 +111,86 @@
             this.btnThongke.UseVisualStyleBackColor = true;
             this.btnThongke.Click += new System.EventHandler(this.button7_Click);
             // 
-            // btnCaidat
+            // btnNhanvien
             // 
-            this.btnCaidat.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnCaidat.FlatAppearance.BorderSize = 0;
-            this.btnCaidat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCaidat.ForeColor = System.Drawing.Color.White;
-            this.btnCaidat.Location = new System.Drawing.Point(0, 443);
-            this.btnCaidat.Name = "btnCaidat";
-            this.btnCaidat.Size = new System.Drawing.Size(180, 48);
-            this.btnCaidat.TabIndex = 7;
-            this.btnCaidat.Text = "⚙ Cài đặt";
-            this.btnCaidat.UseVisualStyleBackColor = true;
+            this.btnNhanvien.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnNhanvien.FlatAppearance.BorderSize = 0;
+            this.btnNhanvien.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnNhanvien.ForeColor = System.Drawing.Color.White;
+            this.btnNhanvien.Location = new System.Drawing.Point(0, 345);
+            this.btnNhanvien.Name = "btnNhanvien";
+            this.btnNhanvien.Size = new System.Drawing.Size(180, 48);
+            this.btnNhanvien.TabIndex = 5;
+            this.btnNhanvien.Text = "♙ Nhân viên\n";
+            this.btnNhanvien.UseVisualStyleBackColor = true;
+            // 
+            // btnHD
+            // 
+            this.btnHD.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnHD.FlatAppearance.BorderSize = 0;
+            this.btnHD.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHD.ForeColor = System.Drawing.Color.White;
+            this.btnHD.Location = new System.Drawing.Point(0, 296);
+            this.btnHD.Name = "btnHD";
+            this.btnHD.Size = new System.Drawing.Size(180, 48);
+            this.btnHD.TabIndex = 4;
+            this.btnHD.Text = "▤ Hóa đơn\n";
+            this.btnHD.UseVisualStyleBackColor = true;
+            // 
+            // btnThucdon
+            // 
+            this.btnThucdon.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnThucdon.FlatAppearance.BorderSize = 0;
+            this.btnThucdon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnThucdon.ForeColor = System.Drawing.Color.White;
+            this.btnThucdon.Location = new System.Drawing.Point(0, 247);
+            this.btnThucdon.Name = "btnThucdon";
+            this.btnThucdon.Size = new System.Drawing.Size(180, 48);
+            this.btnThucdon.TabIndex = 3;
+            this.btnThucdon.Text = "☷ Thực đơn";
+            this.btnThucdon.UseVisualStyleBackColor = true;
+            // 
+            // btnGoimon
+            // 
+            this.btnGoimon.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnGoimon.FlatAppearance.BorderSize = 0;
+            this.btnGoimon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnGoimon.ForeColor = System.Drawing.Color.White;
+            this.btnGoimon.Location = new System.Drawing.Point(-3, 198);
+            this.btnGoimon.Name = "btnGoimon";
+            this.btnGoimon.Size = new System.Drawing.Size(180, 48);
+            this.btnGoimon.TabIndex = 2;
+            this.btnGoimon.Text = "☕ Gọi món";
+            this.btnGoimon.UseVisualStyleBackColor = true;
+            this.btnGoimon.Click += new System.EventHandler(this.btnGoimon_Click);
+            // 
+            // btnQuanlyban
+            // 
+            this.btnQuanlyban.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnQuanlyban.FlatAppearance.BorderSize = 0;
+            this.btnQuanlyban.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnQuanlyban.ForeColor = System.Drawing.Color.White;
+            this.btnQuanlyban.Location = new System.Drawing.Point(0, 149);
+            this.btnQuanlyban.Name = "btnQuanlyban";
+            this.btnQuanlyban.Size = new System.Drawing.Size(180, 48);
+            this.btnQuanlyban.TabIndex = 1;
+            this.btnQuanlyban.Text = "☕ Quản lý bàn";
+            this.btnQuanlyban.UseVisualStyleBackColor = true;
+            this.btnQuanlyban.Click += new System.EventHandler(this.btnQuanlyban_Click);
+            // 
+            // btnTrangchu
+            // 
+            this.btnTrangchu.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.btnTrangchu.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTrangchu.FlatAppearance.BorderSize = 0;
+            this.btnTrangchu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTrangchu.ForeColor = System.Drawing.Color.White;
+            this.btnTrangchu.Location = new System.Drawing.Point(0, 106);
+            this.btnTrangchu.Name = "btnTrangchu";
+            this.btnTrangchu.Size = new System.Drawing.Size(180, 48);
+            this.btnTrangchu.TabIndex = 0;
+            this.btnTrangchu.Text = "\t🏠 Trang chủ";
+            this.btnTrangchu.UseVisualStyleBackColor = true;
             // 
             // pnlHeader
             // 
@@ -205,16 +206,31 @@
             this.pnlHeader.Size = new System.Drawing.Size(1002, 77);
             this.pnlHeader.TabIndex = 1;
             // 
-            // lblTieude
+            // btnThongbao
             // 
-            this.lblTieude.AutoSize = true;
-            this.lblTieude.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTieude.ForeColor = System.Drawing.Color.White;
-            this.lblTieude.Location = new System.Drawing.Point(6, 5);
-            this.lblTieude.Name = "lblTieude";
-            this.lblTieude.Size = new System.Drawing.Size(220, 41);
-            this.lblTieude.TabIndex = 0;
-            this.lblTieude.Text = "QUẢN LÝ BÀN";
+            this.btnThongbao.Location = new System.Drawing.Point(676, 27);
+            this.btnThongbao.Name = "btnThongbao";
+            this.btnThongbao.Size = new System.Drawing.Size(88, 25);
+            this.btnThongbao.TabIndex = 4;
+            this.btnThongbao.Text = "Thông báo";
+            this.btnThongbao.UseVisualStyleBackColor = true;
+            // 
+            // pctAvatar
+            // 
+            this.pctAvatar.Location = new System.Drawing.Point(812, 12);
+            this.pctAvatar.Name = "pctAvatar";
+            this.pctAvatar.Size = new System.Drawing.Size(81, 51);
+            this.pctAvatar.TabIndex = 3;
+            this.pctAvatar.TabStop = false;
+            // 
+            // lblTenNV
+            // 
+            this.lblTenNV.AutoSize = true;
+            this.lblTenNV.Location = new System.Drawing.Point(927, 30);
+            this.lblTenNV.Name = "lblTenNV";
+            this.lblTenNV.Size = new System.Drawing.Size(34, 19);
+            this.lblTenNV.TabIndex = 2;
+            this.lblTenNV.Text = "Tên";
             // 
             // lblMota
             // 
@@ -226,31 +242,16 @@
             this.lblMota.TabIndex = 1;
             this.lblMota.Text = "Theo dõi trạng thái bàn và quản lý đặt bàn nhanh chóng, chính xác";
             // 
-            // lblTenNV
+            // lblTieude
             // 
-            this.lblTenNV.AutoSize = true;
-            this.lblTenNV.Location = new System.Drawing.Point(927, 30);
-            this.lblTenNV.Name = "lblTenNV";
-            this.lblTenNV.Size = new System.Drawing.Size(34, 19);
-            this.lblTenNV.TabIndex = 2;
-            this.lblTenNV.Text = "Tên";
-            // 
-            // pctAvatar
-            // 
-            this.pctAvatar.Location = new System.Drawing.Point(812, 12);
-            this.pctAvatar.Name = "pctAvatar";
-            this.pctAvatar.Size = new System.Drawing.Size(81, 51);
-            this.pctAvatar.TabIndex = 3;
-            this.pctAvatar.TabStop = false;
-            // 
-            // btnThongbao
-            // 
-            this.btnThongbao.Location = new System.Drawing.Point(676, 27);
-            this.btnThongbao.Name = "btnThongbao";
-            this.btnThongbao.Size = new System.Drawing.Size(88, 25);
-            this.btnThongbao.TabIndex = 4;
-            this.btnThongbao.Text = "Thông báo";
-            this.btnThongbao.UseVisualStyleBackColor = true;
+            this.lblTieude.AutoSize = true;
+            this.lblTieude.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTieude.ForeColor = System.Drawing.Color.White;
+            this.lblTieude.Location = new System.Drawing.Point(6, 5);
+            this.lblTieude.Name = "lblTieude";
+            this.lblTieude.Size = new System.Drawing.Size(220, 41);
+            this.lblTieude.TabIndex = 0;
+            this.lblTieude.Text = "QUẢN LÝ BÀN";
             // 
             // panel1
             // 
@@ -261,16 +262,17 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.button16);
-            this.panel2.Controls.Add(this.button15);
-            this.panel2.Controls.Add(this.button14);
-            this.panel2.Controls.Add(this.button13);
-            this.panel2.Controls.Add(this.button12);
-            this.panel2.Controls.Add(this.button11);
-            this.panel2.Controls.Add(this.button10);
-            this.panel2.Controls.Add(this.button9);
-            this.panel2.Controls.Add(this.button5);
-            this.panel2.Controls.Add(this.button4);
+            this.panel2.Controls.Add(this.btnDongban);
+            this.panel2.Controls.Add(this.btnB6);
+            this.panel2.Controls.Add(this.btnB2);
+            this.panel2.Controls.Add(this.btnB3);
+            this.panel2.Controls.Add(this.btnB4);
+            this.panel2.Controls.Add(this.btnB5);
+            this.panel2.Controls.Add(this.btnB7);
+            this.panel2.Controls.Add(this.btnB10);
+            this.panel2.Controls.Add(this.btnB9);
+            this.panel2.Controls.Add(this.btnB8);
+            this.panel2.Controls.Add(this.btnB1);
             this.panel2.Controls.Add(this.button3);
             this.panel2.Controls.Add(this.button2);
             this.panel2.Controls.Add(this.button1);
@@ -279,6 +281,163 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(1002, 455);
             this.panel2.TabIndex = 3;
+            // 
+            // btnB6
+            // 
+            this.btnB6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
+            this.btnB6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB6.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnB6.ForeColor = System.Drawing.Color.Black;
+            this.btnB6.Location = new System.Drawing.Point(55, 245);
+            this.btnB6.Name = "btnB6";
+            this.btnB6.Size = new System.Drawing.Size(150, 100);
+            this.btnB6.TabIndex = 16;
+            this.btnB6.Text = "B06";
+            this.btnB6.UseVisualStyleBackColor = false;
+            // 
+            // btnB2
+            // 
+            this.btnB2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
+            this.btnB2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB2.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnB2.ForeColor = System.Drawing.Color.Black;
+            this.btnB2.Location = new System.Drawing.Point(251, 94);
+            this.btnB2.Name = "btnB2";
+            this.btnB2.Size = new System.Drawing.Size(150, 100);
+            this.btnB2.TabIndex = 15;
+            this.btnB2.Text = "B02";
+            this.btnB2.UseVisualStyleBackColor = false;
+            // 
+            // btnB3
+            // 
+            this.btnB3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
+            this.btnB3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB3.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnB3.ForeColor = System.Drawing.Color.Black;
+            this.btnB3.Location = new System.Drawing.Point(438, 94);
+            this.btnB3.Name = "btnB3";
+            this.btnB3.Size = new System.Drawing.Size(150, 100);
+            this.btnB3.TabIndex = 14;
+            this.btnB3.Text = "B03";
+            this.btnB3.UseVisualStyleBackColor = false;
+            // 
+            // btnB4
+            // 
+            this.btnB4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
+            this.btnB4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB4.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnB4.ForeColor = System.Drawing.Color.Black;
+            this.btnB4.Location = new System.Drawing.Point(625, 94);
+            this.btnB4.Name = "btnB4";
+            this.btnB4.Size = new System.Drawing.Size(150, 100);
+            this.btnB4.TabIndex = 13;
+            this.btnB4.Text = "B04";
+            this.btnB4.UseVisualStyleBackColor = false;
+            // 
+            // btnB5
+            // 
+            this.btnB5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
+            this.btnB5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB5.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnB5.ForeColor = System.Drawing.Color.Black;
+            this.btnB5.Location = new System.Drawing.Point(812, 94);
+            this.btnB5.Name = "btnB5";
+            this.btnB5.Size = new System.Drawing.Size(150, 100);
+            this.btnB5.TabIndex = 12;
+            this.btnB5.Text = "B05";
+            this.btnB5.UseVisualStyleBackColor = false;
+            // 
+            // btnB7
+            // 
+            this.btnB7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
+            this.btnB7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB7.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnB7.ForeColor = System.Drawing.Color.Black;
+            this.btnB7.Location = new System.Drawing.Point(251, 245);
+            this.btnB7.Name = "btnB7";
+            this.btnB7.Size = new System.Drawing.Size(150, 100);
+            this.btnB7.TabIndex = 11;
+            this.btnB7.Text = "B07";
+            this.btnB7.UseVisualStyleBackColor = false;
+            // 
+            // btnB10
+            // 
+            this.btnB10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
+            this.btnB10.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB10.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnB10.ForeColor = System.Drawing.Color.Black;
+            this.btnB10.Location = new System.Drawing.Point(812, 245);
+            this.btnB10.Name = "btnB10";
+            this.btnB10.Size = new System.Drawing.Size(150, 100);
+            this.btnB10.TabIndex = 10;
+            this.btnB10.Text = "B10";
+            this.btnB10.UseVisualStyleBackColor = false;
+            // 
+            // btnB9
+            // 
+            this.btnB9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
+            this.btnB9.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB9.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnB9.ForeColor = System.Drawing.Color.Black;
+            this.btnB9.Location = new System.Drawing.Point(625, 245);
+            this.btnB9.Name = "btnB9";
+            this.btnB9.Size = new System.Drawing.Size(150, 100);
+            this.btnB9.TabIndex = 9;
+            this.btnB9.Text = "B09";
+            this.btnB9.UseVisualStyleBackColor = false;
+            // 
+            // btnB8
+            // 
+            this.btnB8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
+            this.btnB8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB8.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnB8.ForeColor = System.Drawing.Color.Black;
+            this.btnB8.Location = new System.Drawing.Point(438, 245);
+            this.btnB8.Name = "btnB8";
+            this.btnB8.Size = new System.Drawing.Size(150, 100);
+            this.btnB8.TabIndex = 5;
+            this.btnB8.Text = "B08";
+            this.btnB8.UseVisualStyleBackColor = false;
+            // 
+            // btnB1
+            // 
+            this.btnB1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
+            this.btnB1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB1.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnB1.ForeColor = System.Drawing.Color.Black;
+            this.btnB1.Location = new System.Drawing.Point(55, 94);
+            this.btnB1.Name = "btnB1";
+            this.btnB1.Size = new System.Drawing.Size(150, 100);
+            this.btnB1.TabIndex = 4;
+            this.btnB1.Text = "B01";
+            this.btnB1.UseVisualStyleBackColor = false;
+            // 
+            // button3
+            // 
+            this.button3.Location = new System.Drawing.Point(707, 18);
+            this.button3.Name = "button3";
+            this.button3.Size = new System.Drawing.Size(140, 38);
+            this.button3.TabIndex = 3;
+            this.button3.Text = "Tất cả";
+            this.button3.UseVisualStyleBackColor = true;
+            // 
+            // button2
+            // 
+            this.button2.Location = new System.Drawing.Point(557, 18);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(140, 38);
+            this.button2.TabIndex = 2;
+            this.button2.Text = "Tầng 2";
+            this.button2.UseVisualStyleBackColor = true;
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(407, 18);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(140, 38);
+            this.button1.TabIndex = 1;
+            this.button1.Text = "Tầng 1";
+            this.button1.UseVisualStyleBackColor = true;
             // 
             // label1
             // 
@@ -290,162 +449,15 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Sơ đồ bàn";
             // 
-            // button1
+            // btnDongban
             // 
-            this.button1.Location = new System.Drawing.Point(407, 18);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(140, 38);
-            this.button1.TabIndex = 1;
-            this.button1.Text = "Tầng 1";
-            this.button1.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            this.button2.Location = new System.Drawing.Point(557, 18);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(140, 38);
-            this.button2.TabIndex = 2;
-            this.button2.Text = "Tầng 2";
-            this.button2.UseVisualStyleBackColor = true;
-            // 
-            // button3
-            // 
-            this.button3.Location = new System.Drawing.Point(707, 18);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(140, 38);
-            this.button3.TabIndex = 3;
-            this.button3.Text = "Tất cả";
-            this.button3.UseVisualStyleBackColor = true;
-            // 
-            // button4
-            // 
-            this.button4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button4.ForeColor = System.Drawing.Color.Black;
-            this.button4.Location = new System.Drawing.Point(55, 94);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(150, 100);
-            this.button4.TabIndex = 4;
-            this.button4.Text = "B01";
-            this.button4.UseVisualStyleBackColor = false;
-            // 
-            // button5
-            // 
-            this.button5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
-            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button5.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button5.ForeColor = System.Drawing.Color.Black;
-            this.button5.Location = new System.Drawing.Point(438, 245);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(150, 100);
-            this.button5.TabIndex = 5;
-            this.button5.Text = "B08";
-            this.button5.UseVisualStyleBackColor = false;
-            // 
-            // button9
-            // 
-            this.button9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
-            this.button9.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button9.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button9.ForeColor = System.Drawing.Color.Black;
-            this.button9.Location = new System.Drawing.Point(625, 245);
-            this.button9.Name = "button9";
-            this.button9.Size = new System.Drawing.Size(150, 100);
-            this.button9.TabIndex = 9;
-            this.button9.Text = "B09";
-            this.button9.UseVisualStyleBackColor = false;
-            // 
-            // button10
-            // 
-            this.button10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
-            this.button10.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button10.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button10.ForeColor = System.Drawing.Color.Black;
-            this.button10.Location = new System.Drawing.Point(812, 245);
-            this.button10.Name = "button10";
-            this.button10.Size = new System.Drawing.Size(150, 100);
-            this.button10.TabIndex = 10;
-            this.button10.Text = "B10";
-            this.button10.UseVisualStyleBackColor = false;
-            // 
-            // button11
-            // 
-            this.button11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
-            this.button11.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button11.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button11.ForeColor = System.Drawing.Color.Black;
-            this.button11.Location = new System.Drawing.Point(251, 245);
-            this.button11.Name = "button11";
-            this.button11.Size = new System.Drawing.Size(150, 100);
-            this.button11.TabIndex = 11;
-            this.button11.Text = "B07";
-            this.button11.UseVisualStyleBackColor = false;
-            // 
-            // button12
-            // 
-            this.button12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
-            this.button12.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button12.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button12.ForeColor = System.Drawing.Color.Black;
-            this.button12.Location = new System.Drawing.Point(812, 94);
-            this.button12.Name = "button12";
-            this.button12.Size = new System.Drawing.Size(150, 100);
-            this.button12.TabIndex = 12;
-            this.button12.Text = "B05";
-            this.button12.UseVisualStyleBackColor = false;
-            // 
-            // button13
-            // 
-            this.button13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
-            this.button13.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button13.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button13.ForeColor = System.Drawing.Color.Black;
-            this.button13.Location = new System.Drawing.Point(625, 94);
-            this.button13.Name = "button13";
-            this.button13.Size = new System.Drawing.Size(150, 100);
-            this.button13.TabIndex = 13;
-            this.button13.Text = "B04";
-            this.button13.UseVisualStyleBackColor = false;
-            // 
-            // button14
-            // 
-            this.button14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
-            this.button14.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button14.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button14.ForeColor = System.Drawing.Color.Black;
-            this.button14.Location = new System.Drawing.Point(438, 94);
-            this.button14.Name = "button14";
-            this.button14.Size = new System.Drawing.Size(150, 100);
-            this.button14.TabIndex = 14;
-            this.button14.Text = "B03";
-            this.button14.UseVisualStyleBackColor = false;
-            // 
-            // button15
-            // 
-            this.button15.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
-            this.button15.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button15.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button15.ForeColor = System.Drawing.Color.Black;
-            this.button15.Location = new System.Drawing.Point(251, 94);
-            this.button15.Name = "button15";
-            this.button15.Size = new System.Drawing.Size(150, 100);
-            this.button15.TabIndex = 15;
-            this.button15.Text = "B02";
-            this.button15.UseVisualStyleBackColor = false;
-            // 
-            // button16
-            // 
-            this.button16.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
-            this.button16.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button16.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button16.ForeColor = System.Drawing.Color.Black;
-            this.button16.Location = new System.Drawing.Point(55, 245);
-            this.button16.Name = "button16";
-            this.button16.Size = new System.Drawing.Size(150, 100);
-            this.button16.TabIndex = 16;
-            this.button16.Text = "B06";
-            this.button16.UseVisualStyleBackColor = false;
+            this.btnDongban.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDongban.Location = new System.Drawing.Point(811, 400);
+            this.btnDongban.Name = "btnDongban";
+            this.btnDongban.Size = new System.Drawing.Size(150, 52);
+            this.btnDongban.TabIndex = 17;
+            this.btnDongban.Text = "Đóng bàn";
+            this.btnDongban.UseVisualStyleBackColor = true;
             // 
             // FrmQLBan
             // 
@@ -498,15 +510,16 @@
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button button16;
-        private System.Windows.Forms.Button button15;
-        private System.Windows.Forms.Button button14;
-        private System.Windows.Forms.Button button13;
-        private System.Windows.Forms.Button button12;
-        private System.Windows.Forms.Button button11;
-        private System.Windows.Forms.Button button10;
-        private System.Windows.Forms.Button button9;
-        private System.Windows.Forms.Button button5;
-        private System.Windows.Forms.Button button4;
+        private System.Windows.Forms.Button btnB6;
+        private System.Windows.Forms.Button btnB2;
+        private System.Windows.Forms.Button btnB3;
+        private System.Windows.Forms.Button btnB4;
+        private System.Windows.Forms.Button btnB5;
+        private System.Windows.Forms.Button btnB7;
+        private System.Windows.Forms.Button btnB10;
+        private System.Windows.Forms.Button btnB9;
+        private System.Windows.Forms.Button btnB8;
+        private System.Windows.Forms.Button btnB1;
+        private System.Windows.Forms.Button btnDongban;
     }
 }
