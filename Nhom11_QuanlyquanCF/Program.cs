@@ -16,7 +16,7 @@ namespace Nhom11_QuanlyquanCF
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new _Form.Trangchu.FrmTrangchu());
+            Application.Run(new Taikhoan.FrmDangnhap());
         }
     }
 }

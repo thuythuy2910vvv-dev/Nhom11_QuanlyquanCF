@@ -48,6 +48,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Class\Database.cs" />
+    <Compile Include="Class\phanquyen.cs" />
+    <Compile Include="Class\phiendangnhap.cs" />
     <Compile Include="Quanlydouong\FrmDouong.cs">
       <SubType>Form</SubType>
     </Compile>
