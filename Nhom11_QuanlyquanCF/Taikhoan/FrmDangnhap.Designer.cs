@@ -38,9 +38,9 @@
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
             this.pnlLeft.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -71,6 +71,7 @@
             this.chkHienthimk.TabIndex = 7;
             this.chkHienthimk.Text = "Hiển thị mật khẩu";
             this.chkHienthimk.UseVisualStyleBackColor = true;
+            this.chkHienthimk.CheckedChanged += new System.EventHandler(this.chkHienthimk_CheckedChanged);
             // 
             // btnThoat
             // 
@@ -109,6 +110,7 @@
             this.btnDangnhap.TabIndex = 3;
             this.btnDangnhap.Text = "ĐĂNG NHẬP";
             this.btnDangnhap.UseVisualStyleBackColor = false;
+            this.btnDangnhap.Click += new System.EventHandler(this.btnDangnhap_Click);
             // 
             // label3
             // 
@@ -152,17 +154,15 @@
             this.panel1.Size = new System.Drawing.Size(461, 600);
             this.panel1.TabIndex = 1;
             // 
-            // label4
+            // pictureBox1
             // 
-            this.label4.AutoSize = true;
-            this.label4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(121)))), ((int)(((byte)(85)))), ((int)(((byte)(72)))));
-            this.label4.Font = new System.Drawing.Font("Times New Roman", 21.75F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(192)))));
-            this.label4.Location = new System.Drawing.Point(90, 466);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(292, 34);
-            this.label4.TabIndex = 0;
-            this.label4.Text = "Chào mừng bạn trở lại!";
+            this.pictureBox1.Image = global::Nhom11_QuanlyquanCF.Properties.Resources.coffee;
+            this.pictureBox1.Location = new System.Drawing.Point(118, 195);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(236, 232);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 2;
+            this.pictureBox1.TabStop = false;
             // 
             // label5
             // 
@@ -176,15 +176,17 @@
             this.label5.TabIndex = 1;
             this.label5.Text = "QUẢN LÝ QUÁN CÀ PHÊ";
             // 
-            // pictureBox1
+            // label4
             // 
-            this.pictureBox1.Image = global::Nhom11_QuanlyquanCF.Properties.Resources.coffee;
-            this.pictureBox1.Location = new System.Drawing.Point(118, 195);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(236, 232);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 2;
-            this.pictureBox1.TabStop = false;
+            this.label4.AutoSize = true;
+            this.label4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(121)))), ((int)(((byte)(85)))), ((int)(((byte)(72)))));
+            this.label4.Font = new System.Drawing.Font("Times New Roman", 21.75F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(192)))));
+            this.label4.Location = new System.Drawing.Point(90, 466);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(292, 34);
+            this.label4.TabIndex = 0;
+            this.label4.Text = "Chào mừng bạn trở lại!";
             // 
             // FrmDangnhap
             // 
