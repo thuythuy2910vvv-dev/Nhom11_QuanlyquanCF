@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
             this.btnThongbao = new System.Windows.Forms.Button();
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.pctAvatar = new System.Windows.Forms.PictureBox();
@@ -309,6 +309,7 @@
             this.cboChonDU.Name = "cboChonDU";
             this.cboChonDU.Size = new System.Drawing.Size(443, 30);
             this.cboChonDU.TabIndex = 8;
+            this.cboChonDU.SelectedIndexChanged += new System.EventHandler(this.cboChonDU_SelectedIndexChanged);
             // 
             // label2
             // 
@@ -330,6 +331,7 @@
             this.btnLammoi.TabIndex = 5;
             this.btnLammoi.Text = "Làm mới";
             this.btnLammoi.UseVisualStyleBackColor = false;
+            this.btnLammoi.Click += new System.EventHandler(this.btnLammoi_Click);
             // 
             // label1
             // 
@@ -395,6 +397,7 @@
             this.btnSuadinhluong.TabIndex = 35;
             this.btnSuadinhluong.Text = "Sửa định lượng";
             this.btnSuadinhluong.UseVisualStyleBackColor = false;
+            this.btnSuadinhluong.Click += new System.EventHandler(this.btnSuadinhluong_Click);
             // 
             // btnThemNL
             // 
@@ -406,6 +409,7 @@
             this.btnThemNL.TabIndex = 34;
             this.btnThemNL.Text = "Thêm nguyên liệu";
             this.btnThemNL.UseVisualStyleBackColor = false;
+            this.btnThemNL.Click += new System.EventHandler(this.btnThemNL_Click);
             // 
             // btnLuu
             // 
@@ -417,20 +421,21 @@
             this.btnLuu.TabIndex = 39;
             this.btnLuu.Text = "Lưu";
             this.btnLuu.UseVisualStyleBackColor = false;
+            this.btnLuu.Click += new System.EventHandler(this.btnLuu_Click);
             // 
             // dgvCongthuc
             // 
             this.dgvCongthuc.AllowUserToAddRows = false;
             this.dgvCongthuc.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvCongthuc.BackgroundColor = System.Drawing.Color.White;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(118)))), ((int)(((byte)(94)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvCongthuc.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(118)))), ((int)(((byte)(94)))));
+            dataGridViewCellStyle13.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle13.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle13.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle13.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvCongthuc.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle13;
             this.dgvCongthuc.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvCongthuc.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colSTT,
@@ -438,14 +443,14 @@
             this.colTenNL,
             this.colĐinhLuong,
             this.colĐVT});
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(118)))), ((int)(((byte)(94)))));
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvCongthuc.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle14.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle14.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle14.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(118)))), ((int)(((byte)(94)))));
+            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
+            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvCongthuc.DefaultCellStyle = dataGridViewCellStyle14;
             this.dgvCongthuc.EnableHeadersVisualStyles = false;
             this.dgvCongthuc.Location = new System.Drawing.Point(300, 263);
             this.dgvCongthuc.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
@@ -457,6 +462,7 @@
             this.dgvCongthuc.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvCongthuc.Size = new System.Drawing.Size(1476, 247);
             this.dgvCongthuc.TabIndex = 37;
+            this.dgvCongthuc.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCongthuc_CellClick);
             // 
             // colSTT
             // 
@@ -537,6 +543,7 @@
             this.cboNguyenLieu.Name = "cboNguyenLieu";
             this.cboNguyenLieu.Size = new System.Drawing.Size(308, 30);
             this.cboNguyenLieu.TabIndex = 15;
+            this.cboNguyenLieu.SelectedIndexChanged += new System.EventHandler(this.cboNguyenLieu_SelectedIndexChanged);
             // 
             // txtĐinhluong
             // 
@@ -606,6 +613,7 @@
             this.btnXoaCT.TabIndex = 36;
             this.btnXoaCT.Text = "Xóa khỏi công thức";
             this.btnXoaCT.UseVisualStyleBackColor = false;
+            this.btnXoaCT.Click += new System.EventHandler(this.btnXoaCT_Click);
             // 
             // btnHuy
             // 
@@ -617,6 +625,7 @@
             this.btnHuy.TabIndex = 40;
             this.btnHuy.Text = "Hủy";
             this.btnHuy.UseVisualStyleBackColor = false;
+            this.btnHuy.Click += new System.EventHandler(this.btnHuy_Click);
             // 
             // FrmCongThuc
             // 

@@ -71,6 +71,15 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="_Form\goi_mon\FrmGoimon.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_Form\goi_mon\FrmGoimon.Designer.cs">
+      <DependentUpon>FrmGoimon.cs</DependentUpon>
+    </Compile>
+    <Compile Include="_Form\goi_mon\FrmGoimon.NghiepVu.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="_Form\Quanlyban\FrmQLBan.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -107,6 +116,18 @@
     <Compile Include="_Form\Trangchu\FrmTrangchu.Designer.cs">
       <DependentUpon>FrmTrangchu.cs</DependentUpon>
     </Compile>
+    <Compile Include="_Form\quanly_hoadon\FrmHoaDon.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_Form\quanly_hoadon\FrmHoaDon.Designer.cs">
+      <DependentUpon>FrmHoaDon.cs</DependentUpon>
+    </Compile>
+    <Compile Include="_Form\quanly_hoadon\FrmThanhToan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_Form\quanly_hoadon\FrmThanhToan.Designer.cs">
+      <DependentUpon>FrmThanhToan.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="Quanlydouong\FrmDouong.resx">
       <DependentUpon>FrmDouong.cs</DependentUpon>
     </EmbeddedResource>
@@ -120,6 +141,9 @@
       <SubType>Designer</SubType>
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="_Form\goi_mon\FrmGoimon.resx">
+      <DependentUpon>FrmGoimon.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="_Form\Quanlyban\FrmQLBan.resx">
       <DependentUpon>FrmQLBan.cs</DependentUpon>
@@ -138,6 +162,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="_Form\Trangchu\FrmTrangchu.resx">
       <DependentUpon>FrmTrangchu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="_Form\quanly_hoadon\FrmHoaDon.resx">
+      <DependentUpon>FrmHoaDon.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="_Form\quanly_hoadon\FrmThanhToan.resx">
+      <DependentUpon>FrmThanhToan.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
