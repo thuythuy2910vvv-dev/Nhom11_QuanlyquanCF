@@ -14,5 +14,6 @@ namespace Nhom11_QuanlyquanCF.Class
 		{
 			return new SqlConnection(connectionString);
 		}
+
 	}
 }
