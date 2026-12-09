@@ -15,7 +15,7 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
     {
         public FrmTrangchu()
         {
-            InitializeComponent();
+            InitializeComponent();          
             ApDungPhanQuyen();
         }
 
@@ -84,6 +84,27 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
                 this.Close();
             }
 
+        }
+
+        private void btnQuanlytaikhoan_Click(object sender, EventArgs e)
+        {
+            // Kiểm tra quyền Admin
+            if (!PhanQuyen.LaAdmin())
+            {
+                MessageBox.Show(
+                    "Bạn không có quyền quản lý tài khoản!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                return;
+            }
+
+            // Mở form quản lý tài khoản
+            Nhom11_QuanlyquanCF._Form.QuanlyTK.FrmQuanlyTK frm =
+                new Nhom11_QuanlyquanCF._Form.QuanlyTK.FrmQuanlyTK();
+
+            frm.ShowDialog();
         }
     }
 }

@@ -30,6 +30,11 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
 
         private void FrmQuanlyTK_Load(object sender, EventArgs e)
         {
+            if (!PhanQuyen.YeuCauAdmin())
+            {
+                this.Close();
+                return;
+            }
             LoadVaiTro();
             LoadTrangThai();
             LoadTaiKhoan();
@@ -219,6 +224,11 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
 
         private void btnSuaTK_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.LaAdmin())
+            {
+                MessageBox.Show("Bạn không có quyền sửa tài khoản!");
+                return;
+            }
             if (txtMaTK.Text == "")
             {
                 MessageBox.Show("Vui lòng chọn tài khoản cần sửa!");
@@ -282,6 +292,11 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.LaAdmin())
+            {
+                MessageBox.Show("Bạn không có quyền thực hiện thao tác này!");
+                return;
+            }
             if (!KiemTraDuLieu()) return;
 
             try
@@ -346,6 +361,7 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                 XoaTrang();
                 KhoaNhapLieu();
                 dangThem = false;
+                return;
             }
             catch (SqlException ex)
             {
@@ -362,6 +378,11 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
 
         private void btnKhoaTK_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.LaAdmin())
+            {
+                MessageBox.Show("Bạn không có quyền khóa tài khoản!");
+                return;
+            }
             if (txtMaTK.Text == "")
             {
                 MessageBox.Show("Vui lòng chọn tài khoản!");
@@ -400,6 +421,7 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
 
                 LoadTaiKhoan();
                 XoaTrang();
+                return;
             }
             catch (Exception ex)
             {
@@ -410,6 +432,11 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
         // 14. XÓA TÀI KHOẢN (KHÓA THAY VÌ XÓA VĨNH VIỄN)
         private void btnXoaTK_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.LaAdmin())
+            {
+                MessageBox.Show("Bạn không có quyền xóa tài khoản!");
+                return;
+            }
             if (txtMaTK.Text == "")
             {
                 MessageBox.Show("Vui lòng chọn tài khoản cần xóa!");
@@ -457,47 +484,103 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
 
         private void btnDatlaiMK_Click(object sender, EventArgs e)
         {
-            if (txtMaTK.Text == "")
+            // Kiểm tra quyền Admin
+            if (!PhanQuyen.LaAdmin())
             {
-                MessageBox.Show("Vui lòng chọn tài khoản!");
+                MessageBox.Show("Bạn không có quyền đặt lại mật khẩu!");
                 return;
             }
 
-            DialogResult kq = MessageBox.Show(
-                "Bạn có muốn đặt lại mật khẩu thành 123456?",
-                "Xác nhận",
-                MessageBoxButtons.YesNo);
-
-            if (kq == DialogResult.Yes)
+            // Kiểm tra tài khoản được chọn
+            if (!int.TryParse(txtMaTK.Text, out int maTK))
             {
-                try
+                MessageBox.Show("Vui lòng chọn tài khoản cần đổi mật khẩu!");
+                return;
+            }
+
+            // Lấy mật khẩu mới
+            string matKhauMoi = txtMKmoi.Text.Trim();
+            string xacNhanMK = txtNhaplaiMKM.Text.Trim();
+
+            // Kiểm tra nhập mật khẩu
+            if (string.IsNullOrWhiteSpace(matKhauMoi))
+            {
+                MessageBox.Show("Vui lòng nhập mật khẩu mới!");
+                txtMKmoi.Focus();
+                return;
+            }
+
+            // Kiểm tra độ dài mật khẩu
+            if (matKhauMoi.Length < 6)
+            {
+                MessageBox.Show("Mật khẩu phải có ít nhất 6 ký tự!");
+                txtMKmoi.Focus();
+                return;
+            }
+
+            // Kiểm tra xác nhận mật khẩu
+            if (string.IsNullOrWhiteSpace(xacNhanMK))
+            {
+                MessageBox.Show("Vui lòng xác nhận mật khẩu!");
+                txtNhaplaiMKM.Focus();
+                return;
+            }
+
+            // Kiểm tra hai mật khẩu có trùng nhau không
+            if (matKhauMoi != xacNhanMK)
+            {
+                MessageBox.Show("Mật khẩu xác nhận không khớp!");
+                txtNhaplaiMKM.Clear();
+                txtNhaplaiMKM.Focus();
+                return;
+            }
+
+            // Chỉ hỏi xác nhận khi dữ liệu hợp lệ
+            DialogResult kq = MessageBox.Show(
+                "Bạn có chắc chắn muốn đổi mật khẩu cho tài khoản này không?",
+                "Xác nhận đổi mật khẩu",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (kq != DialogResult.Yes)
+                return;
+
+            try
+            {
+                using (SqlConnection conn = Database.GetConnection())
                 {
-                    using (SqlConnection conn = Database.GetConnection())
+                    conn.Open();
+
+                    string sql = @"
+                UPDATE tblTaiKhoan
+                SET MatKhau = @MatKhau
+                WHERE MaTaiKhoan = @MaTK";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
-                        conn.Open();
+                        cmd.Parameters.AddWithValue("@MatKhau", matKhauMoi);
+                        cmd.Parameters.AddWithValue("@MaTK", maTK);
 
-                        string sql = @"
-                            UPDATE tblTaiKhoan
-                            SET MatKhau = @MatKhau
-                            WHERE MaTaiKhoan = @MaTK";
+                        int soDong = cmd.ExecuteNonQuery();
 
-                        using (SqlCommand cmd = new SqlCommand(sql, conn))
+                        if (soDong > 0)
                         {
-                            cmd.Parameters.AddWithValue("@MatKhau", "123456");
-                            cmd.Parameters.AddWithValue("@MaTK",
-                                Convert.ToInt32(txtMaTK.Text));
+                            MessageBox.Show("Đặt lại mật khẩu thành công!");
 
-                            cmd.ExecuteNonQuery();
+                            LoadTaiKhoan();
+
+                            return;
+                        }
+                        else
+                        {
+                            MessageBox.Show("Không tìm thấy tài khoản cần đổi mật khẩu!");
                         }
                     }
-
-                    MessageBox.Show("Đặt lại mật khẩu thành công!");
-                    LoadTaiKhoan();
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Lỗi: " + ex.Message);
-                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi: " + ex.Message);
             }
         }
 

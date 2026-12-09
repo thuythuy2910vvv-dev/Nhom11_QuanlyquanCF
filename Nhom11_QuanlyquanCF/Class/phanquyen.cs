@@ -1,4 +1,6 @@
 ﻿
+using System.Windows.Forms;
+
 namespace Nhom11_QuanlyquanCF.Class
 {
     public static class PhanQuyen
@@ -21,6 +23,21 @@ namespace Nhom11_QuanlyquanCF.Class
         public static bool LaQuanLyKho()
         {
             return phiendangnhap.MaVaiTro == "4";
+        }
+        public static bool YeuCauAdmin()
+        {
+            if (!LaAdmin())
+            {
+                MessageBox.Show(
+                    "Bạn không có quyền thực hiện chức năng này!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                return false;
+            }
+
+            return true;
         }
     }
 }
