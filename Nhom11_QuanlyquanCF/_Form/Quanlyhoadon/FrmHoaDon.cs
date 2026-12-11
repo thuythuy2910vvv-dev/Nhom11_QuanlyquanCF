@@ -13,20 +13,13 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             InitializeComponent();
             LoadDanhSachHoaDon();
         }
-
-       
-
         private string strCon = @"Data Source=DESKTOP-IV2Q32M\SQLEXPRESS;Initial Catalog=QLQuanCafe;Integrated Security=True;Encrypt=False";
-
-
-
-
 
         private void btnHuy_Click(object sender, EventArgs e)
         {
             string maHoaDon = txtMahoadon.Text.Trim();
 
-            // 1. Kiểm tra đã chọn hóa đơn chưa
+            //Kiểm tra đã chọn hóa đơn chưa
             if (string.IsNullOrWhiteSpace(maHoaDon))
             {
                 MessageBox.Show(
@@ -38,7 +31,6 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                 return;
             }
 
-            // 2. Xác nhận hủy hóa đơn
             DialogResult result = MessageBox.Show(
                 "Bạn có chắc chắn muốn hủy hóa đơn " + maHoaDon + " không?",
                 "Xác nhận hủy hóa đơn",
@@ -240,9 +232,6 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             cboTrangthai.Text =
                 row.Cells["TrangThai"].Value.ToString();
         }
-
-
-        
 
         private void btnTimkiem_Click_1(object sender, EventArgs e)
         {
