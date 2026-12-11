@@ -28,11 +28,20 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
             this.btnLuu = new System.Windows.Forms.Button();
             this.dgvNguyenLieu = new System.Windows.Forms.DataGridView();
+            this.colSTT = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMaNL = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTenNL = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colĐVT = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSoluongton = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTontoithieu = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTrangthai = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pnlThongtinNL = new System.Windows.Forms.Panel();
+            this.txtTontoithieu = new System.Windows.Forms.TextBox();
+            this.cboĐVT2 = new System.Windows.Forms.ComboBox();
             this.cboTrangthai2 = new System.Windows.Forms.ComboBox();
             this.txtTenNL = new System.Windows.Forms.TextBox();
             this.txtSoluongton = new System.Windows.Forms.TextBox();
@@ -75,15 +84,6 @@
             this.button1 = new System.Windows.Forms.Button();
             this.btnSuaNL = new System.Windows.Forms.Button();
             this.btnThemNL = new System.Windows.Forms.Button();
-            this.cboĐVT2 = new System.Windows.Forms.ComboBox();
-            this.txtTontoithieu = new System.Windows.Forms.TextBox();
-            this.colSTT = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colMaNL = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTenNL = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colĐVT = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colSoluongton = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTontoithieu = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTrangthai = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dgvNguyenLieu)).BeginInit();
             this.pnlThongtinNL.SuspendLayout();
             this.pnlHeader.SuspendLayout();
@@ -102,20 +102,21 @@
             this.btnLuu.TabIndex = 28;
             this.btnLuu.Text = "Lưu";
             this.btnLuu.UseVisualStyleBackColor = false;
+            this.btnLuu.Click += new System.EventHandler(this.btnLuu_Click);
             // 
             // dgvNguyenLieu
             // 
             this.dgvNguyenLieu.AllowUserToAddRows = false;
             this.dgvNguyenLieu.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvNguyenLieu.BackgroundColor = System.Drawing.Color.White;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(118)))), ((int)(((byte)(94)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvNguyenLieu.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle15.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(118)))), ((int)(((byte)(94)))));
+            dataGridViewCellStyle15.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle15.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvNguyenLieu.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle15;
             this.dgvNguyenLieu.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvNguyenLieu.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colSTT,
@@ -125,14 +126,14 @@
             this.colSoluongton,
             this.colTontoithieu,
             this.colTrangthai});
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(118)))), ((int)(((byte)(94)))));
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvNguyenLieu.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle16.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle16.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle16.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(118)))), ((int)(((byte)(94)))));
+            dataGridViewCellStyle16.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(221)))), ((int)(((byte)(213)))));
+            dataGridViewCellStyle16.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle16.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvNguyenLieu.DefaultCellStyle = dataGridViewCellStyle16;
             this.dgvNguyenLieu.EnableHeadersVisualStyles = false;
             this.dgvNguyenLieu.Location = new System.Drawing.Point(296, 263);
             this.dgvNguyenLieu.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
@@ -144,6 +145,57 @@
             this.dgvNguyenLieu.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvNguyenLieu.Size = new System.Drawing.Size(1476, 242);
             this.dgvNguyenLieu.TabIndex = 26;
+            this.dgvNguyenLieu.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvNguyenLieu_CellClick);
+            this.dgvNguyenLieu.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvNguyenLieu_CellFormatting);
+            // 
+            // colSTT
+            // 
+            this.colSTT.HeaderText = "STT";
+            this.colSTT.MinimumWidth = 8;
+            this.colSTT.Name = "colSTT";
+            this.colSTT.ReadOnly = true;
+            // 
+            // colMaNL
+            // 
+            this.colMaNL.HeaderText = "Mã nguyên liệu";
+            this.colMaNL.MinimumWidth = 8;
+            this.colMaNL.Name = "colMaNL";
+            this.colMaNL.ReadOnly = true;
+            // 
+            // colTenNL
+            // 
+            this.colTenNL.HeaderText = "Tên nguyên liệu";
+            this.colTenNL.MinimumWidth = 8;
+            this.colTenNL.Name = "colTenNL";
+            this.colTenNL.ReadOnly = true;
+            // 
+            // colĐVT
+            // 
+            this.colĐVT.HeaderText = "Đơn vị tính";
+            this.colĐVT.MinimumWidth = 8;
+            this.colĐVT.Name = "colĐVT";
+            this.colĐVT.ReadOnly = true;
+            // 
+            // colSoluongton
+            // 
+            this.colSoluongton.HeaderText = "Số lượng tồn";
+            this.colSoluongton.MinimumWidth = 8;
+            this.colSoluongton.Name = "colSoluongton";
+            this.colSoluongton.ReadOnly = true;
+            // 
+            // colTontoithieu
+            // 
+            this.colTontoithieu.HeaderText = "Tồn tối thiểu";
+            this.colTontoithieu.MinimumWidth = 8;
+            this.colTontoithieu.Name = "colTontoithieu";
+            this.colTontoithieu.ReadOnly = true;
+            // 
+            // colTrangthai
+            // 
+            this.colTrangthai.HeaderText = "Trạng thái";
+            this.colTrangthai.MinimumWidth = 8;
+            this.colTrangthai.Name = "colTrangthai";
+            this.colTrangthai.ReadOnly = true;
             // 
             // pnlThongtinNL
             // 
@@ -165,6 +217,23 @@
             this.pnlThongtinNL.Name = "pnlThongtinNL";
             this.pnlThongtinNL.Size = new System.Drawing.Size(1198, 240);
             this.pnlThongtinNL.TabIndex = 27;
+            // 
+            // txtTontoithieu
+            // 
+            this.txtTontoithieu.Location = new System.Drawing.Point(798, 125);
+            this.txtTontoithieu.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtTontoithieu.Name = "txtTontoithieu";
+            this.txtTontoithieu.Size = new System.Drawing.Size(308, 30);
+            this.txtTontoithieu.TabIndex = 16;
+            // 
+            // cboĐVT2
+            // 
+            this.cboĐVT2.FormattingEnabled = true;
+            this.cboĐVT2.Location = new System.Drawing.Point(184, 190);
+            this.cboĐVT2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cboĐVT2.Name = "cboĐVT2";
+            this.cboĐVT2.Size = new System.Drawing.Size(308, 30);
+            this.cboĐVT2.TabIndex = 15;
             // 
             // cboTrangthai2
             // 
@@ -282,6 +351,7 @@
             this.btnHuy.TabIndex = 29;
             this.btnHuy.Text = "Hủy";
             this.btnHuy.UseVisualStyleBackColor = false;
+            this.btnHuy.Click += new System.EventHandler(this.btnHuy_Click);
             // 
             // btnXoaNL
             // 
@@ -293,6 +363,7 @@
             this.btnXoaNL.TabIndex = 23;
             this.btnXoaNL.Text = "Xóa nguyên liệu";
             this.btnXoaNL.UseVisualStyleBackColor = false;
+            this.btnXoaNL.Click += new System.EventHandler(this.btnXoaNL_Click);
             // 
             // btnThongbao
             // 
@@ -536,6 +607,7 @@
             this.btnLammoi.TabIndex = 5;
             this.btnLammoi.Text = "Làm mới";
             this.btnLammoi.UseVisualStyleBackColor = false;
+            this.btnLammoi.Click += new System.EventHandler(this.btnLammoi_Click);
             // 
             // btnTimkiem
             // 
@@ -547,6 +619,7 @@
             this.btnTimkiem.TabIndex = 4;
             this.btnTimkiem.Text = "Tìm kiếm";
             this.btnTimkiem.UseVisualStyleBackColor = false;
+            this.btnTimkiem.Click += new System.EventHandler(this.btnTimkiem_Click);
             // 
             // cboTrangthai1
             // 
@@ -638,6 +711,7 @@
             this.btnSuaNL.TabIndex = 22;
             this.btnSuaNL.Text = "Sửa nguyên liệu";
             this.btnSuaNL.UseVisualStyleBackColor = false;
+            this.btnSuaNL.Click += new System.EventHandler(this.btnSuaNL_Click);
             // 
             // btnThemNL
             // 
@@ -649,72 +723,7 @@
             this.btnThemNL.TabIndex = 21;
             this.btnThemNL.Text = "Thêm nguyên liệu";
             this.btnThemNL.UseVisualStyleBackColor = false;
-            // 
-            // cboĐVT2
-            // 
-            this.cboĐVT2.FormattingEnabled = true;
-            this.cboĐVT2.Location = new System.Drawing.Point(184, 190);
-            this.cboĐVT2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.cboĐVT2.Name = "cboĐVT2";
-            this.cboĐVT2.Size = new System.Drawing.Size(308, 30);
-            this.cboĐVT2.TabIndex = 15;
-            // 
-            // txtTontoithieu
-            // 
-            this.txtTontoithieu.Location = new System.Drawing.Point(798, 125);
-            this.txtTontoithieu.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.txtTontoithieu.Name = "txtTontoithieu";
-            this.txtTontoithieu.Size = new System.Drawing.Size(308, 30);
-            this.txtTontoithieu.TabIndex = 16;
-            // 
-            // colSTT
-            // 
-            this.colSTT.HeaderText = "STT";
-            this.colSTT.MinimumWidth = 8;
-            this.colSTT.Name = "colSTT";
-            this.colSTT.ReadOnly = true;
-            // 
-            // colMaNL
-            // 
-            this.colMaNL.HeaderText = "Mã nguyên liệu";
-            this.colMaNL.MinimumWidth = 8;
-            this.colMaNL.Name = "colMaNL";
-            this.colMaNL.ReadOnly = true;
-            // 
-            // colTenNL
-            // 
-            this.colTenNL.HeaderText = "Tên nguyên liệu";
-            this.colTenNL.MinimumWidth = 8;
-            this.colTenNL.Name = "colTenNL";
-            this.colTenNL.ReadOnly = true;
-            // 
-            // colĐVT
-            // 
-            this.colĐVT.HeaderText = "Đơn vị tính";
-            this.colĐVT.MinimumWidth = 8;
-            this.colĐVT.Name = "colĐVT";
-            this.colĐVT.ReadOnly = true;
-            // 
-            // colSoluongton
-            // 
-            this.colSoluongton.HeaderText = "Số lượng tồn";
-            this.colSoluongton.MinimumWidth = 8;
-            this.colSoluongton.Name = "colSoluongton";
-            this.colSoluongton.ReadOnly = true;
-            // 
-            // colTontoithieu
-            // 
-            this.colTontoithieu.HeaderText = "Tồn tối thiểu";
-            this.colTontoithieu.MinimumWidth = 8;
-            this.colTontoithieu.Name = "colTontoithieu";
-            this.colTontoithieu.ReadOnly = true;
-            // 
-            // colTrangthai
-            // 
-            this.colTrangthai.HeaderText = "Trạng thái";
-            this.colTrangthai.MinimumWidth = 8;
-            this.colTrangthai.Name = "colTrangthai";
-            this.colTrangthai.ReadOnly = true;
+            this.btnThemNL.Click += new System.EventHandler(this.btnThemNL_Click);
             // 
             // FrmNguyenLieu
             // 
@@ -740,6 +749,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "BYTE - QUẢN LÝ NGUYÊN LIỆU";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.Load += new System.EventHandler(this.FrmNguyenLieu_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvNguyenLieu)).EndInit();
             this.pnlThongtinNL.ResumeLayout(false);
             this.pnlThongtinNL.PerformLayout();

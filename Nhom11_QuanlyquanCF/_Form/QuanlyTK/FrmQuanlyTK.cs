@@ -1,20 +1,673 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Data.SqlClient;
 using System.Windows.Forms;
+using Nhom11_QuanlyquanCF.Class;
+
 
 namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
 {
     public partial class FrmQuanlyTK : Form
     {
+        bool dangThem = false;
         public FrmQuanlyTK()
         {
             InitializeComponent();
+            Load += FrmQuanlyTK_Load;
+
+            btnThemTK.Click += btnThemTK_Click;
+            btnSuaTK.Click += btnSuaTK_Click;
+            btnXoaTK.Click += btnXoaTK_Click;
+            btnKhoaTK.Click += btnKhoaTK_Click;
+            btnDatlaiMK.Click += btnDatlaiMK_Click;
+            btnTimkiem.Click += btnTimkiem_Click;
+            btnLammoi.Click += btnLammoi_Click;
+            btnLuu.Click += btnLuu_Click;
+            btnHuy.Click += btnHuy_Click;
+
+            dgvTaikhoan.CellClick += dgvTaikhoan_CellClick;
+        }
+
+        private void FrmQuanlyTK_Load(object sender, EventArgs e)
+        {
+            if (!PhanQuyen.YeuCauAdmin())
+            {
+                this.Close();
+                return;
+            }
+            LoadVaiTro();
+            LoadTrangThai();
+            LoadTaiKhoan();
+            KhoaNhapLieu();
+        }
+        // 2. LOAD VAI TRÒ
+        private void LoadVaiTro()
+        {
+            DataTable dt = new DataTable();
+            dt.Columns.Add("MaVaiTro", typeof(int));
+            dt.Columns.Add("TenVaiTro", typeof(string));
+
+            dt.Rows.Add(1, "Admin");
+            dt.Rows.Add(2, "Thu ngân");
+            dt.Rows.Add(3, "Nhân viên phục vụ");
+            dt.Rows.Add(4, "Quản lý kho");
+
+            cboVaitro2.DataSource = dt.Copy();
+            cboVaitro2.DisplayMember = "TenVaiTro";
+            cboVaitro2.ValueMember = "MaVaiTro";
+
+            DataTable dtLoc = dt.Copy();
+            dtLoc.Rows.InsertAt(dtLoc.NewRow(), 0);
+            dtLoc.Rows[0]["MaVaiTro"] = 0;
+            dtLoc.Rows[0]["TenVaiTro"] = "Tất cả";
+
+            cboVaitro1.DataSource = dtLoc;
+            cboVaitro1.DisplayMember = "TenVaiTro";
+            cboVaitro1.ValueMember = "MaVaiTro";
+
+            cboVaitro1.SelectedIndex = 0;
+            cboVaitro2.SelectedIndex = 0;
+        }
+
+        // 3. LOAD TRẠNG THÁI
+        private void LoadTrangThai()
+        {
+            cboTrangthai1.Items.Clear();
+            cboTrangthai1.Items.Add("Tất cả");
+            cboTrangthai1.Items.Add("Hoạt động");
+            cboTrangthai1.Items.Add("Đã khóa");
+            cboTrangthai1.SelectedIndex = 0;
+
+            cboTrangthai2.Items.Clear();
+            cboTrangthai2.Items.Add("Hoạt động");
+            cboTrangthai2.Items.Add("Đã khóa");
+            cboTrangthai2.SelectedIndex = 0;
+        }
+
+        // 4. HIỂN THỊ DANH SÁCH TÀI KHOẢN
+        private void LoadTaiKhoan()
+        {
+            try
+            {
+                using (SqlConnection conn = Database.GetConnection())
+                {
+                    string sql = @"
+                        SELECT
+                            MaTaiKhoan,
+                            TenDangNhap,
+                            MatKhau,
+                            HoTen,
+                            SoDienThoai,
+                            Email,
+                            MaVaiTro,
+                            CASE MaVaiTro
+                                WHEN 1 THEN N'Admin'
+                                WHEN 2 THEN N'Thu ngân'
+                                WHEN 3 THEN N'Nhân viên phục vụ'
+                                WHEN 4 THEN N'Quản lý kho'
+                            END AS TenVaiTro,
+                            TrangThai,
+                            CASE
+                                WHEN TrangThai = 1 THEN N'Hoạt động'
+                                ELSE N'Đã khóa'
+                            END AS TenTrangThai,
+                            NgayTao
+                        FROM tblTaiKhoan";
+
+                    SqlDataAdapter da = new SqlDataAdapter(sql, conn);
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+
+                    dgvTaikhoan.DataSource = dt;
+
+                    dgvTaikhoan.Columns["MatKhau"].Visible = false;
+                    dgvTaikhoan.Columns["Email"].Visible = false;
+                    dgvTaikhoan.Columns["MaVaiTro"].Visible = false;
+                    dgvTaikhoan.Columns["TrangThai"].Visible = false;
+                    dgvTaikhoan.Columns["NgayTao"].Visible = false;
+
+                    dgvTaikhoan.Columns["MaTaiKhoan"].HeaderText = "Mã tài khoản";
+                    dgvTaikhoan.Columns["TenDangNhap"].HeaderText = "Tên đăng nhập";
+                    dgvTaikhoan.Columns["HoTen"].HeaderText = "Họ tên";
+                    dgvTaikhoan.Columns["SoDienThoai"].HeaderText = "Số điện thoại";
+                    dgvTaikhoan.Columns["TenVaiTro"].HeaderText = "Vai trò";
+                    dgvTaikhoan.Columns["TenTrangThai"].HeaderText = "Trạng thái";
+
+                    dgvTaikhoan.AutoSizeColumnsMode =
+                        DataGridViewAutoSizeColumnsMode.Fill;
+
+                    dgvTaikhoan.SelectionMode =
+                        DataGridViewSelectionMode.FullRowSelect;
+
+                    dgvTaikhoan.ReadOnly = true;
+                    dgvTaikhoan.AllowUserToAddRows = false;
+                    dgvTaikhoan.MultiSelect = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi tải tài khoản: " + ex.Message);
+            }
+        }
+
+        private void dgvTaikhoan_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            DataGridViewRow row = dgvTaikhoan.Rows[e.RowIndex];
+
+            txtMaTK.Text = row.Cells["MaTaiKhoan"].Value.ToString();
+            txtTenDN.Text = row.Cells["TenDangNhap"].Value.ToString();
+            txtMatkhau.Text = row.Cells["MatKhau"].Value.ToString();
+            txtHoten.Text = row.Cells["HoTen"].Value.ToString();
+            txtSoDT.Text = row.Cells["SoDienThoai"].Value.ToString();
+
+            cboVaitro2.SelectedValue =
+                Convert.ToInt32(row.Cells["MaVaiTro"].Value);
+
+            cboTrangthai2.SelectedIndex =
+                Convert.ToBoolean(row.Cells["TrangThai"].Value) ? 0 : 1;
+        }
+        // 6. KHÓA Ô NHẬP
+        private void KhoaNhapLieu()
+        {
+            txtMaTK.Enabled = false;
+            txtTenDN.Enabled = false;
+            txtMatkhau.Enabled = false;
+            txtHoten.Enabled = false;
+            txtSoDT.Enabled = false;
+
+            cboVaitro2.Enabled = false;
+            cboTrangthai2.Enabled = false;
+
+            btnLuu.Enabled = false;
+            btnHuy.Enabled = false;
+        }
+
+        // 7. MỞ Ô NHẬP
+        private void MoNhapLieu()
+        {
+            txtTenDN.Enabled = true;
+            txtMatkhau.Enabled = true;
+            txtHoten.Enabled = true;
+            txtSoDT.Enabled = true;
+
+            cboVaitro2.Enabled = true;
+            cboTrangthai2.Enabled = true;
+
+            btnLuu.Enabled = true;
+            btnHuy.Enabled = true;
+        }
+
+        // 8. XÓA TRẮNG
+        private void XoaTrang()
+        {
+            txtMaTK.Clear();
+            txtTenDN.Clear();
+            txtMatkhau.Clear();
+            txtHoten.Clear();
+            txtSoDT.Clear();
+
+            cboVaitro2.SelectedIndex = 0;
+            cboTrangthai2.SelectedIndex = 0;
+        }
+
+        private void btnThemTK_Click(object sender, EventArgs e)
+        {
+            dangThem = true;
+
+            XoaTrang();
+            MoNhapLieu();
+
+            txtTenDN.Focus();
+        }
+
+        private void btnSuaTK_Click(object sender, EventArgs e)
+        {
+            if (!PhanQuyen.LaAdmin())
+            {
+                MessageBox.Show("Bạn không có quyền sửa tài khoản!");
+                return;
+            }
+            if (txtMaTK.Text == "")
+            {
+                MessageBox.Show("Vui lòng chọn tài khoản cần sửa!");
+                return;
+            }
+
+            dangThem = false;
+            MoNhapLieu();
+
+            txtTenDN.Enabled = false;
+            txtMatkhau.Enabled = false;
+        }
+        // 11. KIỂM TRA DỮ LIỆU
+        private bool KiemTraDuLieu()
+        {
+            if (txtTenDN.Text.Trim() == "")
+            {
+                MessageBox.Show("Vui lòng nhập tên đăng nhập!");
+                txtTenDN.Focus();
+                return false;
+            }
+
+            if (dangThem && txtMatkhau.Text.Trim() == "")
+            {
+                MessageBox.Show("Vui lòng nhập mật khẩu!");
+                txtMatkhau.Focus();
+                return false;
+            }
+
+            if (txtHoten.Text.Trim() == "")
+            {
+                MessageBox.Show("Vui lòng nhập họ tên!");
+                txtHoten.Focus();
+                return false;
+            }
+
+            if (txtSoDT.Text.Trim() == "")
+            {
+                MessageBox.Show("Vui lòng nhập số điện thoại!");
+                txtSoDT.Focus();
+                return false;
+            }
+
+            if (txtSoDT.Text.Trim().Length != 10)
+            {
+                MessageBox.Show("Số điện thoại phải đủ 10 chữ số!");
+                txtSoDT.Focus();
+                return false;
+            }
+
+            long so;
+            if (!long.TryParse(txtSoDT.Text.Trim(), out so))
+            {
+                MessageBox.Show("Số điện thoại không hợp lệ!");
+                txtSoDT.Focus();
+                return false;
+            }
+
+            return true;
+        }
+
+        private void btnLuu_Click(object sender, EventArgs e)
+        {
+            if (!PhanQuyen.LaAdmin())
+            {
+                MessageBox.Show("Bạn không có quyền thực hiện thao tác này!");
+                return;
+            }
+            if (!KiemTraDuLieu()) return;
+
+            try
+            {
+                using (SqlConnection conn = Database.GetConnection())
+                {
+                    conn.Open();
+
+                    string sql;
+
+                    if (dangThem)
+                    {
+                        sql = @"
+                            INSERT INTO tblTaiKhoan
+                            (TenDangNhap, MatKhau, HoTen,
+                             SoDienThoai, Email, MaVaiTro,
+                             TrangThai, NgayTao)
+                            VALUES
+                            (@TenDN, @MatKhau, @HoTen,
+                             @SoDT, '', @MaVaiTro,
+                             @TrangThai, GETDATE())";
+                    }
+                    else
+                    {
+                        sql = @"
+                            UPDATE tblTaiKhoan
+                            SET HoTen = @HoTen,
+                                SoDienThoai = @SoDT,
+                                MaVaiTro = @MaVaiTro,
+                                TrangThai = @TrangThai
+                            WHERE MaTaiKhoan = @MaTK";
+                    }
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@TenDN", txtTenDN.Text.Trim());
+                        cmd.Parameters.AddWithValue("@MatKhau", txtMatkhau.Text.Trim());
+                        cmd.Parameters.AddWithValue("@HoTen", txtHoten.Text.Trim());
+                        cmd.Parameters.AddWithValue("@SoDT", txtSoDT.Text.Trim());
+
+                        cmd.Parameters.AddWithValue("@MaVaiTro",
+                            Convert.ToInt32(cboVaitro2.SelectedValue));
+
+                        cmd.Parameters.AddWithValue("@TrangThai",
+                            cboTrangthai2.SelectedIndex == 0);
+
+                        if (!dangThem)
+                        {
+                            cmd.Parameters.AddWithValue("@MaTK",
+                                Convert.ToInt32(txtMaTK.Text));
+                        }
+
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+
+                MessageBox.Show(dangThem
+                    ? "Thêm tài khoản thành công!"
+                    : "Sửa tài khoản thành công!");
+
+                LoadTaiKhoan();
+                XoaTrang();
+                KhoaNhapLieu();
+                dangThem = false;
+                return;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2601 || ex.Number == 2627)
+                    MessageBox.Show("Tên đăng nhập đã tồn tại!");
+                else
+                    MessageBox.Show("Lỗi SQL: " + ex.Message);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi: " + ex.Message);
+            }
+        }
+
+        private void btnKhoaTK_Click(object sender, EventArgs e)
+        {
+            if (!PhanQuyen.LaAdmin())
+            {
+                MessageBox.Show("Bạn không có quyền khóa tài khoản!");
+                return;
+            }
+            if (txtMaTK.Text == "")
+            {
+                MessageBox.Show("Vui lòng chọn tài khoản!");
+                return;
+            }
+
+            bool trangThaiHienTai =
+                cboTrangthai2.SelectedIndex == 0;
+
+            bool trangThaiMoi = !trangThaiHienTai;
+
+            try
+            {
+                using (SqlConnection conn = Database.GetConnection())
+                {
+                    conn.Open();
+
+                    string sql = @"
+                        UPDATE tblTaiKhoan
+                        SET TrangThai = @TrangThai
+                        WHERE MaTaiKhoan = @MaTK";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@TrangThai", trangThaiMoi);
+                        cmd.Parameters.AddWithValue("@MaTK",
+                            Convert.ToInt32(txtMaTK.Text));
+
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+
+                MessageBox.Show(trangThaiMoi
+                    ? "Mở khóa tài khoản thành công!"
+                    : "Khóa tài khoản thành công!");
+
+                LoadTaiKhoan();
+                XoaTrang();
+                return;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi: " + ex.Message);
+            }
+        }
+
+        // 14. XÓA TÀI KHOẢN (KHÓA THAY VÌ XÓA VĨNH VIỄN)
+        private void btnXoaTK_Click(object sender, EventArgs e)
+        {
+            if (!PhanQuyen.LaAdmin())
+            {
+                MessageBox.Show("Bạn không có quyền xóa tài khoản!");
+                return;
+            }
+            if (txtMaTK.Text == "")
+            {
+                MessageBox.Show("Vui lòng chọn tài khoản cần xóa!");
+                return;
+            }
+
+            DialogResult kq = MessageBox.Show(
+                "Bạn có chắc chắn muốn ngừng sử dụng tài khoản này?",
+                "Xác nhận",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (kq == DialogResult.Yes)
+            {
+                try
+                {
+                    using (SqlConnection conn = Database.GetConnection())
+                    {
+                        conn.Open();
+
+                        string sql = @"
+                            UPDATE tblTaiKhoan
+                            SET TrangThai = 0
+                            WHERE MaTaiKhoan = @MaTK";
+
+                        using (SqlCommand cmd = new SqlCommand(sql, conn))
+                        {
+                            cmd.Parameters.AddWithValue("@MaTK",
+                                Convert.ToInt32(txtMaTK.Text));
+
+                            cmd.ExecuteNonQuery();
+                        }
+                    }
+
+                    MessageBox.Show("Đã ngừng sử dụng tài khoản!");
+                    LoadTaiKhoan();
+                    XoaTrang();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi: " + ex.Message);
+                }
+            }
+        }
+
+        private void btnDatlaiMK_Click(object sender, EventArgs e)
+        {
+            // Kiểm tra quyền Admin
+            if (!PhanQuyen.LaAdmin())
+            {
+                MessageBox.Show("Bạn không có quyền đặt lại mật khẩu!");
+                return;
+            }
+
+            // Kiểm tra tài khoản được chọn
+            if (!int.TryParse(txtMaTK.Text, out int maTK))
+            {
+                MessageBox.Show("Vui lòng chọn tài khoản cần đổi mật khẩu!");
+                return;
+            }
+
+            // Lấy mật khẩu mới
+            string matKhauMoi = txtMKmoi.Text.Trim();
+            string xacNhanMK = txtNhaplaiMKM.Text.Trim();
+
+            // Kiểm tra nhập mật khẩu
+            if (string.IsNullOrWhiteSpace(matKhauMoi))
+            {
+                MessageBox.Show("Vui lòng nhập mật khẩu mới!");
+                txtMKmoi.Focus();
+                return;
+            }
+
+            // Kiểm tra độ dài mật khẩu
+            if (matKhauMoi.Length < 6)
+            {
+                MessageBox.Show("Mật khẩu phải có ít nhất 6 ký tự!");
+                txtMKmoi.Focus();
+                return;
+            }
+
+            // Kiểm tra xác nhận mật khẩu
+            if (string.IsNullOrWhiteSpace(xacNhanMK))
+            {
+                MessageBox.Show("Vui lòng xác nhận mật khẩu!");
+                txtNhaplaiMKM.Focus();
+                return;
+            }
+
+            // Kiểm tra hai mật khẩu có trùng nhau không
+            if (matKhauMoi != xacNhanMK)
+            {
+                MessageBox.Show("Mật khẩu xác nhận không khớp!");
+                txtNhaplaiMKM.Clear();
+                txtNhaplaiMKM.Focus();
+                return;
+            }
+
+            // Chỉ hỏi xác nhận khi dữ liệu hợp lệ
+            DialogResult kq = MessageBox.Show(
+                "Bạn có chắc chắn muốn đổi mật khẩu cho tài khoản này không?",
+                "Xác nhận đổi mật khẩu",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (kq != DialogResult.Yes)
+                return;
+
+            try
+            {
+                using (SqlConnection conn = Database.GetConnection())
+                {
+                    conn.Open();
+
+                    string sql = @"
+                UPDATE tblTaiKhoan
+                SET MatKhau = @MatKhau
+                WHERE MaTaiKhoan = @MaTK";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@MatKhau", matKhauMoi);
+                        cmd.Parameters.AddWithValue("@MaTK", maTK);
+
+                        int soDong = cmd.ExecuteNonQuery();
+
+                        if (soDong > 0)
+                        {
+                            MessageBox.Show("Đặt lại mật khẩu thành công!");
+
+                            LoadTaiKhoan();
+
+                            return;
+                        }
+                        else
+                        {
+                            MessageBox.Show("Không tìm thấy tài khoản cần đổi mật khẩu!");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi: " + ex.Message);
+            }
+        }
+
+        private void btnTimkiem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                using (SqlConnection conn = Database.GetConnection())
+                {
+                    string sql = @"
+                        SELECT *,
+                            CASE MaVaiTro
+                                WHEN 1 THEN N'Admin'
+                                WHEN 2 THEN N'Thu ngân'
+                                WHEN 3 THEN N'Nhân viên phục vụ'
+                                WHEN 4 THEN N'Quản lý kho'
+                            END AS TenVaiTro,
+                            CASE WHEN TrangThai = 1
+                                THEN N'Hoạt động'
+                                ELSE N'Đã khóa'
+                            END AS TenTrangThai
+                        FROM tblTaiKhoan
+                        WHERE (TenDangNhap LIKE @TuKhoa
+                            OR HoTen LIKE @TuKhoa)";
+
+                    if (Convert.ToInt32(cboVaitro1.SelectedValue) != 0)
+                        sql += " AND MaVaiTro = @MaVaiTro";
+
+                    if (cboTrangthai1.SelectedIndex == 1)
+                        sql += " AND TrangThai = 1";
+                    else if (cboTrangthai1.SelectedIndex == 2)
+                        sql += " AND TrangThai = 0";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@TuKhoa",
+                            "%" + txtTimkiem.Text.Trim() + "%");
+
+                        if (Convert.ToInt32(cboVaitro1.SelectedValue) != 0)
+                        {
+                            cmd.Parameters.AddWithValue("@MaVaiTro",
+                                Convert.ToInt32(cboVaitro1.SelectedValue));
+                        }
+
+                        SqlDataAdapter da = new SqlDataAdapter(cmd);
+                        DataTable dt = new DataTable();
+                        da.Fill(dt);
+
+                        dgvTaikhoan.DataSource = dt;
+
+                        dgvTaikhoan.Columns["MatKhau"].Visible = false;
+                        dgvTaikhoan.Columns["Email"].Visible = false;
+                        dgvTaikhoan.Columns["MaVaiTro"].Visible = false;
+                        dgvTaikhoan.Columns["TrangThai"].Visible = false;
+                        dgvTaikhoan.Columns["NgayTao"].Visible = false;
+
+                        dgvTaikhoan.AutoSizeColumnsMode =
+                            DataGridViewAutoSizeColumnsMode.Fill;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi tìm kiếm: " + ex.Message);
+            }
+        }
+
+        private void btnLammoi_Click(object sender, EventArgs e)
+        {
+            txtTimkiem.Clear();
+
+            cboVaitro1.SelectedIndex = 0;
+            cboTrangthai1.SelectedIndex = 0;
+
+            LoadTaiKhoan();
+            XoaTrang();
+            KhoaNhapLieu();
+
+            dangThem = false;
+        }
+
+        private void btnHuy_Click(object sender, EventArgs e)
+        {
+            XoaTrang();
+            KhoaNhapLieu();
+
+            dangThem = false;
         }
     }
 }

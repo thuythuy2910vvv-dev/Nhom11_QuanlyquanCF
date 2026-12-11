@@ -28,68 +28,68 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea8 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend8 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series8 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint43 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(12.12D, 1200000D);
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint44 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(13.12D, 1800000D);
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint45 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(14.12D, 2500000D);
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint46 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(15.12D, 2000000D);
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint47 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(16.12D, 3100000D);
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint48 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(16.12D, 2700000D);
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint13 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(12.12D, 1200000D);
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint14 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(13.12D, 1800000D);
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint15 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(14.12D, 2500000D);
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint16 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(15.12D, 2000000D);
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint17 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(16.12D, 3100000D);
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint18 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(16.12D, 2700000D);
             this.pnlSideBar = new System.Windows.Forms.Panel();
-            this.button8 = new System.Windows.Forms.Button();
-            this.button5 = new System.Windows.Forms.Button();
-            this.button7 = new System.Windows.Forms.Button();
-            this.button6 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btnDangxuat = new System.Windows.Forms.Button();
+            this.btnQuanlynguyenlieu = new System.Windows.Forms.Button();
+            this.btnQuanlytaikhoan = new System.Windows.Forms.Button();
+            this.btnThongke = new System.Windows.Forms.Button();
+            this.btnQuanlykho = new System.Windows.Forms.Button();
+            this.btnQuanlyhoadon = new System.Windows.Forms.Button();
+            this.btnQuanlynhommon = new System.Windows.Forms.Button();
+            this.btnQuanlydouong = new System.Windows.Forms.Button();
             this.btnGoimon = new System.Windows.Forms.Button();
             this.btnQuanlyban = new System.Windows.Forms.Button();
             this.btnTrangchu = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.btnCaidat = new System.Windows.Forms.Button();
             this.pnlHeader = new System.Windows.Forms.Panel();
+            this.pnlTrangchu = new System.Windows.Forms.Panel();
             this.btnThongbao = new System.Windows.Forms.Button();
             this.pctAvatar = new System.Windows.Forms.PictureBox();
             this.lblTenNV = new System.Windows.Forms.Label();
             this.lblMota = new System.Windows.Forms.Label();
             this.lblTieude = new System.Windows.Forms.Label();
-            this.pnlTrangchu = new System.Windows.Forms.Panel();
             this.pnlThongke = new System.Windows.Forms.Panel();
-            this.lblSoban = new System.Windows.Forms.Label();
-            this.lblNoidung = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
+            this.label13 = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label12 = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
+            this.lblNoidung = new System.Windows.Forms.Label();
+            this.lblSoban = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.label3 = new System.Windows.Forms.Label();
+            this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.pnlHoadonganday = new System.Windows.Forms.Panel();
+            this.label14 = new System.Windows.Forms.Label();
             this.dgvHoadonganday = new System.Windows.Forms.DataGridView();
             this.MaHD = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colThoigian = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colTongtien = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colTrangthai = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.label9 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.colTennl = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colSolg = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colDV = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colTrangthai1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label13 = new System.Windows.Forms.Label();
-            this.label14 = new System.Windows.Forms.Label();
             this.pnlSideBar.SuspendLayout();
             this.pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pctAvatar)).BeginInit();
@@ -106,14 +106,14 @@
             // pnlSideBar
             // 
             this.pnlSideBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(118)))), ((int)(((byte)(94)))));
-            this.pnlSideBar.Controls.Add(this.button8);
-            this.pnlSideBar.Controls.Add(this.button5);
-            this.pnlSideBar.Controls.Add(this.button7);
-            this.pnlSideBar.Controls.Add(this.button6);
-            this.pnlSideBar.Controls.Add(this.button4);
-            this.pnlSideBar.Controls.Add(this.button3);
-            this.pnlSideBar.Controls.Add(this.button2);
-            this.pnlSideBar.Controls.Add(this.button1);
+            this.pnlSideBar.Controls.Add(this.btnDangxuat);
+            this.pnlSideBar.Controls.Add(this.btnQuanlynguyenlieu);
+            this.pnlSideBar.Controls.Add(this.btnQuanlytaikhoan);
+            this.pnlSideBar.Controls.Add(this.btnThongke);
+            this.pnlSideBar.Controls.Add(this.btnQuanlykho);
+            this.pnlSideBar.Controls.Add(this.btnQuanlyhoadon);
+            this.pnlSideBar.Controls.Add(this.btnQuanlynhommon);
+            this.pnlSideBar.Controls.Add(this.btnQuanlydouong);
             this.pnlSideBar.Controls.Add(this.btnGoimon);
             this.pnlSideBar.Controls.Add(this.btnQuanlyban);
             this.pnlSideBar.Controls.Add(this.btnTrangchu);
@@ -123,113 +123,115 @@
             this.pnlSideBar.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlSideBar.Location = new System.Drawing.Point(0, 0);
             this.pnlSideBar.Name = "pnlSideBar";
-            this.pnlSideBar.Size = new System.Drawing.Size(180, 450);
+            this.pnlSideBar.Size = new System.Drawing.Size(180, 449);
             this.pnlSideBar.TabIndex = 5;
             // 
-            // button8
+            // btnDangxuat
             // 
-            this.button8.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button8.FlatAppearance.BorderSize = 0;
-            this.button8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button8.ForeColor = System.Drawing.Color.White;
-            this.button8.Location = new System.Drawing.Point(32, 395);
-            this.button8.Name = "button8";
-            this.button8.Size = new System.Drawing.Size(108, 25);
-            this.button8.TabIndex = 17;
-            this.button8.Text = "Đăng xuất";
-            this.button8.UseVisualStyleBackColor = true;
+            this.btnDangxuat.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnDangxuat.FlatAppearance.BorderSize = 0;
+            this.btnDangxuat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDangxuat.ForeColor = System.Drawing.Color.White;
+            this.btnDangxuat.Location = new System.Drawing.Point(32, 395);
+            this.btnDangxuat.Name = "btnDangxuat";
+            this.btnDangxuat.Size = new System.Drawing.Size(108, 25);
+            this.btnDangxuat.TabIndex = 17;
+            this.btnDangxuat.Text = "Đăng xuất";
+            this.btnDangxuat.UseVisualStyleBackColor = true;
+            this.btnDangxuat.Click += new System.EventHandler(this.btnDangxuat_Click);
             // 
-            // button5
+            // btnQuanlynguyenlieu
             // 
-            this.button5.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button5.FlatAppearance.BorderSize = 0;
-            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button5.ForeColor = System.Drawing.Color.White;
-            this.button5.Location = new System.Drawing.Point(6, 260);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(174, 20);
-            this.button5.TabIndex = 15;
-            this.button5.Text = "Quản lý nguyên liệu";
-            this.button5.UseVisualStyleBackColor = true;
+            this.btnQuanlynguyenlieu.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnQuanlynguyenlieu.FlatAppearance.BorderSize = 0;
+            this.btnQuanlynguyenlieu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnQuanlynguyenlieu.ForeColor = System.Drawing.Color.White;
+            this.btnQuanlynguyenlieu.Location = new System.Drawing.Point(6, 260);
+            this.btnQuanlynguyenlieu.Name = "btnQuanlynguyenlieu";
+            this.btnQuanlynguyenlieu.Size = new System.Drawing.Size(174, 20);
+            this.btnQuanlynguyenlieu.TabIndex = 15;
+            this.btnQuanlynguyenlieu.Text = "Quản lý nguyên liệu";
+            this.btnQuanlynguyenlieu.UseVisualStyleBackColor = true;
             // 
-            // button7
+            // btnQuanlytaikhoan
             // 
-            this.button7.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button7.FlatAppearance.BorderSize = 0;
-            this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button7.ForeColor = System.Drawing.Color.White;
-            this.button7.Location = new System.Drawing.Point(-37, 312);
-            this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(174, 20);
-            this.button7.TabIndex = 17;
-            this.button7.Text = "Quản lý tài khoản";
-            this.button7.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button7.UseVisualStyleBackColor = true;
+            this.btnQuanlytaikhoan.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnQuanlytaikhoan.FlatAppearance.BorderSize = 0;
+            this.btnQuanlytaikhoan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnQuanlytaikhoan.ForeColor = System.Drawing.Color.White;
+            this.btnQuanlytaikhoan.Location = new System.Drawing.Point(-37, 312);
+            this.btnQuanlytaikhoan.Name = "btnQuanlytaikhoan";
+            this.btnQuanlytaikhoan.Size = new System.Drawing.Size(174, 20);
+            this.btnQuanlytaikhoan.TabIndex = 17;
+            this.btnQuanlytaikhoan.Text = "Quản lý tài khoản";
+            this.btnQuanlytaikhoan.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnQuanlytaikhoan.UseVisualStyleBackColor = true;
+            this.btnQuanlytaikhoan.Click += new System.EventHandler(this.btnQuanlytaikhoan_Click);
             // 
-            // button6
+            // btnThongke
             // 
-            this.button6.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button6.FlatAppearance.BorderSize = 0;
-            this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button6.ForeColor = System.Drawing.Color.White;
-            this.button6.Location = new System.Drawing.Point(-18, 286);
-            this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(174, 20);
-            this.button6.TabIndex = 16;
-            this.button6.Text = "Thống kê";
-            this.button6.UseVisualStyleBackColor = true;
+            this.btnThongke.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnThongke.FlatAppearance.BorderSize = 0;
+            this.btnThongke.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnThongke.ForeColor = System.Drawing.Color.White;
+            this.btnThongke.Location = new System.Drawing.Point(-18, 286);
+            this.btnThongke.Name = "btnThongke";
+            this.btnThongke.Size = new System.Drawing.Size(174, 20);
+            this.btnThongke.TabIndex = 16;
+            this.btnThongke.Text = "Thống kê";
+            this.btnThongke.UseVisualStyleBackColor = true;
             // 
-            // button4
+            // btnQuanlykho
             // 
-            this.button4.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button4.FlatAppearance.BorderSize = 0;
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.ForeColor = System.Drawing.Color.White;
-            this.button4.Location = new System.Drawing.Point(-11, 234);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(174, 20);
-            this.button4.TabIndex = 14;
-            this.button4.Text = "Quản lý kho";
-            this.button4.UseVisualStyleBackColor = true;
+            this.btnQuanlykho.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnQuanlykho.FlatAppearance.BorderSize = 0;
+            this.btnQuanlykho.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnQuanlykho.ForeColor = System.Drawing.Color.White;
+            this.btnQuanlykho.Location = new System.Drawing.Point(-11, 234);
+            this.btnQuanlykho.Name = "btnQuanlykho";
+            this.btnQuanlykho.Size = new System.Drawing.Size(174, 20);
+            this.btnQuanlykho.TabIndex = 14;
+            this.btnQuanlykho.Text = "Quản lý kho";
+            this.btnQuanlykho.UseVisualStyleBackColor = true;
             // 
-            // button3
+            // btnQuanlyhoadon
             // 
-            this.button3.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button3.FlatAppearance.BorderSize = 0;
-            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button3.ForeColor = System.Drawing.Color.White;
-            this.button3.Location = new System.Drawing.Point(0, 208);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(174, 20);
-            this.button3.TabIndex = 13;
-            this.button3.Text = "Quản lý hóa đơn";
-            this.button3.UseVisualStyleBackColor = true;
+            this.btnQuanlyhoadon.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnQuanlyhoadon.FlatAppearance.BorderSize = 0;
+            this.btnQuanlyhoadon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnQuanlyhoadon.ForeColor = System.Drawing.Color.White;
+            this.btnQuanlyhoadon.Location = new System.Drawing.Point(0, 208);
+            this.btnQuanlyhoadon.Name = "btnQuanlyhoadon";
+            this.btnQuanlyhoadon.Size = new System.Drawing.Size(174, 20);
+            this.btnQuanlyhoadon.TabIndex = 13;
+            this.btnQuanlyhoadon.Text = "Quản lý hóa đơn";
+            this.btnQuanlyhoadon.UseVisualStyleBackColor = true;
             // 
-            // button2
+            // btnQuanlynhommon
             // 
-            this.button2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button2.FlatAppearance.BorderSize = 0;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.ForeColor = System.Drawing.Color.White;
-            this.button2.Location = new System.Drawing.Point(33, 182);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(117, 20);
-            this.button2.TabIndex = 12;
-            this.button2.Text = "Quản lý nhóm món";
-            this.button2.UseVisualStyleBackColor = true;
+            this.btnQuanlynhommon.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnQuanlynhommon.FlatAppearance.BorderSize = 0;
+            this.btnQuanlynhommon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnQuanlynhommon.ForeColor = System.Drawing.Color.White;
+            this.btnQuanlynhommon.Location = new System.Drawing.Point(33, 182);
+            this.btnQuanlynhommon.Name = "btnQuanlynhommon";
+            this.btnQuanlynhommon.Size = new System.Drawing.Size(117, 20);
+            this.btnQuanlynhommon.TabIndex = 12;
+            this.btnQuanlynhommon.Text = "Quản lý nhóm món";
+            this.btnQuanlynhommon.UseVisualStyleBackColor = true;
             // 
-            // button1
+            // btnQuanlydouong
             // 
-            this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(40, 156);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(97, 20);
-            this.button1.TabIndex = 11;
-            this.button1.Text = "Quản lý đồ uống";
-            this.button1.UseVisualStyleBackColor = true;
+            this.btnQuanlydouong.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnQuanlydouong.FlatAppearance.BorderSize = 0;
+            this.btnQuanlydouong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnQuanlydouong.ForeColor = System.Drawing.Color.White;
+            this.btnQuanlydouong.Location = new System.Drawing.Point(40, 156);
+            this.btnQuanlydouong.Name = "btnQuanlydouong";
+            this.btnQuanlydouong.Size = new System.Drawing.Size(97, 20);
+            this.btnQuanlydouong.TabIndex = 11;
+            this.btnQuanlydouong.Text = "Quản lý đồ uống";
+            this.btnQuanlydouong.UseVisualStyleBackColor = true;
             // 
             // btnGoimon
             // 
@@ -303,8 +305,16 @@
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(180, 0);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(659, 77);
+            this.pnlHeader.Size = new System.Drawing.Size(786, 77);
             this.pnlHeader.TabIndex = 6;
+            // 
+            // pnlTrangchu
+            // 
+            this.pnlTrangchu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(243)))), ((int)(((byte)(234)))));
+            this.pnlTrangchu.Location = new System.Drawing.Point(0, 73);
+            this.pnlTrangchu.Name = "pnlTrangchu";
+            this.pnlTrangchu.Size = new System.Drawing.Size(676, 418);
+            this.pnlTrangchu.TabIndex = 7;
             // 
             // btnThongbao
             // 
@@ -353,14 +363,6 @@
             this.lblTieude.TabIndex = 0;
             this.lblTieude.Text = "Chào mừng trở lại!";
             // 
-            // pnlTrangchu
-            // 
-            this.pnlTrangchu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(243)))), ((int)(((byte)(234)))));
-            this.pnlTrangchu.Location = new System.Drawing.Point(0, 73);
-            this.pnlTrangchu.Name = "pnlTrangchu";
-            this.pnlTrangchu.Size = new System.Drawing.Size(676, 418);
-            this.pnlTrangchu.TabIndex = 7;
-            // 
             // pnlThongke
             // 
             this.pnlThongke.Controls.Add(this.label13);
@@ -381,50 +383,75 @@
             this.pnlThongke.Size = new System.Drawing.Size(656, 85);
             this.pnlThongke.TabIndex = 7;
             // 
-            // lblSoban
+            // label13
             // 
-            this.lblSoban.AutoSize = true;
-            this.lblSoban.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSoban.Location = new System.Drawing.Point(69, 14);
-            this.lblSoban.Name = "lblSoban";
-            this.lblSoban.Size = new System.Drawing.Size(38, 25);
-            this.lblSoban.TabIndex = 0;
-            this.lblSoban.Text = "12";
+            this.label13.AutoSize = true;
+            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label13.Location = new System.Drawing.Point(452, 9);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(48, 37);
+            this.label13.TabIndex = 18;
+            this.label13.Text = "💰";
             // 
-            // lblNoidung
+            // label8
             // 
-            this.lblNoidung.AutoSize = true;
-            this.lblNoidung.Location = new System.Drawing.Point(71, 45);
-            this.lblNoidung.Name = "lblNoidung";
-            this.lblNoidung.Size = new System.Drawing.Size(67, 13);
-            this.lblNoidung.TabIndex = 1;
-            this.lblNoidung.Text = "Tổng số bàn";
+            this.label8.AutoSize = true;
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.Location = new System.Drawing.Point(144, 14);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(56, 42);
+            this.label8.TabIndex = 17;
+            this.label8.Text = "🧾";
             // 
-            // label1
+            // label6
             // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(424, 33);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(0, 13);
-            this.label1.TabIndex = 3;
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Location = new System.Drawing.Point(292, 14);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(54, 37);
+            this.label6.TabIndex = 16;
+            this.label6.Text = "\t☕";
             // 
-            // label5
+            // label4
             // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(506, 45);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(100, 13);
-            this.label5.TabIndex = 7;
-            this.label5.Text = "Doanh thu hôm nay";
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(24, 14);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(47, 42);
+            this.label4.TabIndex = 15;
+            this.label4.Text = "♜";
             // 
-            // label7
+            // label12
             // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(196, 45);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(92, 13);
-            this.label7.TabIndex = 9;
-            this.label7.Text = "Hóa đơn hôm nay";
+            this.label12.AutoSize = true;
+            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label12.Location = new System.Drawing.Point(194, 14);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(38, 25);
+            this.label12.TabIndex = 14;
+            this.label12.Text = "15";
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label11.Location = new System.Drawing.Point(350, 14);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(38, 25);
+            this.label11.TabIndex = 13;
+            this.label11.Text = "38";
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label10.Location = new System.Drawing.Point(504, 14);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(130, 25);
+            this.label10.TabIndex = 12;
+            this.label10.Text = "2.500.000đ";
             // 
             // label2
             // 
@@ -435,6 +462,51 @@
             this.label2.TabIndex = 11;
             this.label2.Text = "Món đang kinh doanh";
             // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(196, 45);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(92, 13);
+            this.label7.TabIndex = 9;
+            this.label7.Text = "Hóa đơn hôm nay";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(506, 45);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(100, 13);
+            this.label5.TabIndex = 7;
+            this.label5.Text = "Doanh thu hôm nay";
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(424, 33);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(0, 13);
+            this.label1.TabIndex = 3;
+            // 
+            // lblNoidung
+            // 
+            this.lblNoidung.AutoSize = true;
+            this.lblNoidung.Location = new System.Drawing.Point(71, 45);
+            this.lblNoidung.Name = "lblNoidung";
+            this.lblNoidung.Size = new System.Drawing.Size(67, 13);
+            this.lblNoidung.TabIndex = 1;
+            this.lblNoidung.Text = "Tổng số bàn";
+            // 
+            // lblSoban
+            // 
+            this.lblSoban.AutoSize = true;
+            this.lblSoban.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSoban.Location = new System.Drawing.Point(69, 14);
+            this.lblSoban.Name = "lblSoban";
+            this.lblSoban.Size = new System.Drawing.Size(38, 25);
+            this.lblSoban.TabIndex = 0;
+            this.lblSoban.Text = "12";
+            // 
             // panel1
             // 
             this.panel1.Controls.Add(this.label3);
@@ -443,29 +515,6 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(298, 175);
             this.panel1.TabIndex = 8;
-            // 
-            // chart1
-            // 
-            chartArea8.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea8);
-            legend8.Name = "Legend1";
-            this.chart1.Legends.Add(legend8);
-            this.chart1.Location = new System.Drawing.Point(-3, 27);
-            this.chart1.Name = "chart1";
-            series8.ChartArea = "ChartArea1";
-            series8.Color = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(147)))), ((int)(((byte)(96)))));
-            series8.Legend = "Legend1";
-            series8.Name = "Doanh thu";
-            series8.Points.Add(dataPoint43);
-            series8.Points.Add(dataPoint44);
-            series8.Points.Add(dataPoint45);
-            series8.Points.Add(dataPoint46);
-            series8.Points.Add(dataPoint47);
-            series8.Points.Add(dataPoint48);
-            this.chart1.Series.Add(series8);
-            this.chart1.Size = new System.Drawing.Size(301, 148);
-            this.chart1.TabIndex = 0;
-            this.chart1.Text = "chart1";
             // 
             // label3
             // 
@@ -477,6 +526,29 @@
             this.label3.TabIndex = 1;
             this.label3.Text = "Doanh thu theo ngày";
             // 
+            // chart1
+            // 
+            chartArea3.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea3);
+            legend3.Name = "Legend1";
+            this.chart1.Legends.Add(legend3);
+            this.chart1.Location = new System.Drawing.Point(-3, 27);
+            this.chart1.Name = "chart1";
+            series3.ChartArea = "ChartArea1";
+            series3.Color = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(147)))), ((int)(((byte)(96)))));
+            series3.Legend = "Legend1";
+            series3.Name = "Doanh thu";
+            series3.Points.Add(dataPoint13);
+            series3.Points.Add(dataPoint14);
+            series3.Points.Add(dataPoint15);
+            series3.Points.Add(dataPoint16);
+            series3.Points.Add(dataPoint17);
+            series3.Points.Add(dataPoint18);
+            this.chart1.Series.Add(series3);
+            this.chart1.Size = new System.Drawing.Size(301, 148);
+            this.chart1.TabIndex = 0;
+            this.chart1.Text = "chart1";
+            // 
             // pnlHoadonganday
             // 
             this.pnlHoadonganday.Controls.Add(this.label14);
@@ -485,6 +557,16 @@
             this.pnlHoadonganday.Name = "pnlHoadonganday";
             this.pnlHoadonganday.Size = new System.Drawing.Size(378, 175);
             this.pnlHoadonganday.TabIndex = 9;
+            // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label14.Location = new System.Drawing.Point(13, 9);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(126, 16);
+            this.label14.TabIndex = 1;
+            this.label14.Text = "Hóa đơn gần đây";
             // 
             // dgvHoadonganday
             // 
@@ -537,16 +619,6 @@
             this.panel3.Size = new System.Drawing.Size(427, 100);
             this.panel3.TabIndex = 10;
             // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(9, 8);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(144, 16);
-            this.label9.TabIndex = 0;
-            this.label9.Text = "Nguyên liệu sắp hết";
-            // 
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -581,104 +653,34 @@
             this.colTrangthai1.HeaderText = "Trạng Thái";
             this.colTrangthai1.Name = "colTrangthai1";
             // 
-            // label10
+            // label9
             // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(504, 14);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(130, 25);
-            this.label10.TabIndex = 12;
-            this.label10.Text = "2.500.000đ";
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(350, 14);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(38, 25);
-            this.label11.TabIndex = 13;
-            this.label11.Text = "38";
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(194, 14);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(38, 25);
-            this.label12.TabIndex = 14;
-            this.label12.Text = "15";
+            this.label9.AutoSize = true;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.Location = new System.Drawing.Point(9, 8);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(144, 16);
+            this.label9.TabIndex = 0;
+            this.label9.Text = "Nguyên liệu sắp hết";
             // 
             // pictureBox1
             // 
             this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox1.BackgroundImage = global::Nhom11_QuanlyquanCF.Properties.Resources.coffee;
             this.pictureBox1.Image = global::Nhom11_QuanlyquanCF.Properties.Resources.coffee;
-            this.pictureBox1.Location = new System.Drawing.Point(613, 348);
+            this.pictureBox1.Location = new System.Drawing.Point(613, 345);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(214, 97);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 11;
             this.pictureBox1.TabStop = false;
             // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(24, 14);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(47, 42);
-            this.label4.TabIndex = 15;
-            this.label4.Text = "♜";
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(292, 14);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(54, 37);
-            this.label6.TabIndex = 16;
-            this.label6.Text = "\t☕";
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(144, 14);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(56, 42);
-            this.label8.TabIndex = 17;
-            this.label8.Text = "🧾";
-            // 
-            // label13
-            // 
-            this.label13.AutoSize = true;
-            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.Location = new System.Drawing.Point(452, 9);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(48, 37);
-            this.label13.TabIndex = 18;
-            this.label13.Text = "💰";
-            // 
-            // label14
-            // 
-            this.label14.AutoSize = true;
-            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.Location = new System.Drawing.Point(13, 9);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(126, 16);
-            this.label14.TabIndex = 1;
-            this.label14.Text = "Hóa đơn gần đây";
-            // 
             // FrmTrangchu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(243)))), ((int)(((byte)(234)))));
-            this.ClientSize = new System.Drawing.Size(839, 450);
+            this.ClientSize = new System.Drawing.Size(966, 449);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.pnlHoadonganday);
@@ -719,17 +721,17 @@
         private System.Windows.Forms.Label lblTenNV;
         private System.Windows.Forms.Label lblMota;
         private System.Windows.Forms.Label lblTieude;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnQuanlydouong;
         private System.Windows.Forms.Button btnGoimon;
         private System.Windows.Forms.Button btnQuanlyban;
         private System.Windows.Forms.Button btnTrangchu;
-        private System.Windows.Forms.Button button5;
-        private System.Windows.Forms.Button button6;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button8;
-        private System.Windows.Forms.Button button7;
+        private System.Windows.Forms.Button btnQuanlynguyenlieu;
+        private System.Windows.Forms.Button btnThongke;
+        private System.Windows.Forms.Button btnQuanlykho;
+        private System.Windows.Forms.Button btnQuanlyhoadon;
+        private System.Windows.Forms.Button btnQuanlynhommon;
+        private System.Windows.Forms.Button btnDangxuat;
+        private System.Windows.Forms.Button btnQuanlytaikhoan;
         private System.Windows.Forms.Panel pnlTrangchu;
         private System.Windows.Forms.Panel pnlThongke;
         private System.Windows.Forms.Label label5;
