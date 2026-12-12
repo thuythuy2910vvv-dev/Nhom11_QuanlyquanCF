@@ -38,6 +38,144 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
             dtNguyenLieu.Rows.Add("NL005", "Trà đen pha chế", "gam", 1200, 300, "Đang sử dụng");
             dtNguyenLieu.Rows.Add("NL006", "Ly nhựa 500ml", "cái", 250, 100, "Đang sử dụng");
         }
+        // HÀM XỬ LÝ XUẤT KHO & CẢNH BÁO TỒN KHO
+        public static bool KiemTraDuNguyenLieu(string maDU, int soLuongBan, out string thongBaoThieu)
+        {
+            KhoiTaoDuLieuMau();
+            FrmCongThuc.KhoiTaoDuLieuCongThucMau();
+
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            bool duNguyenLieu = true;
+
+            foreach (DataRow ct in FrmCongThuc.dtCongThuc.Rows)
+            {
+                if (ct["MaDU"].ToString() == maDU)
+                {
+                    string maNL = ct["MaNL"].ToString();
+                    double dinhLuongCan = Convert.ToDouble(ct["DinhLuong"]) * soLuongBan;
+
+                    foreach (DataRow nl in dtNguyenLieu.Rows)
+                    {
+                        if (nl["MaNL"].ToString() == maNL)
+                        {
+                            double tonHienTai = Convert.ToDouble(nl["SoLuongTon"]);
+                            string tenNL = nl["TenNL"].ToString();
+                            string dvt = nl["DonViTinh"].ToString();
+
+                            if (tonHienTai < dinhLuongCan)
+                            {
+                                duNguyenLieu = false;
+                                sb.AppendLine($"- {tenNL}: cần {dinhLuongCan} {dvt}, trong kho chỉ còn {tonHienTai} {dvt}");
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+
+            thongBaoThieu = sb.ToString();
+            return duNguyenLieu;
+        }
+
+        public static bool XuatKhoTheoMon(string maDU, int soLuongBan)
+        {
+            if (!KiemTraDuNguyenLieu(maDU, soLuongBan, out string thongBaoThieu))
+            {
+                MessageBox.Show("Không đủ nguyên liệu trong kho để xuất bán:\n" + thongBaoThieu,
+                    "Cảnh báo thiếu nguyên liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            bool coNguyenLieuChamNguong = false;
+
+            foreach (DataRow ct in FrmCongThuc.dtCongThuc.Rows)
+            {
+                if (ct["MaDU"].ToString() == maDU)
+                {
+                    string maNL = ct["MaNL"].ToString();
+                    double luongXuat = Convert.ToDouble(ct["DinhLuong"]) * soLuongBan;
+
+                    foreach (DataRow nl in dtNguyenLieu.Rows)
+                    {
+                        if (nl["MaNL"].ToString() == maNL)
+                        {
+                            double tonSauXuat = Convert.ToDouble(nl["SoLuongTon"]) - luongXuat;
+                            nl["SoLuongTon"] = Math.Max(0, tonSauXuat);
+
+                            double tonMin = Convert.ToDouble(nl["TonToiThieu"]);
+                            if (tonSauXuat <= tonMin)
+                            {
+                                coNguyenLieuChamNguong = true;
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (coNguyenLieuChamNguong)
+            {
+                HienThiCanhBaoTonKho(false);
+            }
+
+            return true;
+        }
+
+        public static void HienThiCanhBaoTonKho(bool thongBaoNeuDu = false)
+        {
+            KhoiTaoDuLieuMau();
+            System.Text.StringBuilder dsHetHang = new System.Text.StringBuilder();
+            System.Text.StringBuilder dsSapHet = new System.Text.StringBuilder();
+            int demCanhBao = 0;
+
+            foreach (DataRow row in dtNguyenLieu.Rows)
+            {
+                if (row["TrangThai"].ToString() != "Đang sử dụng") continue;
+
+                double ton = Convert.ToDouble(row["SoLuongTon"]);
+                double min = Convert.ToDouble(row["TonToiThieu"]);
+                string tenNL = row["TenNL"].ToString();
+                string dvt = row["DonViTinh"].ToString();
+
+                if (ton <= 0)
+                {
+                    demCanhBao++;
+                    dsHetHang.AppendLine($"  • {tenNL}: Đã hết sạch (0 / tối thiểu {min} {dvt})");
+                }
+                else if (ton <= min)
+                {
+                    demCanhBao++;
+                    dsSapHet.AppendLine($"  • {tenNL}: Còn {ton} {dvt} (mức tối thiểu {min} {dvt})");
+                }
+            }
+
+            if (demCanhBao > 0)
+            {
+                System.Text.StringBuilder noiDung = new System.Text.StringBuilder();
+                noiDung.AppendLine($"Phát hiện {demCanhBao} nguyên liệu cần nhập bổ sung:\n");
+
+                if (dsHetHang.Length > 0)
+                {
+                    noiDung.AppendLine("[ĐÃ HẾT HÀNG]");
+                    noiDung.AppendLine(dsHetHang.ToString());
+                }
+
+                if (dsSapHet.Length > 0)
+                {
+                    noiDung.AppendLine("[SẮP HẾT HÀNG]");
+                    noiDung.AppendLine(dsSapHet.ToString());
+                }
+
+                noiDung.Append("Vui lòng lập phiếu nhập kho để đảm bảo nguyên liệu pha chế!");
+
+                MessageBox.Show(noiDung.ToString(), "CẢNH BÁO TỒN KHO", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            else if (thongBaoNeuDu)
+            {
+                MessageBox.Show("Tất cả nguyên liệu đang sử dụng đều đảm bảo định mức tồn kho an toàn!",
+                    "Kiểm tra tồn kho", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
         private void FrmNguyenLieu_Load(object sender, EventArgs e)
         {
             KhoiTaoDuLieuMau();
@@ -60,6 +198,8 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
                 if (trangThaiThaoTac == "")
                     HienThiDuLieu(dtNguyenLieu);
             };
+            // Tự động cảnh báo ngay khi mở Form quản lý nguyên liệu
+            HienThiCanhBaoTonKho(false);
         }
         private void KhoiTaoComboBox()
         {

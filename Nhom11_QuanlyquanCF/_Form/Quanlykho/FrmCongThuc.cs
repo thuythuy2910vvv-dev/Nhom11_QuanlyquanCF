@@ -19,6 +19,35 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
         {
             InitializeComponent();
         }
+        public static void KhoiTaoDuLieuCongThucMau()
+        {
+            if (dtCongThuc != null) return;
+
+            dtCongThuc = new DataTable();
+            dtCongThuc.Columns.Add("MaDU", typeof(string));
+            dtCongThuc.Columns.Add("MaNL", typeof(string));
+            dtCongThuc.Columns.Add("DinhLuong", typeof(double));
+
+            // Cà phê đen đá (SP001)
+            dtCongThuc.Rows.Add("SP001", "NL001", 25);
+            dtCongThuc.Rows.Add("SP001", "NL006", 1);
+
+            // Cà phê sữa đá (SP002)
+            dtCongThuc.Rows.Add("SP002", "NL001", 25);
+            dtCongThuc.Rows.Add("SP002", "NL002", 35);
+            dtCongThuc.Rows.Add("SP002", "NL006", 1);
+
+            // Bạc xỉu (SP003)
+            dtCongThuc.Rows.Add("SP003", "NL001", 20);
+            dtCongThuc.Rows.Add("SP003", "NL002", 40);
+            dtCongThuc.Rows.Add("SP003", "NL003", 80);
+            dtCongThuc.Rows.Add("SP003", "NL006", 1);
+
+            // Trà đào cam sả (SP004)
+            dtCongThuc.Rows.Add("SP004", "NL005", 15);
+            dtCongThuc.Rows.Add("SP004", "NL004", 30);
+            dtCongThuc.Rows.Add("SP004", "NL006", 1);
+        }
         private void FrmCongThuc_Load(object sender, EventArgs e)
         {
            FrmNguyenLieu.KhoiTaoDuLieuMau();
