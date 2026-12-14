@@ -25,7 +25,6 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             maHoaDonDaTinh = "";
             string maHoaDon = txtMahoadon.Text.Trim();
 
-            // Xóa kết quả cũ
             txtSoban.Clear();
             txttenthungân.Clear();
             mskNgaylap.Clear();
@@ -48,7 +47,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                     conn.Open();
 
                     string sqlHD = @"
-                SELECT hd.MaHoaDon,b.TenBan, nv.Hoten AS ThuNgan, hd.NgayLap, hd.GiamGia, hd.TrangThai
+                SELECT hd.MaHoaDon,b.TenBan, nv.Hoten AS ThuNgan, hd.NgayLap, hd.GiamGia, hd.TongThanhToan, hd.TrangThai
                 FROM HoaDon hd JOIN Ban b ON hd.MaBan = b.MaBan
                 JOIN NhanVien nv ON hd.MaNhanVien = nv.MaNhanVien
                 WHERE hd.MaHoaDon = @MaHoaDon";
@@ -80,13 +79,8 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                         return;
                     }
 
-                    if (trangThai == "DaThanhToan")
-                    {
-                        MessageBox.Show("Hóa đơn đã thanh toán!");
-                        return;
-                    }
-
-                    if (trangThai != "ChuaThanhToan")
+                    if (trangThai != "ChuaThanhToan" &&
+                        trangThai != "DaThanhToan")
                     {
                         MessageBox.Show("Trạng thái không hợp lệ!");
                         return;
@@ -114,7 +108,6 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                         return;
                     }
 
-                    // Thêm cột thành tiền
                     dtCT.Columns.Add("ThanhTien", typeof(decimal));
 
                     decimal tongTien = 0;
@@ -141,7 +134,6 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                         tongTien += thanhTien;
                     }
 
-                    
                     decimal giamGia =
                         Convert.ToDecimal(hd["GiamGia"]);
 
@@ -151,8 +143,17 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                         return;
                     }
 
-                    
-                    decimal tongThanhToan = tongTien - giamGia;
+                    decimal tongThanhToan;
+
+                    if (trangThai == "DaThanhToan")
+                    {
+                        tongThanhToan =
+                            Convert.ToDecimal(hd["TongThanhToan"]);
+                    }
+                    else
+                    {
+                        tongThanhToan = tongTien - giamGia;
+                    }
 
                     txtSoban.Text = hd["TenBan"].ToString();
 
@@ -162,7 +163,14 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                         Convert.ToDateTime(hd["NgayLap"])
                         .ToString("dd'/'MM'/'yyyy");
 
-                    cboTrangthai.Text = "Chưa thanh toán";
+                    if (trangThai == "DaThanhToan")
+                    {
+                        cboTrangthai.Text = "Đã thanh toán";
+                    }
+                    else
+                    {
+                        cboTrangthai.Text = "Chưa thanh toán";
+                    }
 
                     txtTongthanhtoan.Text =
                         tongThanhToan.ToString(
@@ -177,11 +185,23 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                     dgvChitietthanhtoan.AutoSizeColumnsMode =
                         DataGridViewAutoSizeColumnsMode.Fill;
 
-                    maHoaDonDaTinh = maHoaDon;
-                    MessageBox.Show(
-                        "Tính tổng tiền thành công!\n" +
-                        "Tổng thanh toán: " +
-                        txtTongthanhtoan.Text + " VNĐ");
+                    if (trangThai == "DaThanhToan")
+                    {
+                        maHoaDonDaTinh = "";
+
+                        MessageBox.Show(
+                            "Hóa đơn đã thanh toán!\n" +
+                            "Bạn có thể xem lại chi tiết hóa đơn.");
+                    }
+                    else
+                    {
+                        maHoaDonDaTinh = maHoaDon;
+
+                        MessageBox.Show(
+                            "Tính tổng tiền thành công!\n" +
+                            "Tổng thanh toán: " +
+                            txtTongthanhtoan.Text + " VNĐ");
+                    }
                 }
             }
             catch (Exception ex)
@@ -192,14 +212,23 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
         private void btnXacnhan_Click(object sender, EventArgs e)
         {
-            
             string maHoaDon = txtMahoadon.Text.Trim();
             string phuongThuc = cboPhuongthuc.Text.Trim();
 
             CultureInfo vi = new CultureInfo("vi-VN");
             decimal tongTien;
 
-            
+            if (cboTrangthai.Text == "Đã thanh toán")
+            {
+                MessageBox.Show(
+                    "Hóa đơn này đã thanh toán, không thể thanh toán lại!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
             if (string.IsNullOrWhiteSpace(maHoaDon))
             {
                 MessageBox.Show("Vui lòng nhập mã hóa đơn!");
@@ -325,27 +354,13 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                     -- Thêm dữ liệu thanh toán
                     INSERT INTO ThanhToan
                     (
-                        MaThanhToan,
-                        MaHoaDon,
-                        PhuongThuc,
-                        SoTien,
-                        TienKhachDua,
-                        TienThua,
-                        NgayThanhToan,
-                        TrangThai,
-                        MaGiaoDich
+                        MaThanhToan, MaHoaDon, PhuongThuc, SoTien, TienKhachDua,
+                        TienThua, NgayThanhToan,TrangThai, MaGiaoDich
                     )
                     VALUES
                     (
-                        @MaThanhToan,
-                        @MaHoaDon,
-                        @PhuongThuc,
-                        @TongThanhToan,
-                        NULL,
-                        NULL,
-                        GETDATE(),
-                        N'ThanhCong',
-                        NULL
+                        @MaThanhToan, @MaHoaDon, @PhuongThuc, @TongThanhToan,
+                        NULL, NULL, GETDATE(), N'ThanhCong', NULL
                     );
 
                     -- Cập nhật trạng thái hóa đơn
@@ -439,11 +454,8 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
             cboTrangthai.SelectedIndex = -1;
             cboPhuongthuc.SelectedIndex = -1;
-
             dgvChitietthanhtoan.DataSource = null;
-
             maHoaDonDaTinh = "";
-
             txtMahoadon.Focus();
         }
     }

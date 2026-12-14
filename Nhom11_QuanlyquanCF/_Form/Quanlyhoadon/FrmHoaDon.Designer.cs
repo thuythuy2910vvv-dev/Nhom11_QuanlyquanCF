@@ -324,6 +324,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.btnLammoi.TabIndex = 12;
             this.btnLammoi.Text = "Làm mới";
             this.btnLammoi.UseVisualStyleBackColor = true;
+            this.btnLammoi.Click += new System.EventHandler(this.btnLammoi_Click);
             // 
             // btnThanhtoan
             // 
@@ -509,7 +510,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
         private void txtTongtien_TextChanged(object sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            
         }
 
         private void btnTongTien_Click(object sender, EventArgs e)

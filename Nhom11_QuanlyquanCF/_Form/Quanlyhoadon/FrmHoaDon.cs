@@ -11,15 +11,106 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
         public FrmHoaDon()
         {
             InitializeComponent();
+
+            mskNgaylap.Mask = "00/00/0000";
+
+            txtMahoadon.ReadOnly = false;
+            txtSoban.ReadOnly = true;
+            txttenthungân.ReadOnly = true;
+            mskNgaylap.ReadOnly = true;
+            txtTongtien.ReadOnly = true;
+
+            cboTrangthai.Items.Clear();
+            cboTrangthai.Items.Add("ChuaThanhToan");
+            cboTrangthai.Items.Add("DaThanhToan");
+            cboTrangthai.Items.Add("DaHuy");
+
+            cboTrangthai.DropDownStyle =
+                ComboBoxStyle.DropDownList;
+
+            cboTrangthai.Enabled = false;
+
+            dgvChitiethoadon.ReadOnly = true;
+            dgvChitiethoadon.AllowUserToAddRows = false;
+
+            dgvChitiethoadon.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
+
+            dgvChitiethoadon.MultiSelect = false;
+
             LoadDanhSachHoaDon();
         }
         private string strCon = @"Data Source=DESKTOP-IV2Q32M\SQLEXPRESS;Initial Catalog=QLQuanCafe;Integrated Security=True;Encrypt=False";
+        private string HienThiThongTinHoaDon(string maHoaDon)
+        {
+            using (SqlConnection conn = new SqlConnection(strCon))
+            {
+                conn.Open();
 
+                string sql = @"
+            SELECT hd.MaHoaDon, b.TenBan, nv.Hoten AS ThuNgan, hd.NgayLap,
+                   hd.TongThanhToan, hd.TrangThai
+            FROM HoaDon hd
+            INNER JOIN Ban b
+                ON hd.MaBan = b.MaBan
+            INNER JOIN NhanVien nv
+                ON hd.MaNhanVien = nv.MaNhanVien
+            WHERE hd.MaHoaDon = @MaHoaDon";
+
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.Add(
+                        "@MaHoaDon", SqlDbType.NVarChar, 10
+                    ).Value = maHoaDon;
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            txtMahoadon.Text =
+                                reader["MaHoaDon"].ToString();
+
+                            txtSoban.Text =
+                                reader["TenBan"].ToString();
+
+                            txttenthungân.Text =
+                                reader["ThuNgan"].ToString();
+
+                            mskNgaylap.Text =
+                                Convert.ToDateTime(reader["NgayLap"])
+                                .ToString("dd'/'MM'/'yyyy");
+
+                            txtTongtien.Text =
+                                Convert.ToDecimal(
+                                    reader["TongThanhToan"]
+                                ).ToString("N0",
+                                    new System.Globalization.CultureInfo("vi-VN"));
+
+                            string trangThai =
+                                reader["TrangThai"].ToString();
+
+                            cboTrangthai.Text = trangThai;
+
+                            return trangThai;
+                        }
+                    }
+                }
+            }
+
+            txtSoban.Clear();
+            txttenthungân.Clear();
+            mskNgaylap.Clear();
+            txtTongtien.Clear();
+            cboTrangthai.SelectedIndex = -1;
+            cboTrangthai.Text = "";
+
+            return null;
+        }
         private void btnHuy_Click(object sender, EventArgs e)
         {
             string maHoaDon = txtMahoadon.Text.Trim();
 
-            //Kiểm tra đã chọn hóa đơn chưa
+          
             if (string.IsNullOrWhiteSpace(maHoaDon))
             {
                 MessageBox.Show(
@@ -28,6 +119,44 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
 
+                return;
+            }
+           
+            string trangThai;
+
+            try
+            {
+                trangThai = HienThiThongTinHoaDon(maHoaDon);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi tải hóa đơn: " + ex.Message);
+                return;
+            }
+
+            if (trangThai == null)
+            {
+                MessageBox.Show("Không tìm thấy hóa đơn!");
+                return;
+            }
+
+            if (trangThai == "DaThanhToan")
+            {
+                MessageBox.Show(
+                    "Hóa đơn đã thanh toán, không thể hủy!");
+                return;
+            }
+            if (trangThai == "DaHuy")
+            {
+                MessageBox.Show(
+                    "Hóa đơn này đã được hủy trước đó!");
+                return;
+            }
+
+            // Kiểm tra trạng thái hợp lệ
+            if (trangThai != "ChuaThanhToan")
+            {
+                MessageBox.Show("Trạng thái hóa đơn không hợp lệ!");
                 return;
             }
 
@@ -147,23 +276,25 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                 return;
             }
 
+            try
+            {
+                LoadDanhSachHoaDon();
+                cboTrangthai.Text = "DaHuy";
+                HienThiThongTinHoaDon(maHoaDon);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Đã hủy hóa đơn nhưng chưa tải lại được dữ liệu: "
+                    + ex.Message);
+                return;
+            }
+
             MessageBox.Show(
                 "Hủy hóa đơn thành công!",
                 "Thông báo",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
-
-            // Tải lại danh sách hóa đơn
-            try
-            {
-                LoadDanhSachHoaDon();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    "Đã hủy hóa đơn nhưng chưa tải lại được danh sách: "
-                    + ex.Message);
-            }
         }
 
 
@@ -176,12 +307,8 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                     conn.Open();
 
                     string sql = @"
-                SELECT hd.MaHoaDon,
-                       b.TenBan,
-                       nv.Hoten AS ThuNgan,
-                       hd.NgayLap,
-                       hd.TongThanhToan,
-                       hd.TrangThai
+                SELECT hd.MaHoaDon, b.TenBan, nv.Hoten AS ThuNgan, hd.NgayLap,
+                       hd.TongThanhToan, hd.TrangThai
                 FROM HoaDon hd
                 INNER JOIN Ban b
                     ON hd.MaBan = b.MaBan
@@ -190,9 +317,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                 ORDER BY hd.NgayLap DESC";
 
                     SqlDataAdapter da = new SqlDataAdapter(sql, conn);
-
                     DataTable dt = new DataTable();
-
                     da.Fill(dt);
 
                     dgvChitiethoadon.AutoGenerateColumns = true;
@@ -204,7 +329,6 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                 MessageBox.Show("Lỗi tải hóa đơn: " + ex.Message);
             }
         }
-
         private void dgvHoaDon_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
@@ -214,13 +338,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
             txtMahoadon.Text =
                 row.Cells["MaHoaDon"].Value.ToString();
-
             txtSoban.Text =
                 row.Cells["TenBan"].Value.ToString();
-
             txttenthungân.Text =
                 row.Cells["ThuNgan"].Value.ToString();
-
             mskNgaylap.Text =
             Convert.ToDateTime(row.Cells["NgayLap"].Value)
                 .ToString("dd/MM/yyyy");
@@ -228,13 +349,30 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                 Convert.ToDecimal(
                     row.Cells["TongThanhToan"].Value
                 ).ToString("N0");
-
             cboTrangthai.Text =
                 row.Cells["TrangThai"].Value.ToString();
         }
 
         private void btnTimkiem_Click_1(object sender, EventArgs e)
         {
+            
+            string maHoaDon = txtTimkiem.Text.Trim();
+
+            txtMahoadon.Clear();
+            txtSoban.Clear();
+            txttenthungân.Clear();
+            mskNgaylap.Clear();
+            txtTongtien.Clear();
+            cboTrangthai.SelectedIndex = -1;
+            cboTrangthai.Text = "";
+
+            if (string.IsNullOrWhiteSpace(maHoaDon))
+            {
+                MessageBox.Show("Vui lòng nhập mã hóa đơn!");
+                txtTimkiem.Focus();
+                return;
+            }
+
             try
             {
                 using (SqlConnection conn = new SqlConnection(strCon))
@@ -242,23 +380,18 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                     conn.Open();
 
                     string sql = @"
-                SELECT hd.MaHoaDon,
-                       b.TenBan,
-                       nv.Hoten AS ThuNgan,
-                       hd.NgayLap,
-                       hd.TongThanhToan,
-                       hd.TrangThai
+                SELECT hd.MaHoaDon, b.TenBan, nv.Hoten AS ThuNgan, hd.NgayLap,
+                       hd.TongThanhToan, hd.TrangThai
                 FROM HoaDon hd
                 JOIN Ban b ON hd.MaBan = b.MaBan
                 JOIN NhanVien nv
                     ON hd.MaNhanVien = nv.MaNhanVien
-                WHERE hd.MaHoaDon LIKE @TimKiem";
+                WHERE hd.MaHoaDon = @MaHoaDon";
 
                     SqlCommand cmd = new SqlCommand(sql, conn);
 
                     cmd.Parameters.AddWithValue(
-                        "@TimKiem", "%" + txtTimkiem.Text.Trim() + "%");
-
+                        "@MaHoaDon", maHoaDon);
                     SqlDataAdapter da = new SqlDataAdapter(cmd);
 
                     DataTable dt = new DataTable();
@@ -270,13 +403,55 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                     if (dt.Rows.Count == 0)
                     {
                         MessageBox.Show("Không tìm thấy hóa đơn!");
+                        return;
                     }
+
+                    DataRow row = dt.Rows[0];
+
+                    txtMahoadon.Text =
+                        row["MaHoaDon"].ToString();
+
+                    txtSoban.Text =
+                        row["TenBan"].ToString();
+
+                    txttenthungân.Text =
+                        row["ThuNgan"].ToString();
+
+                    mskNgaylap.Text =
+                        Convert.ToDateTime(row["NgayLap"])
+                        .ToString("dd'/'MM'/'yyyy");
+
+                    txtTongtien.Text =
+                        Convert.ToDecimal(row["TongThanhToan"])
+                        .ToString("N0",
+                            new System.Globalization.CultureInfo("vi-VN"));
+
+                    cboTrangthai.Text =
+                        row["TrangThai"].ToString();
+
+                    dgvChitiethoadon.ClearSelection();
+                    dgvChitiethoadon.Rows[0].Selected = true;
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi: " + ex.Message);
+                MessageBox.Show("Lỗi tìm kiếm: " + ex.Message);
             }
+        }
+
+        private void btnLammoi_Click(object sender, EventArgs e)
+        {
+            txtMahoadon.Clear();
+            txtSoban.Clear();
+            txttenthungân.Clear();
+            mskNgaylap.Clear();
+            txtTongtien.Clear();
+            txtTimkiem.Clear();
+
+            cboTrangthai.SelectedIndex = -1;
+            LoadDanhSachHoaDon();
+            dgvChitiethoadon.ClearSelection();
+            txtMahoadon.Focus();
         }
     }
 }
