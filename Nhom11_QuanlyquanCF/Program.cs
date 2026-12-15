@@ -17,7 +17,7 @@ namespace Nhom11_QuanlyquanCF
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new _Form.Quanlyhoadon.FrmHoaDon());
+            Application.Run(new _Form.Thongke.FrmThongke());
         }
     }
 }

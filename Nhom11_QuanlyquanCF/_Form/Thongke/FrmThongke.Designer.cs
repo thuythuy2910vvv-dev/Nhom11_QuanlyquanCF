@@ -225,7 +225,7 @@ namespace Nhom11_QuanlyquanCF._Form.Thongke
             this.dgvThongke.Name = "dgvThongke";
             this.dgvThongke.RowHeadersWidth = 62;
             this.dgvThongke.RowTemplate.Height = 28;
-            this.dgvThongke.Size = new System.Drawing.Size(928, 285);
+            this.dgvThongke.Size = new System.Drawing.Size(928, 230);
             this.dgvThongke.TabIndex = 18;
             // 
             // label6
@@ -326,7 +326,7 @@ namespace Nhom11_QuanlyquanCF._Form.Thongke
             // btnInbaocao
             // 
             this.btnInbaocao.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnInbaocao.Location = new System.Drawing.Point(844, 906);
+            this.btnInbaocao.Location = new System.Drawing.Point(855, 860);
             this.btnInbaocao.Name = "btnInbaocao";
             this.btnInbaocao.Size = new System.Drawing.Size(128, 74);
             this.btnInbaocao.TabIndex = 13;
@@ -479,7 +479,7 @@ namespace Nhom11_QuanlyquanCF._Form.Thongke
             // btnXuatexcel
             // 
             this.btnXuatexcel.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnXuatexcel.Location = new System.Drawing.Point(610, 906);
+            this.btnXuatexcel.Location = new System.Drawing.Point(610, 860);
             this.btnXuatexcel.Name = "btnXuatexcel";
             this.btnXuatexcel.Size = new System.Drawing.Size(145, 74);
             this.btnXuatexcel.TabIndex = 12;
