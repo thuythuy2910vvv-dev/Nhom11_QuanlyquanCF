@@ -51,7 +51,6 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.btnIn = new System.Windows.Forms.Button();
             this.btnHuy = new System.Windows.Forms.Button();
             this.btnLammoi = new System.Windows.Forms.Button();
-            this.btnThanhtoan = new System.Windows.Forms.Button();
             this.dgvChitiethoadon = new System.Windows.Forms.DataGridView();
             this.cboTrangthai = new System.Windows.Forms.ComboBox();
             this.label5 = new System.Windows.Forms.Label();
@@ -69,6 +68,8 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.DonGia = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ThanhTien = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.GhiChu = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btnThem = new System.Windows.Forms.Button();
+            this.btnLuu = new System.Windows.Forms.Button();
             this.pnlSideBar.SuspendLayout();
             this.pnlHeader.SuspendLayout();
             this.panel.SuspendLayout();
@@ -233,6 +234,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             // panel
             // 
             this.panel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(243)))), ((int)(((byte)(234)))));
+            this.panel.Controls.Add(this.btnLuu);
             this.panel.Controls.Add(this.btnTimkiem);
             this.panel.Controls.Add(this.txtTimkiem);
             this.panel.Controls.Add(this.txtTongtien);
@@ -240,7 +242,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.panel.Controls.Add(this.btnIn);
             this.panel.Controls.Add(this.btnHuy);
             this.panel.Controls.Add(this.btnLammoi);
-            this.panel.Controls.Add(this.btnThanhtoan);
+            this.panel.Controls.Add(this.btnThem);
             this.panel.Controls.Add(this.dgvChitiethoadon);
             this.panel.Controls.Add(this.cboTrangthai);
             this.panel.Controls.Add(this.label5);
@@ -307,7 +309,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             // btnHuy
             // 
             this.btnHuy.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnHuy.Location = new System.Drawing.Point(632, 692);
+            this.btnHuy.Location = new System.Drawing.Point(694, 692);
             this.btnHuy.Name = "btnHuy";
             this.btnHuy.Size = new System.Drawing.Size(128, 45);
             this.btnHuy.TabIndex = 13;
@@ -318,23 +320,13 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             // btnLammoi
             // 
             this.btnLammoi.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLammoi.Location = new System.Drawing.Point(375, 692);
+            this.btnLammoi.Location = new System.Drawing.Point(494, 692);
             this.btnLammoi.Name = "btnLammoi";
             this.btnLammoi.Size = new System.Drawing.Size(112, 45);
             this.btnLammoi.TabIndex = 12;
             this.btnLammoi.Text = "Làm mới";
             this.btnLammoi.UseVisualStyleBackColor = true;
             this.btnLammoi.Click += new System.EventHandler(this.btnLammoi_Click);
-            // 
-            // btnThanhtoan
-            // 
-            this.btnThanhtoan.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnThanhtoan.Location = new System.Drawing.Point(103, 692);
-            this.btnThanhtoan.Name = "btnThanhtoan";
-            this.btnThanhtoan.Size = new System.Drawing.Size(134, 45);
-            this.btnThanhtoan.TabIndex = 11;
-            this.btnThanhtoan.Text = "Thanh toán";
-            this.btnThanhtoan.UseVisualStyleBackColor = true;
             // 
             // dgvChitiethoadon
             // 
@@ -483,6 +475,26 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.GhiChu.Name = "GhiChu";
             this.GhiChu.Width = 150;
             // 
+            // btnThem
+            // 
+            this.btnThem.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnThem.Location = new System.Drawing.Point(71, 692);
+            this.btnThem.Name = "btnThem";
+            this.btnThem.Size = new System.Drawing.Size(148, 45);
+            this.btnThem.TabIndex = 11;
+            this.btnThem.Text = "Thêm hóa đơn";
+            this.btnThem.UseVisualStyleBackColor = true;
+            // 
+            // btnLuu
+            // 
+            this.btnLuu.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLuu.Location = new System.Drawing.Point(303, 692);
+            this.btnLuu.Name = "btnLuu";
+            this.btnLuu.Size = new System.Drawing.Size(112, 45);
+            this.btnLuu.TabIndex = 20;
+            this.btnLuu.Text = "Lưu";
+            this.btnLuu.UseVisualStyleBackColor = true;
+            // 
             // FrmHoaDon
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -552,7 +564,6 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
         private System.Windows.Forms.Button btnIn;
         private System.Windows.Forms.Button btnHuy;
         private System.Windows.Forms.Button btnLammoi;
-        private System.Windows.Forms.Button btnThanhtoan;
         private System.Windows.Forms.TextBox txtTongtien;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.DataGridViewTextBoxColumn STT;
@@ -563,5 +574,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
         private System.Windows.Forms.DataGridViewTextBoxColumn GhiChu;
         private Button btnTimkiem;
         private TextBox txtTimkiem;
+        private Button btnLuu;
+        private Button btnThem;
     }
 }
