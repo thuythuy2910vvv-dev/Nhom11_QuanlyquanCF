@@ -36,6 +36,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
             btnBoqua.Enabled = false;
 
             btnThem.Enabled = true;
+            CapNhatNutTrangThai("");
         }
        
         private void Load_dgvdouong()
@@ -47,10 +48,16 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                     conn.Open();
 
                     string sql = @"
-                SELECT MaDoUong, TenDoUong, MaNhom,
-                       DonGia, DonViTinh, TrangThai
-                FROM DOUONG
-                ORDER BY MaDoUong";
+                    SELECT
+                    MaDoUong,
+                    TenDoUong,
+                    MaNhom,
+                    TenNhom,
+                    DonGia,
+                    DonViTinh,
+                    TrangThai
+                    FROM vw_DOUONG
+                    ORDER BY MaDoUong";
 
                     SqlDataAdapter da = new SqlDataAdapter(sql, conn);
                     DataTable dt = new DataTable();
@@ -85,7 +92,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                     string sql = @"
                 SELECT MaNhom, TenNhom
                 FROM NHOMMON
-                WHERE TrangThai = N'Đang sử dụng'
+                WHERE TrangThai = N'Đang kinh doanh'
                 ORDER BY TenNhom";
 
                     SqlDataAdapter da = new SqlDataAdapter(sql, conn);
@@ -158,32 +165,31 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                     conn.Open();
 
                     string sql = @"
-                SELECT
-                    D.MaDoUong,
-                    D.TenDoUong,
-                    D.MaNhom,
-                    D.DonGia,
-                    D.DonViTinh,
-                    D.TrangThai
-                FROM DOUONG D
-                INNER JOIN NHOMMON N
-                    ON D.MaNhom = N.MaNhom
-                WHERE
+                    SELECT
+                    MaDoUong,
+                    TenDoUong,
+                    MaNhom,
+                    TenNhom,
+                    DonGia,
+                    DonViTinh,
+                    TrangThai
+                    FROM vw_DOUONG
+                    WHERE
                     (
-                        D.MaDoUong LIKE N'%' + @TuKhoa + N'%'
-                        OR D.TenDoUong LIKE N'%' + @TuKhoa + N'%'
+                    MaDoUong LIKE N'%' + @TuKhoa + N'%'
+                    OR TenDoUong LIKE N'%' + @TuKhoa + N'%'
                     )
                     AND
                     (
-                        @Nhom = N'Tất cả nhóm'
-                        OR N.TenNhom = @Nhom
+                    @Nhom = N'Tất cả nhóm'
+                    OR TenNhom = @Nhom
                     )
                     AND
                     (
-                        @TrangThai = N'Tất cả trạng thái'
-                        OR LTRIM(RTRIM(D.TrangThai)) = @TrangThai
+                    @TrangThai = N'Tất cả trạng thái'
+                    OR TrangThai = @TrangThai
                     )
-                ORDER BY D.MaDoUong";
+                    ORDER BY MaDoUong";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
@@ -245,6 +251,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
             txtGia.Clear();
             txtDvt.Clear();
             cboTrangthai.SelectedIndex = -1;
+            CapNhatNutTrangThai("");
         }
 
         private void btnL_Click(object sender, EventArgs e)
@@ -470,7 +477,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
             txtGia.Text = row["DonGia"].ToString();
             txtDvt.Text = row["DonViTinh"].ToString();
             cboTrangthai.Text = row["TrangThai"].ToString();
-
+            CapNhatNutTrangThai(row["TrangThai"].ToString());
             txtMa.Enabled = false;
 
             btnSua.Enabled = true;
@@ -687,6 +694,27 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
             cboTrangthai.Items.Add("Ngừng kinh doanh");
 
             cboTrangthai.SelectedIndex = -1;
+        }
+        private void CapNhatNutTrangThai(string trangThai)
+        {
+            trangThai = (trangThai ?? "").Trim();
+
+            if (trangThai == "Ngừng kinh doanh")
+            {
+                btnNgungkd.Text = "Mở kinh doanh";
+                btnNgungkd.Enabled = true;
+            }
+            else if (trangThai == "Đang kinh doanh")
+            {
+                btnNgungkd.Text = "Ngừng kinh doanh";
+                btnNgungkd.Enabled = true;
+            }
+            else
+            {
+                // Chưa chọn dòng nào
+                btnNgungkd.Text = "Ngừng kinh doanh";
+                btnNgungkd.Enabled = false;
+            }
         }
     }
 }

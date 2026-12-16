@@ -7,7 +7,7 @@ namespace Nhom11_QuanlyquanCF.Class
 	{
 		// Chuoi ket noi SQL Server
 		public static string connectionString =
-            @"Data Source=localhost\SQLEXPRESS;Initial Catalog=QuanlyquanCaphe;Integrated Security=True;Encrypt=False";
+            @"Data Source=localhost;Initial Catalog=QuanLyQuanCaPhe;Integrated Security=True;Encrypt=False";
 
 		// Ham tao ket noi
 		public static SqlConnection GetConnection()
