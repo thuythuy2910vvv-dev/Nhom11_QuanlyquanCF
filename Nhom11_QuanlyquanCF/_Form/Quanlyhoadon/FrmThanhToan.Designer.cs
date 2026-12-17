@@ -211,7 +211,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             // mskNgaylap
             // 
             this.mskNgaylap.Location = new System.Drawing.Point(242, 145);
-            this.mskNgaylap.Mask = "00/00/00";
+            this.mskNgaylap.Mask = "00/00/0000";
             this.mskNgaylap.Name = "mskNgaylap";
             this.mskNgaylap.Size = new System.Drawing.Size(257, 26);
             this.mskNgaylap.TabIndex = 7;
