@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Globalization;
 
 namespace Nhom11_QuanlyquanCF._Form.Quanlykho
 {
@@ -18,6 +19,34 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
         public FrmNhapKho()
         {
             InitializeComponent();
+            CauHinhDgvChiTietNhap();
+        }
+
+        private void CauHinhDgvChiTietNhap()
+        {
+            dgvChiTietNhap.Columns.Clear();
+            dgvChiTietNhap.AutoGenerateColumns = false;
+            dgvChiTietNhap.AllowUserToAddRows = false;
+            dgvChiTietNhap.ReadOnly = true;
+            dgvChiTietNhap.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
+            dgvChiTietNhap.MultiSelect = false;
+            dgvChiTietNhap.RowHeadersVisible = false;
+
+            string[] tenCot = {
+        "STT", "MaNL", "TenNL", "DonViTinh",
+        "SoLuong", "DonGia", "ThanhTien"
+    };
+
+            string[] tieuDe = {
+        "STT", "Mã nguyên liệu", "Tên nguyên liệu",
+        "Đơn vị tính", "Số lượng", "Đơn giá", "Thành tiền"
+    };
+
+            for (int i = 0; i < tenCot.Length; i++)
+            {
+                dgvChiTietNhap.Columns.Add(tenCot[i], tieuDe[i]);
+            }
         }
         private void FrmNhapKho_Load(object sender, EventArgs e)
         {
@@ -124,6 +153,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
         private void HienThiChiTietLenLuoi()
         {
             dgvChiTietNhap.Rows.Clear();
+
             int stt = 1;
 
             foreach (DataRow row in dtChiTietTam.Rows)
@@ -138,7 +168,9 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
                     Convert.ToDecimal(row["ThanhTien"]).ToString("N0")
                 );
             }
-            txtTongTien.Text = TinhTongTienPhieu().ToString("N0") + " VNĐ";
+
+            txtTongTien.Text =
+                TinhTongTienPhieu().ToString("N0") + " VNĐ";
         }
         private void cboNguyenLieu_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -147,16 +179,29 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
                 txtĐVT.Text = drv["DonViTinh"].ToString();
             }
         }
-        private void dgvChiTietNhap_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvChiTietNhap_CellClick(
+            object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
-            {
-                DataGridViewRow row = dgvChiTietNhap.Rows[e.RowIndex];
-                cboNguyenLieu.SelectedValue = row.Cells[1].Value?.ToString();
-                txtĐVT.Text = row.Cells[3].Value?.ToString();
-                txtSoluong.Text = row.Cells[4].Value?.ToString();
-                txtDongia.Text = row.Cells[5].Value?.ToString().Replace(",", "").Replace(".", "");
-            }
+            if (e.RowIndex < 0)
+                return;
+
+            DataGridViewRow row = dgvChiTietNhap.Rows[e.RowIndex];
+
+            if (row.Cells["MaNL"].Value == null)
+                return;
+
+            cboNguyenLieu.SelectedValue =
+                row.Cells["MaNL"].Value.ToString();
+
+            txtĐVT.Text = row.Cells["DonViTinh"].Value.ToString();
+
+            txtSoluong.Text = row.Cells["SoLuong"].Value.ToString();
+
+            decimal donGia = Convert.ToDecimal(
+                dtChiTietTam.Rows[e.RowIndex]["DonGia"]
+            );
+
+            txtDongia.Text = donGia.ToString("0.##");
         }
         private void btnThem_Click(object sender, EventArgs e)
         {
@@ -178,7 +223,12 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
                 return;
             }
             string maNL = cboNguyenLieu.SelectedValue.ToString();
-            string tenNL = cboNguyenLieu.Text;
+            string tenNL = "";
+
+            if (cboNguyenLieu.SelectedItem is DataRowView drv)
+            {
+                tenNL = drv["TenNL"].ToString();
+            }
             string dvt = txtĐVT.Text;
             foreach (DataRow row in dtChiTietTam.Rows)
             {

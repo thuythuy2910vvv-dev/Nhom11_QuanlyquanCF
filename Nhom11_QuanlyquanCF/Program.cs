@@ -1,4 +1,5 @@
-﻿using Nhom11_QuanlyquanCF.Quanlydouong;
+﻿using Nhom11_QuanlyquanCF._Form.Trangchu;
+using Nhom11_QuanlyquanCF.Quanlydouong;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,7 +18,7 @@ namespace Nhom11_QuanlyquanCF
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new _Form.Thongke.FrmThongke());
+            Application.Run(new Taikhoan.FrmDangnhap());
         }
     }
 }

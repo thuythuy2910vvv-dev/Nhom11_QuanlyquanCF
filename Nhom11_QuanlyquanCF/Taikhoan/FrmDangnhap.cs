@@ -108,5 +108,22 @@ namespace Nhom11_QuanlyquanCF.Taikhoan
                 MessageBox.Show("Lỗi kết nối: " + ex.Message);
             }
         }
+
+        private void btnThoat_Click(object sender, EventArgs e)
+        {
+           
+            DialogResult kq = MessageBox.Show(
+                "Bạn có chắc chắn muốn thoát chương trình không?",
+                "Xác nhận thoát",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (kq == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
+        
+    }
     }
 }

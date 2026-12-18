@@ -7,22 +7,22 @@ namespace Nhom11_QuanlyquanCF.Class
     {
         public static bool LaAdmin()
         {
-            return phiendangnhap.MaVaiTro == "1";
+            return phiendangnhap.MaVaiTro == "ADM";
         }
 
         public static bool LaThuNgan()
         {
-            return phiendangnhap.MaVaiTro == "2";
+            return phiendangnhap.MaVaiTro == "TN";
         }
 
         public static bool LaNhanVienPhucVu()
         {
-            return phiendangnhap.MaVaiTro == "3";
+            return phiendangnhap.MaVaiTro == "NV";
         }
 
         public static bool LaQuanLyKho()
         {
-            return phiendangnhap.MaVaiTro == "4";
+            return phiendangnhap.MaVaiTro == "QL";
         }
         public static bool YeuCauAdmin()
         {

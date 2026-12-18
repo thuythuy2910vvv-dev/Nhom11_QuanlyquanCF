@@ -15,7 +15,7 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
     {
         public FrmTrangchu()
         {
-            InitializeComponent();          
+            InitializeComponent();
             ApDungPhanQuyen();
         }
 
@@ -106,5 +106,75 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
 
             frm.ShowDialog();
         }
+
+        private void Moform(Form form)
+        {
+            pnlTrangchu.Controls.Clear();
+
+            form.TopLevel = false;
+            form.FormBorderStyle= FormBorderStyle.None;
+            form.Dock= DockStyle.Fill;
+
+            pnlTrangchu.Controls.Add(form);
+            form.Show();
+        }
+
+        private void FrmTrangchu_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pnlTrangchu_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void btnQuanlyban_Click(object sender, EventArgs e)
+        {
+            Moform(new _Form.Quanlyban.FrmQLBan());
+        }
+
+        private void btnGoimon_Click(object sender, EventArgs e)
+        {
+            Moform(new _Form.Goimon.FrmGoimon());
+        }
+
+        private void btnQuanlydouong_Click(object sender, EventArgs e)
+        {
+            Moform(new Quanlydouong.FrmDouong());
+
+        }
+
+        private void btnQuanlynhommon_Click(object sender, EventArgs e)
+        {
+            Moform(new Quanlydouong.FrmNhomdouong());
+
+        }
+
+        private void btnQuanlyhoadon_Click(object sender, EventArgs e)
+        {
+            Moform(new _Form.Quanlyhoadon.FrmHoaDon());
+
+        }
+
+        private void btnQuanlykho_Click(object sender, EventArgs e)
+        {
+            Moform(new _Form.Quanlykho.FrmNhapKho());
+
+        }
+
+        private void btnQuanlynguyenlieu_Click(object sender, EventArgs e)
+        {
+            Moform(new _Form.Quanlykho.FrmNguyenLieu());
+
+        }
+
+        private void btnThongke_Click(object sender, EventArgs e)
+        {
+            Moform(new _Form.Thongke.FrmThongke());
+
+        }
+
+       
     }
 }

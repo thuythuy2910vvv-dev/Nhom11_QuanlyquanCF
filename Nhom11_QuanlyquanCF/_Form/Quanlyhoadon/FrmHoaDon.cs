@@ -3,6 +3,7 @@ using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
+using Nhom11_QuanlyquanCF.Class;
 
 namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 {
@@ -40,10 +41,9 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
             LoadDanhSachHoaDon();
         }
-        private string strCon = @"Data Source=DESKTOP-IV2Q32M\SQLEXPRESS;Initial Catalog=QLQuanCafe;Integrated Security=True;Encrypt=False";
         private string HienThiThongTinHoaDon(string maHoaDon)
         {
-            using (SqlConnection conn = new SqlConnection(strCon))
+            using (SqlConnection conn = new SqlConnection())
             {
                 conn.Open();
 
@@ -173,7 +173,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(strCon))
+                using (SqlConnection conn = Database.GetConnection())
                 {
                     conn.Open();
 
@@ -302,7 +302,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
         {
             try
             {
-                using (SqlConnection conn = new SqlConnection(strCon))
+                using (SqlConnection conn = Database.GetConnection())
                 {
                     conn.Open();
 
@@ -375,7 +375,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(strCon))
+                using (SqlConnection conn = Database.GetConnection())
                 {
                     conn.Open();
 

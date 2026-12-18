@@ -17,9 +17,9 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
             InitializeComponent();
         }
 
-        public FrmGoimon(int maBan) : this()
-        {
-            KhoiTaoNghiepVuGoiMon(maBan);
-        }
+        //public FrmGoimon(int maBan) : this()
+        //{
+        //    KhoiTaoNghiepVuGoiMon(maBan);
+        //}
     }
 }

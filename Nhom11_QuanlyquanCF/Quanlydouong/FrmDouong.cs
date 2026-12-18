@@ -38,7 +38,8 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
             btnThem.Enabled = true;
             CapNhatNutTrangThai("");
         }
-       
+
+
         private void Load_dgvdouong()
         {
             using (SqlConnection conn = Database.GetConnection())
@@ -48,16 +49,17 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                     conn.Open();
 
                     string sql = @"
-                    SELECT
-                    MaDoUong,
-                    TenDoUong,
-                    MaNhom,
-                    TenNhom,
-                    DonGia,
-                    DonViTinh,
-                    TrangThai
-                    FROM vw_DOUONG
-                    ORDER BY MaDoUong";
+                SELECT
+                    d.MaDoUong,
+                    d.TenDoUong,
+                    d.MaNhom,
+                    n.TenNhom,
+                    d.DonGia,
+                    d.DonViTinh,
+                    d.TrangThai
+                FROM DoUong d
+                LEFT JOIN NHOMMON n ON d.MaNhom = n.MaNhom
+                ORDER BY d.MaDoUong";
 
                     SqlDataAdapter da = new SqlDataAdapter(sql, conn);
                     DataTable dt = new DataTable();
@@ -67,7 +69,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
 
                     colMa1.DataPropertyName = "MaDoUong";
                     colTen.DataPropertyName = "TenDoUong";
-                    colNhom.DataPropertyName = "MaNhom";
+                    colNhom.DataPropertyName = "TenNhom";
                     colDonGia.DataPropertyName = "DonGia";
                     colDVT.DataPropertyName = "DonViTinh";
                     colTrangThai.DataPropertyName = "TrangThai";
@@ -156,6 +158,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
             cboLoctt.SelectedIndex = 0;
         }
 
+
         private void TimKiemVaLoc()
         {
             using (SqlConnection conn = Database.GetConnection())
@@ -165,31 +168,32 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                     conn.Open();
 
                     string sql = @"
-                    SELECT
-                    MaDoUong,
-                    TenDoUong,
-                    MaNhom,
-                    TenNhom,
-                    DonGia,
-                    DonViTinh,
-                    TrangThai
-                    FROM vw_DOUONG
-                    WHERE
-                    (
-                    MaDoUong LIKE N'%' + @TuKhoa + N'%'
-                    OR TenDoUong LIKE N'%' + @TuKhoa + N'%'
-                    )
-                    AND
-                    (
+                SELECT
+                    d.MaDoUong,
+                    d.TenDoUong,
+                    d.MaNhom,
+                    n.TenNhom,
+                    d.DonGia,
+                    d.DonViTinh,
+                    d.TrangThai
+                FROM DoUong d
+                LEFT JOIN NHOMMON n ON d.MaNhom = n.MaNhom
+                WHERE
+                (
+                    d.MaDoUong LIKE N'%' + @TuKhoa + N'%'
+                    OR d.TenDoUong LIKE N'%' + @TuKhoa + N'%'
+                )
+                AND
+                (
                     @Nhom = N'Tất cả nhóm'
-                    OR TenNhom = @Nhom
-                    )
-                    AND
-                    (
+                    OR n.TenNhom = @Nhom
+                )
+                AND
+                (
                     @TrangThai = N'Tất cả trạng thái'
-                    OR TrangThai = @TrangThai
-                    )
-                    ORDER BY MaDoUong";
+                    OR d.TrangThai = @TrangThai
+                )
+                ORDER BY d.MaDoUong";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
@@ -290,7 +294,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                     conn.Open();
 
                     string sql = @"
-                    INSERT INTO DOUONG
+                    INSERT INTO DoUong
                     (
                     MaDoUong,
                     TenDoUong,
@@ -392,7 +396,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                     conn.Open();
 
                     string sql = @"
-                UPDATE DOUONG
+                UPDATE DoUong 
                 SET
                     TenDoUong = @Ten,
                     MaNhom = @MaNhom,
@@ -486,7 +490,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
             btnBoqua.Enabled = true;
 
         }
-      
+
         private void btnXoa_Click(object sender, EventArgs e)
         {
             if (txtMa.Text.Trim() == "")
@@ -512,13 +516,13 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                     conn.Open();
 
                     string sql = @"
-                DELETE FROM DOUONG
+                DELETE FROM DoUong 
                 WHERE MaDoUong = @Ma";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
-                             cmd.Parameters.Add("@Ma", SqlDbType.VarChar, 10)
-                            .Value = txtMa.Text.Trim();
+                        cmd.Parameters.Add("@Ma", SqlDbType.VarChar, 10)
+                       .Value = txtMa.Text.Trim();
 
                         int ketQua = cmd.ExecuteNonQuery();
 
@@ -628,7 +632,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                     conn.Open();
 
                     string sql = @"
-                UPDATE DOUONG
+                UPDATE DoUong 
                 SET TrangThai = @TrangThaiMoi
                 WHERE MaDoUong = @MaDoUong";
 
@@ -716,5 +720,18 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                 btnNgungkd.Enabled = false;
             }
         }
+
+
+
+        private void dgvDoUong_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            // Xử lý khi nhấn vào nội dung ô trong bảng đồ uống
+        }
+
+        private void lblMoTa_Click(object sender, EventArgs e)
+        {
+            // Chưa cần xử lý sự kiện này
+        }
+
     }
 }

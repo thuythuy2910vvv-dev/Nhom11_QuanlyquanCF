@@ -32,30 +32,23 @@
             this.pnlTieude = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.tblNoidung = new System.Windows.Forms.TableLayoutPanel();
-            this.flpDanhmuc = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnCafe = new System.Windows.Forms.Button();
-            this.btnTra = new System.Windows.Forms.Button();
-            this.btnNuocep = new System.Windows.Forms.Button();
-            this.btnGiainhiet = new System.Windows.Forms.Button();
-            this.btnAnvat = new System.Windows.Forms.Button();
-            this.pnlDanhsachmon = new System.Windows.Forms.Panel();
-            this.flpDanhsachmon = new System.Windows.Forms.FlowLayoutPanel();
-            this.lblDanhmuchientai = new System.Windows.Forms.Label();
-            this.pnlChitiet = new System.Windows.Forms.Panel();
-            this.flpGiohang = new System.Windows.Forms.FlowLayoutPanel();
-            this.lblTieudechitiet = new System.Windows.Forms.Label();
-            this.lblTongtien = new System.Windows.Forms.Label();
             this.pnlThanhtoan = new System.Windows.Forms.Panel();
             this.btnXacnhan = new System.Windows.Forms.Button();
             this.btnDong = new System.Windows.Forms.Button();
+            this.pnlChitiet = new System.Windows.Forms.Panel();
+            this.lblTongtien = new System.Windows.Forms.Label();
+            this.lblTieudechitiet = new System.Windows.Forms.Label();
+            this.flpGiohang = new System.Windows.Forms.FlowLayoutPanel();
+            this.pnlDanhsachmon = new System.Windows.Forms.Panel();
+            this.lblDanhmuchientai = new System.Windows.Forms.Label();
+            this.flpDanhsachmon = new System.Windows.Forms.FlowLayoutPanel();
+            this.tblNoidung = new System.Windows.Forms.TableLayoutPanel();
             this.tblTong.SuspendLayout();
             this.pnlTieude.SuspendLayout();
-            this.tblNoidung.SuspendLayout();
-            this.flpDanhmuc.SuspendLayout();
-            this.pnlDanhsachmon.SuspendLayout();
-            this.pnlChitiet.SuspendLayout();
             this.pnlThanhtoan.SuspendLayout();
+            this.pnlChitiet.SuspendLayout();
+            this.pnlDanhsachmon.SuspendLayout();
+            this.tblNoidung.SuspendLayout();
             this.SuspendLayout();
             // 
             // tblTong
@@ -109,195 +102,6 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "GỌI MÓN";
             // 
-            // tblNoidung
-            // 
-            this.tblNoidung.ColumnCount = 3;
-            this.tblNoidung.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 15F));
-            this.tblNoidung.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 43F));
-            this.tblNoidung.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 42F));
-            this.tblNoidung.Controls.Add(this.flpDanhmuc, 0, 0);
-            this.tblNoidung.Controls.Add(this.pnlDanhsachmon, 1, 0);
-            this.tblNoidung.Controls.Add(this.pnlChitiet, 2, 0);
-            this.tblNoidung.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tblNoidung.Location = new System.Drawing.Point(13, 161);
-            this.tblNoidung.Name = "tblNoidung";
-            this.tblNoidung.RowCount = 1;
-            this.tblNoidung.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tblNoidung.Size = new System.Drawing.Size(1529, 758);
-            this.tblNoidung.TabIndex = 1;
-            // 
-            // flpDanhmuc
-            // 
-            this.flpDanhmuc.AutoScroll = true;
-            this.flpDanhmuc.Controls.Add(this.btnCafe);
-            this.flpDanhmuc.Controls.Add(this.btnTra);
-            this.flpDanhmuc.Controls.Add(this.btnNuocep);
-            this.flpDanhmuc.Controls.Add(this.btnGiainhiet);
-            this.flpDanhmuc.Controls.Add(this.btnAnvat);
-            this.flpDanhmuc.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.flpDanhmuc.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flpDanhmuc.Location = new System.Drawing.Point(3, 3);
-            this.flpDanhmuc.Name = "flpDanhmuc";
-            this.flpDanhmuc.Size = new System.Drawing.Size(223, 752);
-            this.flpDanhmuc.TabIndex = 0;
-            this.flpDanhmuc.WrapContents = false;
-            // 
-            // btnCafe
-            // 
-            this.btnCafe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(152)))), ((int)(((byte)(120)))), ((int)(((byte)(95)))));
-            this.btnCafe.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnCafe.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCafe.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCafe.ForeColor = System.Drawing.Color.White;
-            this.btnCafe.Location = new System.Drawing.Point(5, 5);
-            this.btnCafe.Margin = new System.Windows.Forms.Padding(5, 5, 5, 8);
-            this.btnCafe.Name = "btnCafe";
-            this.btnCafe.Size = new System.Drawing.Size(150, 49);
-            this.btnCafe.TabIndex = 0;
-            this.btnCafe.Text = "Cafe";
-            this.btnCafe.UseVisualStyleBackColor = false;
-            // 
-            // btnTra
-            // 
-            this.btnTra.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(217)))), ((int)(((byte)(200)))));
-            this.btnTra.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnTra.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTra.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTra.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(75)))), ((int)(((byte)(53)))));
-            this.btnTra.Location = new System.Drawing.Point(5, 67);
-            this.btnTra.Margin = new System.Windows.Forms.Padding(5, 5, 5, 8);
-            this.btnTra.Name = "btnTra";
-            this.btnTra.Size = new System.Drawing.Size(150, 49);
-            this.btnTra.TabIndex = 1;
-            this.btnTra.Text = "Trà";
-            this.btnTra.UseVisualStyleBackColor = false;
-            // 
-            // btnNuocep
-            // 
-            this.btnNuocep.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(217)))), ((int)(((byte)(200)))));
-            this.btnNuocep.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnNuocep.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnNuocep.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnNuocep.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(75)))), ((int)(((byte)(53)))));
-            this.btnNuocep.Location = new System.Drawing.Point(5, 129);
-            this.btnNuocep.Margin = new System.Windows.Forms.Padding(5, 5, 5, 8);
-            this.btnNuocep.Name = "btnNuocep";
-            this.btnNuocep.Size = new System.Drawing.Size(150, 49);
-            this.btnNuocep.TabIndex = 2;
-            this.btnNuocep.Text = "Nước ép";
-            this.btnNuocep.UseVisualStyleBackColor = false;
-            // 
-            // btnGiainhiet
-            // 
-            this.btnGiainhiet.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(217)))), ((int)(((byte)(200)))));
-            this.btnGiainhiet.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnGiainhiet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnGiainhiet.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnGiainhiet.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(75)))), ((int)(((byte)(53)))));
-            this.btnGiainhiet.Location = new System.Drawing.Point(5, 191);
-            this.btnGiainhiet.Margin = new System.Windows.Forms.Padding(5, 5, 5, 8);
-            this.btnGiainhiet.Name = "btnGiainhiet";
-            this.btnGiainhiet.Size = new System.Drawing.Size(150, 49);
-            this.btnGiainhiet.TabIndex = 3;
-            this.btnGiainhiet.Text = "Giải nhiệt";
-            this.btnGiainhiet.UseVisualStyleBackColor = false;
-            // 
-            // btnAnvat
-            // 
-            this.btnAnvat.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(217)))), ((int)(((byte)(200)))));
-            this.btnAnvat.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnAnvat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAnvat.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAnvat.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(75)))), ((int)(((byte)(53)))));
-            this.btnAnvat.Location = new System.Drawing.Point(5, 253);
-            this.btnAnvat.Margin = new System.Windows.Forms.Padding(5, 5, 5, 8);
-            this.btnAnvat.Name = "btnAnvat";
-            this.btnAnvat.Size = new System.Drawing.Size(150, 49);
-            this.btnAnvat.TabIndex = 4;
-            this.btnAnvat.Text = "Ăn vặt";
-            this.btnAnvat.UseVisualStyleBackColor = false;
-            // 
-            // pnlDanhsachmon
-            // 
-            this.pnlDanhsachmon.Controls.Add(this.flpDanhsachmon);
-            this.pnlDanhsachmon.Controls.Add(this.lblDanhmuchientai);
-            this.pnlDanhsachmon.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlDanhsachmon.Location = new System.Drawing.Point(232, 3);
-            this.pnlDanhsachmon.Name = "pnlDanhsachmon";
-            this.pnlDanhsachmon.Size = new System.Drawing.Size(651, 752);
-            this.pnlDanhsachmon.TabIndex = 1;
-            // 
-            // flpDanhsachmon
-            // 
-            this.flpDanhsachmon.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.flpDanhsachmon.AutoScroll = true;
-            this.flpDanhsachmon.Location = new System.Drawing.Point(5, 55);
-            this.flpDanhsachmon.Name = "flpDanhsachmon";
-            this.flpDanhsachmon.Size = new System.Drawing.Size(590, 620);
-            this.flpDanhsachmon.TabIndex = 1;
-            // 
-            // lblDanhmuchientai
-            // 
-            this.lblDanhmuchientai.AutoSize = true;
-            this.lblDanhmuchientai.Font = new System.Drawing.Font("Times New Roman", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDanhmuchientai.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(75)))), ((int)(((byte)(53)))));
-            this.lblDanhmuchientai.Location = new System.Drawing.Point(10, 10);
-            this.lblDanhmuchientai.Name = "lblDanhmuchientai";
-            this.lblDanhmuchientai.Size = new System.Drawing.Size(83, 37);
-            this.lblDanhmuchientai.TabIndex = 0;
-            this.lblDanhmuchientai.Text = "Cafe";
-            // 
-            // pnlChitiet
-            // 
-            this.pnlChitiet.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(248)))), ((int)(((byte)(243)))));
-            this.pnlChitiet.Controls.Add(this.flpGiohang);
-            this.pnlChitiet.Controls.Add(this.lblTieudechitiet);
-            this.pnlChitiet.Controls.Add(this.lblTongtien);
-            this.pnlChitiet.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlChitiet.Location = new System.Drawing.Point(889, 3);
-            this.pnlChitiet.Name = "pnlChitiet";
-            this.pnlChitiet.Size = new System.Drawing.Size(637, 752);
-            this.pnlChitiet.TabIndex = 2;
-            // 
-            // flpGiohang
-            // 
-            this.flpGiohang.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.flpGiohang.AutoSize = true;
-            this.flpGiohang.BackColor = System.Drawing.Color.White;
-            this.flpGiohang.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flpGiohang.Location = new System.Drawing.Point(70, 108);
-            this.flpGiohang.Name = "flpGiohang";
-            this.flpGiohang.Size = new System.Drawing.Size(200, 100);
-            this.flpGiohang.TabIndex = 1;
-            this.flpGiohang.WrapContents = false;
-            // 
-            // lblTieudechitiet
-            // 
-            this.lblTieudechitiet.AutoSize = true;
-            this.lblTieudechitiet.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(75)))), ((int)(((byte)(53)))));
-            this.lblTieudechitiet.Font = new System.Drawing.Font("Times New Roman", 19.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTieudechitiet.ForeColor = System.Drawing.Color.White;
-            this.lblTieudechitiet.Location = new System.Drawing.Point(55, 37);
-            this.lblTieudechitiet.Name = "lblTieudechitiet";
-            this.lblTieudechitiet.Size = new System.Drawing.Size(309, 36);
-            this.lblTieudechitiet.TabIndex = 0;
-            this.lblTieudechitiet.Text = "CHI TIẾT GỌI MÓN";
-            // 
-            // lblTongtien
-            // 
-            this.lblTongtien.AutoSize = true;
-            this.lblTongtien.Font = new System.Drawing.Font("Times New Roman", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTongtien.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(75)))), ((int)(((byte)(53)))));
-            this.lblTongtien.Location = new System.Drawing.Point(35, 695);
-            this.lblTongtien.Name = "lblTongtien";
-            this.lblTongtien.Size = new System.Drawing.Size(163, 37);
-            this.lblTongtien.TabIndex = 1;
-            this.lblTongtien.Text = "Tổng tiền:";
-            // 
             // pnlThanhtoan
             // 
             this.pnlThanhtoan.Controls.Add(this.btnXacnhan);
@@ -335,6 +139,104 @@
             this.btnDong.Text = "Đóng";
             this.btnDong.UseVisualStyleBackColor = false;
             // 
+            // pnlChitiet
+            // 
+            this.pnlChitiet.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(248)))), ((int)(((byte)(243)))));
+            this.pnlChitiet.Controls.Add(this.flpGiohang);
+            this.pnlChitiet.Controls.Add(this.lblTieudechitiet);
+            this.pnlChitiet.Controls.Add(this.lblTongtien);
+            this.pnlChitiet.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlChitiet.Location = new System.Drawing.Point(889, 3);
+            this.pnlChitiet.Name = "pnlChitiet";
+            this.pnlChitiet.Size = new System.Drawing.Size(637, 752);
+            this.pnlChitiet.TabIndex = 2;
+            // 
+            // lblTongtien
+            // 
+            this.lblTongtien.AutoSize = true;
+            this.lblTongtien.Font = new System.Drawing.Font("Times New Roman", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTongtien.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(75)))), ((int)(((byte)(53)))));
+            this.lblTongtien.Location = new System.Drawing.Point(35, 695);
+            this.lblTongtien.Name = "lblTongtien";
+            this.lblTongtien.Size = new System.Drawing.Size(163, 37);
+            this.lblTongtien.TabIndex = 1;
+            this.lblTongtien.Text = "Tổng tiền:";
+            // 
+            // lblTieudechitiet
+            // 
+            this.lblTieudechitiet.AutoSize = true;
+            this.lblTieudechitiet.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(75)))), ((int)(((byte)(53)))));
+            this.lblTieudechitiet.Font = new System.Drawing.Font("Times New Roman", 19.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTieudechitiet.ForeColor = System.Drawing.Color.White;
+            this.lblTieudechitiet.Location = new System.Drawing.Point(55, 37);
+            this.lblTieudechitiet.Name = "lblTieudechitiet";
+            this.lblTieudechitiet.Size = new System.Drawing.Size(309, 36);
+            this.lblTieudechitiet.TabIndex = 0;
+            this.lblTieudechitiet.Text = "CHI TIẾT GỌI MÓN";
+            // 
+            // flpGiohang
+            // 
+            this.flpGiohang.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.flpGiohang.AutoSize = true;
+            this.flpGiohang.BackColor = System.Drawing.Color.White;
+            this.flpGiohang.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.flpGiohang.Location = new System.Drawing.Point(70, 108);
+            this.flpGiohang.Name = "flpGiohang";
+            this.flpGiohang.Size = new System.Drawing.Size(200, 100);
+            this.flpGiohang.TabIndex = 1;
+            this.flpGiohang.WrapContents = false;
+            // 
+            // pnlDanhsachmon
+            // 
+            this.pnlDanhsachmon.Controls.Add(this.flpDanhsachmon);
+            this.pnlDanhsachmon.Controls.Add(this.lblDanhmuchientai);
+            this.pnlDanhsachmon.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlDanhsachmon.Location = new System.Drawing.Point(232, 3);
+            this.pnlDanhsachmon.Name = "pnlDanhsachmon";
+            this.pnlDanhsachmon.Size = new System.Drawing.Size(651, 752);
+            this.pnlDanhsachmon.TabIndex = 1;
+            // 
+            // lblDanhmuchientai
+            // 
+            this.lblDanhmuchientai.AutoSize = true;
+            this.lblDanhmuchientai.Font = new System.Drawing.Font("Times New Roman", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDanhmuchientai.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(75)))), ((int)(((byte)(53)))));
+            this.lblDanhmuchientai.Location = new System.Drawing.Point(10, 10);
+            this.lblDanhmuchientai.Name = "lblDanhmuchientai";
+            this.lblDanhmuchientai.Size = new System.Drawing.Size(83, 37);
+            this.lblDanhmuchientai.TabIndex = 0;
+            this.lblDanhmuchientai.Text = "Cafe";
+            // 
+            // flpDanhsachmon
+            // 
+            this.flpDanhsachmon.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.flpDanhsachmon.AutoScroll = true;
+            this.flpDanhsachmon.Location = new System.Drawing.Point(17, 55);
+            this.flpDanhsachmon.Name = "flpDanhsachmon";
+            this.flpDanhsachmon.Size = new System.Drawing.Size(578, 620);
+            this.flpDanhsachmon.TabIndex = 1;
+            // 
+            // tblNoidung
+            // 
+            this.tblNoidung.ColumnCount = 3;
+            this.tblNoidung.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 15F));
+            this.tblNoidung.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 43F));
+            this.tblNoidung.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 42F));
+            this.tblNoidung.Controls.Add(this.pnlDanhsachmon, 1, 0);
+            this.tblNoidung.Controls.Add(this.pnlChitiet, 2, 0);
+            this.tblNoidung.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tblNoidung.Location = new System.Drawing.Point(13, 161);
+            this.tblNoidung.Name = "tblNoidung";
+            this.tblNoidung.RowCount = 1;
+            this.tblNoidung.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tblNoidung.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tblNoidung.Size = new System.Drawing.Size(1529, 758);
+            this.tblNoidung.TabIndex = 1;
+            // 
             // FrmGoimon
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 19F);
@@ -351,13 +253,12 @@
             this.tblTong.ResumeLayout(false);
             this.pnlTieude.ResumeLayout(false);
             this.pnlTieude.PerformLayout();
-            this.tblNoidung.ResumeLayout(false);
-            this.flpDanhmuc.ResumeLayout(false);
-            this.pnlDanhsachmon.ResumeLayout(false);
-            this.pnlDanhsachmon.PerformLayout();
+            this.pnlThanhtoan.ResumeLayout(false);
             this.pnlChitiet.ResumeLayout(false);
             this.pnlChitiet.PerformLayout();
-            this.pnlThanhtoan.ResumeLayout(false);
+            this.pnlDanhsachmon.ResumeLayout(false);
+            this.pnlDanhsachmon.PerformLayout();
+            this.tblNoidung.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -368,22 +269,16 @@
         private System.Windows.Forms.Panel pnlTieude;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Panel pnlThanhtoan;
+        private System.Windows.Forms.Button btnXacnhan;
+        private System.Windows.Forms.Button btnDong;
         private System.Windows.Forms.TableLayoutPanel tblNoidung;
-        private System.Windows.Forms.FlowLayoutPanel flpDanhmuc;
-        private System.Windows.Forms.Button btnCafe;
-        private System.Windows.Forms.Button btnTra;
-        private System.Windows.Forms.Button btnNuocep;
-        private System.Windows.Forms.Button btnGiainhiet;
-        private System.Windows.Forms.Button btnAnvat;
         private System.Windows.Forms.Panel pnlDanhsachmon;
         private System.Windows.Forms.FlowLayoutPanel flpDanhsachmon;
         private System.Windows.Forms.Label lblDanhmuchientai;
         private System.Windows.Forms.Panel pnlChitiet;
-        private System.Windows.Forms.Label lblTieudechitiet;
         private System.Windows.Forms.FlowLayoutPanel flpGiohang;
-        private System.Windows.Forms.Panel pnlThanhtoan;
-        private System.Windows.Forms.Button btnXacnhan;
-        private System.Windows.Forms.Button btnDong;
+        private System.Windows.Forms.Label lblTieudechitiet;
         private System.Windows.Forms.Label lblTongtien;
     }
 }
