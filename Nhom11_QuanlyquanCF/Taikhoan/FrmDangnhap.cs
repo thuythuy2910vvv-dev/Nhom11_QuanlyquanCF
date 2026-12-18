@@ -1,4 +1,4 @@
-﻿using Nhom11_QuanlyquanCF._Form.Trangchu;
+﻿using Nhom11_QuanlyquanCF._Form.Trangchu_;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

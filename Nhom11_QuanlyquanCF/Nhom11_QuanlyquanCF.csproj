@@ -128,10 +128,10 @@
     <Compile Include="_Form\Thongke\FrmThongke.Designer.cs">
       <DependentUpon>FrmThongke.cs</DependentUpon>
     </Compile>
-    <Compile Include="_Form\Trangchu\FrmTrangchu.cs">
+    <Compile Include="_Form\Trangchu_\FrmTrangchu.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="_Form\Trangchu\FrmTrangchu.Designer.cs">
+    <Compile Include="_Form\Trangchu_\FrmTrangchu.Designer.cs">
       <DependentUpon>FrmTrangchu.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="Quanlydouong\FrmDouong.resx">
@@ -175,7 +175,7 @@
     <EmbeddedResource Include="_Form\Thongke\FrmThongke.resx">
       <DependentUpon>FrmThongke.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="_Form\Trangchu\FrmTrangchu.resx">
+    <EmbeddedResource Include="_Form\Trangchu_\FrmTrangchu.resx">
       <DependentUpon>FrmTrangchu.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
