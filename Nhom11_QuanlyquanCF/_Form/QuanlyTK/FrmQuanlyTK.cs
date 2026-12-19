@@ -44,22 +44,24 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
         private void LoadVaiTro()
         {
             DataTable dt = new DataTable();
-            dt.Columns.Add("MaVaiTro", typeof(int));
+            dt.Columns.Add("MaVaiTro", typeof(string));
             dt.Columns.Add("TenVaiTro", typeof(string));
 
-            dt.Rows.Add(1, "Admin");
-            dt.Rows.Add(2, "Thu ngân");
-            dt.Rows.Add(3, "Nhân viên phục vụ");
-            dt.Rows.Add(4, "Quản lý kho");
+            dt.Rows.Add("ADM", "Quản trị viên");
+            dt.Rows.Add("QLY", "Quản lý");
+            dt.Rows.Add("TN", "Thu ngân");
+            dt.Rows.Add("NV", "Nhân viên");
+            dt.Rows.Add("PC", "Pha chế");
 
             cboVaitro2.DataSource = dt.Copy();
             cboVaitro2.DisplayMember = "TenVaiTro";
             cboVaitro2.ValueMember = "MaVaiTro";
 
             DataTable dtLoc = dt.Copy();
-            dtLoc.Rows.InsertAt(dtLoc.NewRow(), 0);
-            dtLoc.Rows[0]["MaVaiTro"] = 0;
-            dtLoc.Rows[0]["TenVaiTro"] = "Tất cả";
+            DataRow tatCa = dtLoc.NewRow();
+            tatCa["MaVaiTro"] = "";
+            tatCa["TenVaiTro"] = "Tất cả";
+            dtLoc.Rows.InsertAt(tatCa, 0);
 
             cboVaitro1.DataSource = dtLoc;
             cboVaitro1.DisplayMember = "TenVaiTro";
@@ -93,26 +95,23 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                 {
                     string sql = @"
                         SELECT
-                            MaTaiKhoan,
-                            TenDangNhap,
-                            MatKhau,
-                            HoTen,
-                            SoDienThoai,
-                            Email,
-                            MaVaiTro,
-                            CASE MaVaiTro
-                                WHEN 1 THEN N'Admin'
-                                WHEN 2 THEN N'Thu ngân'
-                                WHEN 3 THEN N'Nhân viên phục vụ'
-                                WHEN 4 THEN N'Quản lý kho'
-                            END AS TenVaiTro,
-                            TrangThai,
-                            CASE
-                                WHEN TrangThai = 1 THEN N'Hoạt động'
+                            tk.MaTaiKhoan,
+                            tk.TenDangNhap,
+                            tk.MatKhau,
+                            tk.HoTen,
+                            tk.SoDienThoai,
+                            tk.Email,
+                            tk.MaVaiTro,
+                            vt.TenVaiTro,
+                            tk.TrangThai,
+                            CASE WHEN tk.TrangThai = 1
+                                THEN N'Hoạt động'
                                 ELSE N'Đã khóa'
                             END AS TenTrangThai,
-                            NgayTao
-                        FROM tblTaiKhoan";
+                            tk.NgayTao
+                        FROM dbo.tblTaiKhoan AS tk
+                        INNER JOIN dbo.tblVaiTro AS vt
+                            ON tk.MaVaiTro = vt.MaVaiTro";
 
                     SqlDataAdapter da = new SqlDataAdapter(sql, conn);
                     DataTable dt = new DataTable();
@@ -163,7 +162,7 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
             txtSoDT.Text = row.Cells["SoDienThoai"].Value.ToString();
 
             cboVaitro2.SelectedValue =
-                Convert.ToInt32(row.Cells["MaVaiTro"].Value);
+                row.Cells["MaVaiTro"].Value.ToString();
 
             cboTrangthai2.SelectedIndex =
                 Convert.ToBoolean(row.Cells["TrangThai"].Value) ? 0 : 1;
@@ -340,8 +339,8 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                         cmd.Parameters.AddWithValue("@MaVaiTro",
                             Convert.ToInt32(cboVaitro2.SelectedValue));
 
-                        cmd.Parameters.AddWithValue("@TrangThai",
-                            cboTrangthai2.SelectedIndex == 0);
+                        cmd.Parameters.Add("@TrangThai", SqlDbType.Bit).Value =
+                            cboTrangthai2.SelectedIndex == 0;
 
                         if (!dangThem)
                         {
@@ -408,8 +407,8 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
                         cmd.Parameters.AddWithValue("@TrangThai", trangThaiMoi);
-                        cmd.Parameters.AddWithValue("@MaTK",
-                            Convert.ToInt32(txtMaTK.Text));
+                        cmd.Parameters.Add("@MaVaiTro", SqlDbType.VarChar, 3).Value =
+                            cboVaitro2.SelectedValue.ToString();
 
                         cmd.ExecuteNonQuery();
                     }

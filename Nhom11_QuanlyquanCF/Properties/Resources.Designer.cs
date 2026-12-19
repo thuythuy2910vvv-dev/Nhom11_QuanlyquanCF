@@ -69,5 +69,15 @@ namespace Nhom11_QuanlyquanCF.Properties {
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap logomaycofffee {
+            get {
+                object obj = ResourceManager.GetObject("logomaycofffee", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }
