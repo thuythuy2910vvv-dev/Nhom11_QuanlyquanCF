@@ -1,21 +1,23 @@
-﻿using System;
+﻿using Nhom11_QuanlyquanCF.Class;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Drawing.Printing;
 using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
+
 namespace Nhom11_QuanlyquanCF._Form.Thongke
 {
     public partial class FrmThongke : Form
     {
-
-        private string strCon = @"Data Source=DESKTOP-IV2Q32M\SQLEXPRESS;Initial Catalog=Quancaphe_V2;Integrated Security=True;Encrypt=False";
+        private string thongTinBaoCao = "";
         public FrmThongke()
         {
             InitializeComponent();
@@ -40,7 +42,7 @@ namespace Nhom11_QuanlyquanCF._Form.Thongke
         }
         private void btnTke_Click(object sender, EventArgs e)
         {
-
+            thongTinBaoCao = "";
             DateTime tuNgay;
             DateTime denNgay;
 
@@ -92,13 +94,12 @@ namespace Nhom11_QuanlyquanCF._Form.Thongke
 
             try
             {
-                using (SqlConnection conn =
-                    new SqlConnection(strCon))
+                using (SqlConnection conn = Database.GetConnection())
                 {
                     conn.Open();
 
-                    // 4. Truy vấn thống kê doanh thu
-                    string sql = @"
+                // Truy vấn thống kê doanh thu
+                string sql = @"
                 ;WITH DuLieu AS
                 (
                     SELECT
@@ -182,8 +183,7 @@ namespace Nhom11_QuanlyquanCF._Form.Thongke
                     END
                   );";
 
-                    using (SqlCommand cmd =
-                        new SqlCommand(sql, conn))
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
                         cmd.Parameters.Add(
                             "@TuNgay", SqlDbType.Date
@@ -201,10 +201,9 @@ namespace Nhom11_QuanlyquanCF._Form.Thongke
                             "@TheoCa", SqlDbType.Bit
                         ).Value = theoCa;
 
-                        SqlDataAdapter da =
-                            new SqlDataAdapter(cmd);
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
 
-                        DataSet ds = new DataSet();
+                 DataSet ds = new DataSet();
 
                         da.Fill(ds);
 
@@ -247,7 +246,12 @@ namespace Nhom11_QuanlyquanCF._Form.Thongke
                             soHoaDonDaThanhToan.ToString();
                         txtTrungbinhhoadon.Text =
                             trungBinh.ToString("N0", vi);
-                        
+                        thongTinBaoCao =
+                        "Từ ngày: " + tuNgay.ToString("dd'/'MM'/'yyyy") +
+                        "Đến ngày: " + denNgay.ToString("dd'/'MM'/'yyyy") +
+                         "\nCa làm việc: " + cboCalamviec.Text +
+                          "\nKiểu thống kê: " + cboKieuthongke.Text;
+
                         if (cboKieuthongke.SelectedIndex == 2)
                         {
                             ThongKeMonBanChay(conn, tuNgay, denNgay, ca);
@@ -262,7 +266,7 @@ namespace Nhom11_QuanlyquanCF._Form.Thongke
                             return;
                         }
 
-                        // 10. Định dạng các cột DataGridView
+                        //Định dạng các cột DataGridView
                         dgvThongke.Columns["Ngay"].HeaderText =
                             "Ngày";
 
@@ -302,6 +306,7 @@ namespace Nhom11_QuanlyquanCF._Form.Thongke
             }
             catch (Exception ex)
             {
+                thongTinBaoCao = "";
                 MessageBox.Show(
                     "Lỗi thống kê: " + ex.Message);
             }
@@ -495,13 +500,13 @@ namespace Nhom11_QuanlyquanCF._Form.Thongke
             CASE TrangThai
 
                 WHEN N'DaThanhToan'
-                    THEN N'Đã thanh toán'
+                THEN N'Đã thanh toán'
 
                 WHEN N'ChuaThanhToan'
-                    THEN N'Chưa thanh toán'
+                THEN N'Chưa thanh toán'
 
                 WHEN N'DaHuy'
-                    THEN N'Đã hủy'
+                THEN N'Đã hủy'
 
             END AS TrangThai,
 
@@ -561,6 +566,241 @@ namespace Nhom11_QuanlyquanCF._Form.Thongke
 
                 MessageBox.Show(
                     "Thống kê hóa đơn theo trạng thái thành công!");
+            }
+        }
+
+        private void btnInbaocao_Click(object sender, EventArgs e)
+        {
+            
+            //Kiểm tra dữ liệu thống kê
+            if (dgvThongke.DataSource == null ||
+                dgvThongke.Rows.Count == 0 ||
+                string.IsNullOrWhiteSpace(thongTinBaoCao))
+            {
+                MessageBox.Show(
+                    "Vui lòng thực hiện thống kê trước khi in báo cáo!");
+                return;
+            }
+
+            try
+            {
+                // Lấy các cột đang hiển thị
+                var cot = dgvThongke.Columns
+                    .Cast<DataGridViewColumn>()
+                    .Where(c => c.Visible)
+                    .OrderBy(c => c.DisplayIndex)
+                    .ToArray();
+
+                if (cot.Length == 0)
+                {
+                    MessageBox.Show("Không có dữ liệu để in!");
+                    return;
+                }
+
+                // Lấy tên tiêu đề các cột
+                string[] tieuDe = cot
+                    .Select(c => c.HeaderText)
+                    .ToArray();
+
+                // Lấy dữ liệu từ DataGridView
+                List<string[]> duLieu = new List<string[]>();
+
+                foreach (DataGridViewRow row in dgvThongke.Rows)
+                {
+                    if (row.IsNewRow)
+                        continue;
+
+                    string[] dong = new string[cot.Length];
+
+                    for (int i = 0; i < cot.Length; i++)
+                    {
+                        dong[i] = Convert.ToString(
+                            row.Cells[cot[i].Index].FormattedValue);
+                    }
+
+                    duLieu.Add(dong);
+                }
+
+                if (duLieu.Count == 0)
+                {
+                    MessageBox.Show("Không có dữ liệu để in!");
+                    return;
+                }
+
+                // Tạo nội dung tổng quan
+                string tongQuan =
+                    thongTinBaoCao +
+
+                    "\nNgày in: " +
+                    DateTime.Now.ToString("dd/MM/yyyy HH:mm") +
+
+                    "\n\nTỔNG QUAN" +
+                    "\nTổng doanh thu: " +
+                    txtTongdoanhthu.Text + " VNĐ" +
+                    "\nTổng số hóa đơn: " +
+                    txtTonghoadon.Text +
+                    "\nHóa đơn đã thanh toán: " +
+                    txtHoadondathanhtoan.Text +
+                    "\nTrung bình hóa đơn: " +
+                    txtTrungbinhhoadon.Text + " VNĐ";
+
+                int dongHienTai = 0;
+
+                // Khởi tạo tài liệu in
+                using (PrintDocument pd = new PrintDocument())
+
+                using (Font fontTieuDe = new Font("Arial", 16, FontStyle.Bold))
+                using (Font fontChu = new Font("Arial", 11))
+                using (Font fontDam = new Font("Arial", 11, FontStyle.Bold))
+                using (PrintPreviewDialog preview = new PrintPreviewDialog())
+                {
+                    // Kiểm tra máy in
+                    if (!pd.PrinterSettings.IsValid)
+                    {
+                        MessageBox.Show(
+                            "Không tìm thấy máy in hợp lệ!");
+                        return;
+                    }
+
+                    pd.DocumentName = "BaoCaoThongKe";
+
+                    // Thiết lập in giấy ngang
+                    pd.DefaultPageSettings.Landscape = true;
+
+                    pd.DefaultPageSettings.Margins =
+                        new Margins(50, 50, 50, 50);
+
+                    // Đặt lại vị trí khi bắt đầu in
+                    pd.BeginPrint += (s, ev) =>
+                    {
+                        dongHienTai = 0;
+                    };
+
+                    // Vẽ nội dung báo cáo
+                    pd.PrintPage += (s, ev) =>
+                    {
+                        Graphics g = ev.Graphics;
+
+                        Rectangle bounds = ev.MarginBounds;
+
+                        float x = bounds.Left;
+                        float y = bounds.Top;
+
+                        // In tiêu đề quán cà phê
+                        g.DrawString(
+                            "QUÁN CÀ PHÊ - NHÓM 11",
+                            fontTieuDe,
+                            Brushes.Black,
+                            x, y);
+
+                        y += 35;
+
+                        // In tiêu đề báo cáo
+                        g.DrawString(
+                            "BÁO CÁO THỐNG KÊ",
+                            fontTieuDe,
+                            Brushes.Black,
+                            x, y);
+
+                        y += 40;
+
+        // In bộ lọc và thông tin tổng quan
+        float caoTongQuan = g.MeasureString( tongQuan,fontChu,bounds.Width).Height + 15;
+            g.DrawString( tongQuan,fontChu, Brushes.Black,
+            new RectangleF(x, y, bounds.Width,caoTongQuan));
+            y += caoTongQuan;
+            g.DrawString( "KẾT QUẢ THỐNG KÊ", fontDam, Brushes.Black,x, y);
+            y += 30;
+         // Tính chiều rộng mỗi cột
+        float rongCot = (float)bounds.Width / cot.Length;
+                bool inTieuDe = true;
+
+                int batDauTrang = dongHienTai;
+
+         // In bảng dữ liệu
+        while (inTieuDe ||  dongHienTai < duLieu.Count)
+            {
+                string[] noiDung = inTieuDe
+                ? tieuDe
+                : duLieu[dongHienTai];
+                Font font = inTieuDe
+                ? fontDam
+                : fontChu;
+                float caoDong = 28;
+         // Tính chiều cao của dòng
+            foreach (string text in noiDung)
+            {
+                float cao = g.MeasureString( text ?? "", font,
+                   Math.Max(1, (int)rongCot - 10)
+                   ).Height + 10;
+                   caoDong = Math.Max(caoDong, cao);
+            }
+           // Kiểm tra chuyển trang
+            if (y + caoDong > bounds.Bottom)
+            {
+                if (inTieuDe ||
+                 dongHienTai == batDauTrang)
+                {
+                    throw new Exception(
+                             "Khổ giấy không đủ để in báo cáo!");
+                }
+                 ev.HasMorePages = true;
+                 return;
+            }
+             // Vẽ từng ô trong bảng
+            for (int i = 0; i < noiDung.Length; i++)
+                {
+                     float xCot = x + i * rongCot;
+            // Tô màu tiêu đề
+            if (inTieuDe)
+            {
+                g.FillRectangle( Brushes.LightGray, xCot, y, rongCot, caoDong);
+            }
+
+            // Vẽ đường viền
+                g.DrawRectangle( Pens.Black, xCot, y, rongCot, caoDong);
+             // Vẽ nội dung ô
+                g.DrawString( noiDung[i] ?? "",font,Brushes.Black,new RectangleF(
+                xCot + 5,
+                y + 5,
+                rongCot - 10,
+                caoDong - 10));
+            }
+
+            y += caoDong;
+
+            if (inTieuDe)
+            {
+                inTieuDe = false;
+            }
+            else
+            {
+            dongHienTai++;
+            }
+        }
+
+        ev.HasMorePages = false;
+};
+
+        // Hiển thị cửa sổ xem trước
+            preview.Document = pd;
+
+            preview.Width = 1100;
+            preview.Height = 750;
+
+            preview.StartPosition =
+                FormStartPosition.CenterScreen;
+
+                preview.ShowDialog();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Lỗi in báo cáo: " + ex.Message,
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
     }

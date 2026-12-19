@@ -156,6 +156,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.btnIn.TabIndex = 14;
             this.btnIn.Text = "In hóa đơn";
             this.btnIn.UseVisualStyleBackColor = true;
+            this.btnIn.Click += new System.EventHandler(this.btnIn_Click);
             // 
             // btnLammoi
             // 

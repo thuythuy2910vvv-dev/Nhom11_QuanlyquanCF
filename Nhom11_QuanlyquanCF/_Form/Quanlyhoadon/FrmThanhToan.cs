@@ -1,9 +1,11 @@
-﻿using System;
+﻿using Nhom11_QuanlyquanCF.Class;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Drawing.Printing;
 using System.Globalization;
 using System.Linq;
 using System.Text;
@@ -18,7 +20,6 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
         {
             InitializeComponent();
         }
-        private string strCon = @"Data Source=DESKTOP-IV2Q32M\SQLEXPRESS;Initial Catalog=Quancaphe_V2;Integrated Security=True;Encrypt=False";
         private string maHoaDonDaTinh = "";
         private void btnTinhtongtien_Click(object sender, EventArgs e)
         {
@@ -39,10 +40,9 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                 txtMahoadon.Focus();
                 return;
             }
-
             try
             {
-                using (SqlConnection conn = new SqlConnection(strCon))
+                using (SqlConnection conn = Database.GetConnection())
                 {
                     conn.Open();
 
@@ -86,69 +86,67 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                         return;
                     }
 
-                    // 3. Lấy chi tiết hóa đơn
-                    string sqlCT = @"
-                SELECT MaDoUong, TenDoUong, SoLuong, DonGia
-                FROM ChiTietHoaDon WHERE MaHoaDon = @MaHoaDon";
+            // 3. Lấy chi tiết hóa đơn
+            string sqlCT = @"
+            SELECT MaDoUong, TenDoUong, SoLuong, DonGia
+            FROM ChiTietHoaDon WHERE MaHoaDon = @MaHoaDon";
 
-                    DataTable dtCT = new DataTable();
+            DataTable dtCT = new DataTable();
 
-                    using (SqlCommand cmd = new SqlCommand(sqlCT, conn))
-                    {
-                        cmd.Parameters.AddWithValue(
-                            "@MaHoaDon", maHoaDon);
+            using (SqlCommand cmd = new SqlCommand(sqlCT, conn))
+                {
+                    cmd.Parameters.AddWithValue(
+                    "@MaHoaDon", maHoaDon);
 
-                        SqlDataAdapter da = new SqlDataAdapter(cmd);
-                        da.Fill(dtCT);
-                    }
+                    SqlDataAdapter da = new SqlDataAdapter(cmd);
+                    da.Fill(dtCT);
+                }
 
-                    if (dtCT.Rows.Count == 0)
-                    {
-                        MessageBox.Show("Hóa đơn chưa có đồ uống!");
-                        return;
-                    }
+                if (dtCT.Rows.Count == 0)
+                {
+                    MessageBox.Show("Hóa đơn chưa có đồ uống!");
+                    return;
+                }
 
-                    dtCT.Columns.Add("ThanhTien", typeof(decimal));
+                dtCT.Columns.Add("ThanhTien", typeof(decimal));
 
-                    decimal tongTien = 0;
+                decimal tongTien = 0;
 
-                    //Tính tổng tiền các đồ uống
-                    foreach (DataRow row in dtCT.Rows)
-                    {
-                        int soLuong =
-                            Convert.ToInt32(row["SoLuong"]);
+                //Tính tổng tiền các đồ uống
+                foreach (DataRow row in dtCT.Rows)
+                {
+                    int soLuong =
+                    Convert.ToInt32(row["SoLuong"]);
 
-                        decimal donGia =
-                            Convert.ToDecimal(row["DonGia"]);
+                    decimal donGia =
+                    Convert.ToDecimal(row["DonGia"]);
 
-                        if (soLuong <= 0 || donGia < 0)
-                        {
-                            MessageBox.Show("Chi tiết hóa đơn không hợp lệ!");
-                            return;
-                        }
+                if (soLuong <= 0 || donGia < 0)
+                {
+                    MessageBox.Show("Chi tiết hóa đơn không hợp lệ!");
+                    return;
+                }
 
-                        decimal thanhTien = soLuong * donGia;
+                    decimal thanhTien = soLuong * donGia;
 
-                        row["ThanhTien"] = thanhTien;
+                    row["ThanhTien"] = thanhTien;
 
-                        tongTien += thanhTien;
-                    }
+                    tongTien += thanhTien;
+                }
 
-                    decimal giamGia =
-                        Convert.ToDecimal(hd["GiamGia"]);
+                decimal giamGia =Convert.ToDecimal(hd["GiamGia"]);
 
-                    if (giamGia < 0 || giamGia > tongTien)
-                    {
-                        MessageBox.Show("Giảm giá không hợp lệ!");
-                        return;
-                    }
+                if (giamGia < 0 || giamGia > tongTien)
+                {
+                 MessageBox.Show("Giảm giá không hợp lệ!");
+                 return;
+                }
 
-                    decimal tongThanhToan;
+                decimal tongThanhToan;
 
                     if (trangThai == "DaThanhToan")
                     {
-                        tongThanhToan =
-                            Convert.ToDecimal(hd["TongThanhToan"]);
+                        tongThanhToan = Convert.ToDecimal(hd["TongThanhToan"]);
                     }
                     else
                     {
@@ -159,9 +157,8 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
                     txttenthungân.Text = hd["ThuNgan"].ToString();
 
-                    mskNgaylap.Text =
-                        Convert.ToDateTime(hd["NgayLap"])
-                        .ToString("dd'/'MM'/'yyyy");
+                    mskNgaylap.Text =Convert.ToDateTime(hd["NgayLap"])
+                    .ToString("dd'/'MM'/'yyyy");
 
                     if (trangThai == "DaThanhToan")
                     {
@@ -173,8 +170,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                     }
 
                     txtTongthanhtoan.Text =
-                        tongThanhToan.ToString(
-                            "N0", new CultureInfo("vi-VN"));
+                        tongThanhToan.ToString("N0", new CultureInfo("vi-VN"));
 
                     dgvChitietthanhtoan.AutoGenerateColumns = true;
                     dgvChitietthanhtoan.DataSource = dtCT;
@@ -189,18 +185,14 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                     {
                         maHoaDonDaTinh = "";
 
-                        MessageBox.Show(
-                            "Hóa đơn đã thanh toán!\n" +
-                            "Bạn có thể xem lại chi tiết hóa đơn.");
+                        MessageBox.Show("Hóa đơn đã thanh toán!\n" + "Bạn có thể xem lại chi tiết hóa đơn.");
                     }
                     else
                     {
                         maHoaDonDaTinh = maHoaDon;
 
-                        MessageBox.Show(
-                            "Tính tổng tiền thành công!\n" +
-                            "Tổng thanh toán: " +
-                            txtTongthanhtoan.Text + " VNĐ");
+                        MessageBox.Show("Tính tổng tiền thành công!\n" +"Tổng thanh toán: " +
+                        txtTongthanhtoan.Text + " VNĐ");
                     }
                 }
             }
@@ -209,7 +201,6 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                 MessageBox.Show("Lỗi tính tổng tiền: " + ex.Message);
             }
         }
-
         private void btnXacnhan_Click(object sender, EventArgs e)
         {
             string maHoaDon = txtMahoadon.Text.Trim();
@@ -220,8 +211,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
             if (cboTrangthai.Text == "Đã thanh toán")
             {
-                MessageBox.Show(
-                    "Hóa đơn này đã thanh toán, không thể thanh toán lại!",
+                MessageBox.Show("Hóa đơn này đã thanh toán, không thể thanh toán lại!",
                     "Thông báo",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
@@ -267,7 +257,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(strCon))
+                using (SqlConnection conn = Database.GetConnection())
                 {
                     conn.Open();
 
@@ -399,19 +389,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
-                        cmd.Parameters.AddWithValue(
-                            "@MaThanhToan",
-                            "TT" + Guid.NewGuid().ToString("N"));
-
-                        cmd.Parameters.AddWithValue(
-                            "@MaHoaDon", maHoaDon);
-
-                        cmd.Parameters.AddWithValue(
-                            "@PhuongThuc", phuongThuc);
-
-                        SqlParameter p = cmd.Parameters.Add(
-                            "@TongTien", SqlDbType.Decimal);
-
+                        cmd.Parameters.AddWithValue("@MaThanhToan","TT" + Guid.NewGuid().ToString("N"));
+                        cmd.Parameters.AddWithValue("@MaHoaDon", maHoaDon);
+                        cmd.Parameters.AddWithValue("@PhuongThuc", phuongThuc);
+                        SqlParameter p = cmd.Parameters.Add("@TongTien", SqlDbType.Decimal);
                         p.Precision = 18;
                         p.Scale = 2;
                         p.Value = tongTien;
@@ -424,25 +405,16 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
                 maHoaDonDaTinh = "";
 
-                MessageBox.Show(
-                    "Thanh toán thành công!" +
-                    "\nMã hóa đơn: " + maHoaDon +
-                    "\nTổng tiền: " +
-                    tongTien.ToString("N0", vi) + " VNĐ",
-                    "Thông báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                MessageBox.Show("Thanh toán thành công!" +"\nMã hóa đơn: " + maHoaDon +
+                    "\nTổng tiền: " +tongTien.ToString("N0", vi) + " VNĐ","Thông báo",
+                    MessageBoxButtons.OK,MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Lỗi thanh toán: " + ex.Message,
-                    "Thông báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi thanh toán: " + ex.Message,"Thông báo",
+                    MessageBoxButtons.OK,MessageBoxIcon.Error);
             }
         }
-
         private void btnLammoi_Click(object sender, EventArgs e)
         {
             
@@ -457,6 +429,258 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             dgvChitietthanhtoan.DataSource = null;
             maHoaDonDaTinh = "";
             txtMahoadon.Focus();
+        }
+
+        private void btnIn_Click(object sender, EventArgs e)
+        {
+            string maHoaDon = txtMahoadon.Text.Trim();
+
+            CultureInfo vi = new CultureInfo("vi-VN");
+
+            //Kiểm tra mã hóa đơn
+            if (string.IsNullOrWhiteSpace(maHoaDon))
+            {
+                MessageBox.Show("Vui lòng nhập mã hóa đơn cần in!");
+                return;
+            }
+
+            if (maHoaDon.Length > 10)
+            {
+                MessageBox.Show("Mã hóa đơn không hợp lệ!");
+                return;
+            }
+
+            try
+            {
+                DataTable dt = new DataTable();
+                using (SqlConnection conn = Database.GetConnection())
+                {
+                    conn.Open();
+
+                    string sql = @"
+                SELECT hd.MaHoaDon,
+                       b.TenBan,
+                       nv.Hoten AS ThuNgan,
+                       hd.NgayLap,
+                       hd.TongTienHang,
+                       hd.GiamGia,
+                       hd.TongThanhToan,
+                       tt.PhuongThuc,
+                       tt.NgayThanhToan,
+                       tt.SoTien,
+                       ct.TenDoUong,
+                       ct.SoLuong,
+                       ct.DonGia,
+                       ct.ThanhTien
+
+                FROM dbo.HoaDon hd
+
+                INNER JOIN dbo.Ban b
+                    ON hd.MaBan = b.MaBan
+
+                INNER JOIN dbo.NhanVien nv
+                    ON hd.MaNhanVien = nv.MaNhanVien
+
+                INNER JOIN dbo.ChiTietHoaDon ct
+                    ON hd.MaHoaDon = ct.MaHoaDon
+
+                CROSS APPLY
+                (
+                    SELECT TOP 1
+                           PhuongThuc,
+                           NgayThanhToan,
+                           SoTien
+
+                    FROM dbo.ThanhToan
+
+                    WHERE MaHoaDon = hd.MaHoaDon
+                    AND TrangThai = N'ThanhCong'
+
+                    ORDER BY NgayThanhToan DESC,
+                             MaThanhToan DESC
+                ) tt
+
+                WHERE hd.MaHoaDon = @MaHoaDon
+                AND hd.TrangThai = N'DaThanhToan'
+
+                ORDER BY ct.MaDoUong, ct.MaCTHD";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.Add("@MaHoaDon", SqlDbType.NVarChar, 10
+                        ).Value = maHoaDon;
+                        using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                        {
+                            da.Fill(dt);
+                        }
+                    }
+                }
+
+                // Kiểm tra hóa đơn đã thanh toán
+                if (dt.Rows.Count == 0)
+                {
+                    MessageBox.Show("Hóa đơn không tồn tại hoặc chưa thanh toán hợp lệ!");
+                    return;
+                }
+
+                DataRow hd = dt.Rows[0];
+
+                decimal tongTienHang =Convert.ToDecimal(hd["TongTienHang"]);
+                decimal giamGia =Convert.ToDecimal(hd["GiamGia"]);
+                decimal tongThanhToan =Convert.ToDecimal(hd["TongThanhToan"]);
+                decimal soTien =Convert.ToDecimal(hd["SoTien"]);
+
+                // Kiểm tra số tiền thanh toán
+                if (soTien != tongThanhToan)
+                {
+                    MessageBox.Show("Số tiền giao dịch không khớp với hóa đơn!");
+                    return;
+                }
+
+                // Tạo nội dung hóa đơn
+                List<string> noiDung = new List<string>();
+
+                noiDung.Add("QUÁN CÀ PHÊ - NHÓM 11");
+
+                noiDung.Add("HÓA ĐƠN THANH TOÁN");
+
+                noiDung.Add("----------------------------------------");
+
+                noiDung.Add("Mã hóa đơn: " + hd["MaHoaDon"]);
+
+                noiDung.Add("Số bàn: " + hd["TenBan"]);
+
+                noiDung.Add("Thu ngân: " + hd["ThuNgan"]);
+
+                noiDung.Add("Ngày lập: " +
+                    Convert.ToDateTime(hd["NgayLap"])
+                        .ToString("dd/MM/yyyy HH:mm"));
+
+                noiDung.Add("Ngày thanh toán: " +
+                    Convert.ToDateTime(hd["NgayThanhToan"])
+                        .ToString("dd/MM/yyyy HH:mm"));
+
+                noiDung.Add("Phương thức: " + hd["PhuongThuc"]);
+
+                noiDung.Add("----------------------------------------");
+
+                noiDung.Add("CHI TIẾT ĐỒ UỐNG");
+
+                // 5. Duyệt danh sách đồ uống
+                foreach (DataRow row in dt.Rows)
+                {
+                    string tenDoUong = row["TenDoUong"].ToString();
+
+                    int soLuong = Convert.ToInt32(row["SoLuong"]);
+
+                    decimal donGia =
+                        Convert.ToDecimal(row["DonGia"]);
+
+                    decimal thanhTien =
+                        Convert.ToDecimal(row["ThanhTien"]);
+
+                    noiDung.Add(tenDoUong);
+
+                    noiDung.Add(
+                        "    " + soLuong + " x " +
+                        donGia.ToString("N0", vi) +
+                        " = " +
+                        thanhTien.ToString("N0", vi) + " VNĐ");
+                }
+
+                noiDung.Add("----------------------------------------");
+
+                // Hiển thị tổng tiền
+                noiDung.Add("Tổng tiền hàng: " + tongTienHang.ToString("N0", vi) + " VNĐ");
+                noiDung.Add("Giảm giá: " + giamGia.ToString("N0", vi) + " VNĐ");
+                noiDung.Add("TỔNG THANH TOÁN: " + tongThanhToan.ToString("N0", vi) + " VNĐ");
+                noiDung.Add("Số tiền đã thanh toán: " + soTien.ToString("N0", vi) + " VNĐ");
+                noiDung.Add("Trạng thái: Đã thanh toán");
+                noiDung.Add("----------------------------------------");
+                noiDung.Add("Cảm ơn quý khách!");
+                noiDung.Add("Hẹn gặp lại!");
+
+                // Khởi tạo tài liệu in
+                int dongHienTai = 0;
+
+                using (PrintDocument pd = new PrintDocument())
+                using (Font fontChu = new Font("Arial", 12))
+                using (Font fontDam = new Font("Arial", 14, FontStyle.Bold))
+                using (PrintPreviewDialog preview = new PrintPreviewDialog())
+                {
+                // Kiểm tra máy in
+                if (!pd.PrinterSettings.IsValid)
+                {
+                      MessageBox.Show("Không tìm thấy máy in hợp lệ!");
+                      return;
+                }
+                pd.DocumentName = "HoaDon_" + maHoaDon;
+
+                pd.DefaultPageSettings.Margins = new Margins(50, 50, 50, 50);
+
+                // Đặt lại vị trí khi bắt đầu in
+                pd.BeginPrint += (s, ev) =>
+                {
+                    dongHienTai = 0;
+                };
+        // Vẽ nội dung lên trang giấy
+        pd.PrintPage += (s, ev) =>
+        {
+            float x = ev.MarginBounds.Left;
+            float y = ev.MarginBounds.Top;
+            float rong = ev.MarginBounds.Width;
+
+        while (dongHienTai < noiDung.Count)
+            {
+                string dong = noiDung[dongHienTai];
+                Font font = fontChu;
+
+                // In đậm tiêu đề và tổng thanh toán
+                if (dongHienTai < 2 ||dong.StartsWith("TỔNG THANH TOÁN"))
+                {
+                    font = fontDam;
+                }
+                    float cao = ev.Graphics.MeasureString(dong, font, (int)rong).Height + 8;
+
+                // Chuyển trang nếu không đủ chỗ
+                if (y + cao > ev.MarginBounds.Bottom)
+                {
+                    if (y == ev.MarginBounds.Top)
+                        {
+                             throw new Exception("Khổ giấy không đủ để in!");
+                        }
+                            ev.HasMorePages = true;
+                                return;
+                }
+                            ev.Graphics.DrawString( dong,font,Brushes.Black,
+                            new RectangleF(x, y, rong, cao));
+                            y += cao;
+                            dongHienTai++;
+            }
+                        ev.HasMorePages = false;
+        };
+
+                    // Hiển thị bản xem trước
+                    preview.Document = pd;
+
+                    preview.Width = 1000;
+
+                    preview.Height = 750;
+
+                    preview.StartPosition =
+                        FormStartPosition.CenterScreen;
+
+                    preview.ShowDialog();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Lỗi in hóa đơn: " + ex.Message,
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
     }
 }
