@@ -42,18 +42,15 @@
             this.btnTrangchu = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.pnlHeader = new System.Windows.Forms.Panel();
-            this.lblTenNV = new System.Windows.Forms.Label();
             this.lblMota = new System.Windows.Forms.Label();
             this.lblTieude = new System.Windows.Forms.Label();
             this.pnlTrangchu = new System.Windows.Forms.Panel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.pctAvatar = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.pnlSideBar.SuspendLayout();
             this.pnlHeader.SuspendLayout();
             this.pnlTrangchu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pctAvatar)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlSideBar
@@ -266,24 +263,13 @@
             // pnlHeader
             // 
             this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(118)))), ((int)(((byte)(94)))));
-            this.pnlHeader.Controls.Add(this.pctAvatar);
-            this.pnlHeader.Controls.Add(this.lblTenNV);
             this.pnlHeader.Controls.Add(this.lblMota);
             this.pnlHeader.Controls.Add(this.lblTieude);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(142, 0);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(770, 77);
+            this.pnlHeader.Size = new System.Drawing.Size(798, 77);
             this.pnlHeader.TabIndex = 6;
-            // 
-            // lblTenNV
-            // 
-            this.lblTenNV.AutoSize = true;
-            this.lblTenNV.Location = new System.Drawing.Point(927, 30);
-            this.lblTenNV.Name = "lblTenNV";
-            this.lblTenNV.Size = new System.Drawing.Size(26, 13);
-            this.lblTenNV.TabIndex = 2;
-            this.lblTenNV.Text = "Tên";
             // 
             // lblMota
             // 
@@ -314,7 +300,7 @@
             this.pnlTrangchu.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlTrangchu.Location = new System.Drawing.Point(142, 77);
             this.pnlTrangchu.Name = "pnlTrangchu";
-            this.pnlTrangchu.Size = new System.Drawing.Size(770, 467);
+            this.pnlTrangchu.Size = new System.Drawing.Size(798, 467);
             this.pnlTrangchu.TabIndex = 7;
             this.pnlTrangchu.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlTrangchu_Paint);
             // 
@@ -327,14 +313,6 @@
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
-            // 
-            // pctAvatar
-            // 
-            this.pctAvatar.Location = new System.Drawing.Point(812, 12);
-            this.pctAvatar.Name = "pctAvatar";
-            this.pctAvatar.Size = new System.Drawing.Size(81, 51);
-            this.pctAvatar.TabIndex = 3;
-            this.pctAvatar.TabStop = false;
             // 
             // label1
             // 
@@ -351,7 +329,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(243)))), ((int)(((byte)(234)))));
-            this.ClientSize = new System.Drawing.Size(912, 544);
+            this.ClientSize = new System.Drawing.Size(940, 544);
             this.Controls.Add(this.pnlTrangchu);
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.pnlSideBar);
@@ -364,7 +342,6 @@
             this.pnlTrangchu.ResumeLayout(false);
             this.pnlTrangchu.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pctAvatar)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -374,8 +351,6 @@
         private System.Windows.Forms.Panel pnlSideBar;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Panel pnlHeader;
-        private System.Windows.Forms.PictureBox pctAvatar;
-        private System.Windows.Forms.Label lblTenNV;
         private System.Windows.Forms.Label lblMota;
         private System.Windows.Forms.Label lblTieude;
         private System.Windows.Forms.Button btnQuanlydouong;

@@ -1,8 +1,10 @@
-﻿using System;
+﻿using Nhom11_QuanlyquanCF.Class;
+using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
-using Nhom11_QuanlyquanCF.Class;
+using System.Text.RegularExpressions;
 
 
 namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
@@ -497,9 +499,8 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                 return;
             }
 
-            // Lấy mật khẩu mới
-            string matKhauMoi = txtMKmoi.Text.Trim();
-            string xacNhanMK = txtNhaplaiMKM.Text.Trim();
+            string matKhauMoi = txtMKmoi.Text;
+            string xacNhanMK = txtNhaplaiMKM.Text;
 
             // Kiểm tra nhập mật khẩu
             if (string.IsNullOrWhiteSpace(matKhauMoi))
@@ -510,9 +511,41 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
             }
 
             // Kiểm tra độ dài mật khẩu
-            if (matKhauMoi.Length < 6)
+            if (matKhauMoi.Length < 8)
             {
-                MessageBox.Show("Mật khẩu phải có ít nhất 6 ký tự!");
+                MessageBox.Show("Mật khẩu phải có ít nhất 8 ký tự!");
+                txtMKmoi.Focus();
+                return;
+            }
+
+            // Kiểm tra chữ hoa
+            if (!Regex.IsMatch(matKhauMoi, "[A-Z]"))
+            {
+                MessageBox.Show("Mật khẩu phải có ít nhất 1 chữ cái in hoa!");
+                txtMKmoi.Focus();
+                return;
+            }
+
+            // Kiểm tra chữ thường
+            if (!Regex.IsMatch(matKhauMoi, "[a-z]"))
+            {
+                MessageBox.Show("Mật khẩu phải có ít nhất 1 chữ cái in thường!");
+                txtMKmoi.Focus();
+                return;
+            }
+
+            // Kiểm tra chữ số
+            if (!Regex.IsMatch(matKhauMoi, "[0-9]"))
+            {
+                MessageBox.Show("Mật khẩu phải có ít nhất 1 chữ số!");
+                txtMKmoi.Focus();
+                return;
+            }
+
+            // Kiểm tra ký tự đặc biệt
+            if (!Regex.IsMatch(matKhauMoi, @"[^a-zA-Z0-9]"))
+            {
+                MessageBox.Show("Mật khẩu phải có ít nhất 1 ký tự đặc biệt!");
                 txtMKmoi.Focus();
                 return;
             }
@@ -525,7 +558,6 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                 return;
             }
 
-            // Kiểm tra hai mật khẩu có trùng nhau không
             if (matKhauMoi != xacNhanMK)
             {
                 MessageBox.Show("Mật khẩu xác nhận không khớp!");
@@ -534,7 +566,6 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                 return;
             }
 
-            // Chỉ hỏi xác nhận khi dữ liệu hợp lệ
             DialogResult kq = MessageBox.Show(
                 "Bạn có chắc chắn muốn đổi mật khẩu cho tài khoản này không?",
                 "Xác nhận đổi mật khẩu",
@@ -566,9 +597,10 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                         {
                             MessageBox.Show("Đặt lại mật khẩu thành công!");
 
-                            LoadTaiKhoan();
+                            txtMKmoi.Clear();
+                            txtNhaplaiMKM.Clear();
 
-                            return;
+                            LoadTaiKhoan();
                         }
                         else
                         {
