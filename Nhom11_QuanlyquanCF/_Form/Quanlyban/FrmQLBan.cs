@@ -1,131 +1,4 @@
-﻿//using System;
-//using System.Collections.Generic;
-//using System.ComponentModel;
-//using System.Data;
-//using System.Drawing;
-//using System.Linq;
-//using System.Text;
-//using System.Threading.Tasks;
-//using System.Windows.Forms;
-
-//namespace Nhom11_QuanlyquanCF._Form.Quanlyban
-//{
-//    public partial class FrmQLBan : Form
-//    {
-
-
-//        private void button7_Click(object sender, EventArgs e)
-//        {
-
-//        }
-
-//        private void btnQuanlyban_Click(object sender, EventArgs e)
-//        {
-
-//        }
-
-//        private void btnGoimon_Click(object sender, EventArgs e)
-//        {
-
-//        }
-//        private Button banDangChon;
-
-//        public FrmQLBan()
-//        {
-//            InitializeComponent();
-//            if (Nhom11_QuanlyquanCF.Class.Database.KiemTraKetNoi())
-//            {
-//                MessageBox.Show("Kết nối SQL Server thành công!");
-//            }
-//            else
-//            {
-//                MessageBox.Show("Không thể kết nối SQL Server!");
-//            }
-
-//            Button[] dsBan = {
-//        btnB1, btnB2, btnB3, btnB4, btnB5,
-//        btnB6, btnB7, btnB8, btnB9, btnB10
-//    };
-
-//            foreach (Button btn in dsBan)
-//            {
-//                btn.Tag = "Trống";
-//                btn.BackColor = Color.FromArgb(232, 241, 230);
-//                btn.Click += BtnBan_Click;
-//            }
-
-//            btnDongban.Click += btnDongBan_Click;
-//        }
-
-//        private void BtnBan_Click(object sender, EventArgs e)
-//        {
-//            Button btn = (Button)sender;
-//            banDangChon = btn;
-
-//            string trangThai = btn.Tag.ToString();
-
-//            if (trangThai == "Trống")
-//            {
-//                DialogResult kq = MessageBox.Show(
-//                    "Bạn muốn mở " + btn.Text + " không?",
-//                    "Xác nhận mở bàn",
-//                    MessageBoxButtons.YesNo,
-//                    MessageBoxIcon.Question);
-
-//                if (kq == DialogResult.Yes)
-//                {
-//                    btn.Tag = "Đang phục vụ";
-//                    btn.Text = btn.Name.Replace("btn", "") + "\nĐang phục vụ";
-//                    btn.BackColor = Color.FromArgb(248, 229, 211);
-
-//                    MessageBox.Show("Mở bàn thành công!");
-//                }
-//            }
-//            else
-//            {
-//                MessageBox.Show("Bàn này đang được sử dụng!");
-//            }
-//        }
-
-//        private void btnDongBan_Click(object sender, EventArgs e)
-//        {
-//            if (banDangChon == null)
-//            {
-//                MessageBox.Show("Vui lòng chọn bàn cần đóng!");
-//                return;
-//            }
-
-//            if (banDangChon.Tag.ToString() == "Trống")
-//            {
-//                MessageBox.Show("Bàn này hiện đang trống!");
-//                return;
-//            }
-
-//            DialogResult kq = MessageBox.Show(
-//                "Bạn có muốn đóng bàn này không?",
-//                "Xác nhận đóng bàn",
-//                MessageBoxButtons.YesNo,
-//                MessageBoxIcon.Question);
-
-//            if (kq == DialogResult.Yes)
-//            {
-//                banDangChon.Tag = "Trống";
-//                banDangChon.Text = banDangChon.Name.Replace("btn", "");
-//                banDangChon.BackColor = Color.FromArgb(232, 241, 230);
-
-//                MessageBox.Show("Đóng bàn thành công!");
-
-//                banDangChon = null;
-//            }
-//        }
-
-
-//    }
-//}
-
-
-
-
+﻿
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -137,7 +10,34 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
 {
     public partial class FrmQLBan : Form
     {
-        // Thong tin mot ban
+
+        public FrmQLBan()
+        {
+            InitializeComponent();
+
+            // Gắn sự kiện cho nút Đóng bàn
+            btnDongban.Click += btnDongBan_Click;
+
+            // Tải danh sách bàn từ SQL Server
+            TaiDanhSachBan();
+        }
+
+
+        // Danh sách lưu thông tin các bàn
+        private List<ThongTinBan> danhSachBan = new List<ThongTinBan>();
+
+        // Bàn đang được chọn
+        private Button banDangChon = null;
+
+        // Màu sắc bàn
+        private Color mauBanTrong = Color.FromArgb(224, 240, 229);
+        private Color mauBanDangDung = Color.FromArgb(249, 232, 218);
+
+        private Color mauVienTrong = Color.FromArgb(150, 190, 160);
+        private Color mauVienDangDung = Color.FromArgb(205, 160, 125);
+        private Color mauVienChon = Color.FromArgb(150, 118, 94);
+
+        // Lớp lưu thông tin bàn
         private class ThongTinBan
         {
             public int MaBan { get; set; }
@@ -147,82 +47,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
             public string TrangThai { get; set; }
         }
 
-        private List<ThongTinBan> danhSachBan = new List<ThongTinBan>();
-        private List<Button> danhSachNutBan = new List<Button>();
-
-        private Button banDangChon;
-
-        // Mau sac giao dien
-        private readonly Color mauBanTrong =
-            Color.FromArgb(232, 241, 230);
-
-        private readonly Color mauBanDangDung =
-            Color.FromArgb(248, 229, 211);
-
-        private readonly Color mauVienChon =
-            Color.FromArgb(150, 118, 94);
-
-        public FrmQLBan()
-        {
-            InitializeComponent();
-
-            // Dieu chinh khu vuc so do
-            pnlMain.Height = 510;
-
-            // Khoi tao 10 nut ban co san
-            KhoiTaoNutBan();
-
-            // Gan su kien cho cac nut loc
-            //button1.Click -= button1_Click;
-            //button1.Click += button1_Click;
-
-            //button2.Click -= button2_Click;
-            //button2.Click += button2_Click;
-
-            //button3.Click -= button3_Click;
-            //button3.Click += button3_Click;
-
-            // Nut dong ban
-            btnDongban.Click += btnDongBan_Click;
-
-            // Tai du lieu tu SQL Server
-            TaiDanhSachBan();
-        }
-
-        // Tao danh sach nut ban
-        private void KhoiTaoNutBan()
-        {
-            Button[] nutCoSan =
-            {
-                btnB1, btnB2, btnB3, btnB4, btnB5,
-                btnB6, btnB7, btnB8, btnB9, btnB10
-            };
-
-            foreach (Button btn in nutCoSan)
-            {
-                btn.Size = new Size(140, 90);
-                btn.Font = new Font(
-                    "Times New Roman",
-                    12.5F,
-                    FontStyle.Bold
-                );
-
-                btn.FlatStyle = FlatStyle.Flat;
-                btn.UseVisualStyleBackColor = false;
-                btn.ForeColor = Color.Black;
-
-                btn.Click -= BtnBan_Click;
-                btn.Click += BtnBan_Click;
-
-                danhSachNutBan.Add(btn);
-            }
-
-            // Chinh nut dong ban
-            btnDongban.Size = new Size(150, 42);
-            btnDongban.Location = new Point(810, 465);
-        }
-
-        // Doc du lieu ban tu database
+        // TAI DANH SACH BAN TU SQL SERVER
         private void TaiDanhSachBan()
         {
             try
@@ -238,47 +63,35 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
                         FROM Ban
                         ORDER BY MaBan";
 
-                    using (SqlCommand cmd = new SqlCommand(sql, conn))
-                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    using (SqlCommand cmd =
+                        new SqlCommand(sql, conn))
+                    using (SqlDataReader reader =
+                        cmd.ExecuteReader())
                     {
                         while (reader.Read())
                         {
                             ThongTinBan ban = new ThongTinBan();
 
-                            ban.MaBan = Convert.ToInt32(reader["MaBan"]);
-                            ban.TenBan = reader["TenBan"].ToString();
-                            ban.KhuVuc = reader["KhuVuc"].ToString();
-                            ban.SoCho = Convert.ToInt32(reader["SoCho"]);
-                            ban.TrangThai = reader["TrangThai"].ToString();
+                            ban.MaBan = Convert.ToInt32(
+                                reader["MaBan"]);
+
+                            ban.TenBan =
+                                reader["TenBan"].ToString();
+
+                            ban.KhuVuc =
+                                reader["KhuVuc"].ToString();
+
+                            ban.SoCho = Convert.ToInt32(
+                                reader["SoCho"]);
+
+                            ban.TrangThai =
+                                reader["TrangThai"].ToString();
 
                             danhSachBan.Add(ban);
                         }
                     }
                 }
 
-                // Neu so ban nhieu hon so nut co san
-                while (danhSachNutBan.Count < danhSachBan.Count)
-                {
-                    Button btn = new Button();
-
-                    btn.Size = new Size(140, 90);
-                    btn.Font = new Font(
-                        "Times New Roman",
-                        12.5F,
-                        FontStyle.Bold
-                    );
-
-                    btn.FlatStyle = FlatStyle.Flat;
-                    btn.UseVisualStyleBackColor = false;
-                    btn.ForeColor = Color.Black;
-
-                    btn.Click += BtnBan_Click;
-
-                    pnlMain.Controls.Add(btn);
-                    danhSachNutBan.Add(btn);
-                }
-
-                // Hien thi tat ca ban
                 HienThiBan("Tất cả");
             }
             catch (Exception ex)
@@ -292,7 +105,8 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
             }
         }
 
-        // Hien thi va sap xep ban
+
+        // HIEN THI CAC BAN
         private void HienThiBan(string khuVuc)
         {
             List<ThongTinBan> dsHienThi =
@@ -300,7 +114,8 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
 
             foreach (ThongTinBan ban in danhSachBan)
             {
-                if (khuVuc == "Tất cả" || ban.KhuVuc == khuVuc)
+                if (khuVuc == "Tất cả" ||
+                    ban.KhuVuc == khuVuc)
                 {
                     dsHienThi.Add(ban);
                 }
@@ -308,84 +123,83 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
 
             banDangChon = null;
 
-            int soCot = 5;
-            int rong = 140;
-            int cao = 90;
-            int khoangCachNgang = 25;
-            int khoangCachDoc = 8;
-            int viTriBatDauY = 75;
+            flpDanhsachban.SuspendLayout();
 
-            for (int i = 0; i < danhSachNutBan.Count; i++)
+            flpDanhsachban.Controls.Clear();
+
+            foreach (ThongTinBan ban in dsHienThi)
             {
-                Button btn = danhSachNutBan[i];
+                Button btn = new Button();
 
-                if (i >= dsHienThi.Count)
-                {
-                    btn.Visible = false;
-                    btn.Tag = null;
-                    continue;
-                }
-
-                ThongTinBan ban = dsHienThi[i];
-
-                btn.Visible = true;
+                btn.Size = new Size(175, 115);
+                btn.Margin = new Padding(10);
                 btn.Tag = ban;
 
                 btn.Text =
-                    ban.TenBan + "\n" +
+                    ban.TenBan + "\n\n" +
                     ban.SoCho + " chỗ\n" +
                     ban.TrangThai;
 
-                btn.BackColor = ban.TrangThai == "Trống"
-                    ? mauBanTrong
-                    : mauBanDangDung;
+                btn.Font = new Font(
+                    "Segoe UI", 10.5F, FontStyle.Bold);
 
+                btn.FlatStyle = FlatStyle.Flat;
                 btn.FlatAppearance.BorderSize = 1;
-                btn.FlatAppearance.BorderColor =
-                    Color.FromArgb(70, 65, 55);
+                btn.Cursor = Cursors.Hand;
+                btn.UseVisualStyleBackColor = false;
 
-                btn.Size = new Size(rong, cao);
+                if (ban.TrangThai == "Trống")
+                {
+                    btn.BackColor = mauBanTrong;
+                    btn.ForeColor =
+                        Color.FromArgb(75, 105, 68);
 
-                // Tinh vi tri theo tung hang
-                int hang = i / soCot;
-                int cot = i % soCot;
+                    btn.FlatAppearance.BorderColor =
+                        mauVienTrong;
+                }
+                else
+                {
+                    btn.BackColor = mauBanDangDung;
+                    btn.ForeColor =
+                        Color.FromArgb(145, 99, 63);
 
-                int soBanTrongHang =
-                    Math.Min(soCot, dsHienThi.Count - hang * soCot);
+                    btn.FlatAppearance.BorderColor =
+                        mauVienDangDung;
+                }
 
-                // Can giua tung hang
-                int tongChieuRong =
-                    soBanTrongHang * rong +
-                    (soBanTrongHang - 1) * khoangCachNgang;
+                btn.Click += BtnBan_Click;
 
-                int xBatDau =
-                    (pnlMain.ClientSize.Width - tongChieuRong) / 2;
-
-                int x = xBatDau +
-                    cot * (rong + khoangCachNgang);
-
-                int y = viTriBatDauY +
-                    hang * (cao + khoangCachDoc);
-
-                btn.Location = new Point(x, y);
-                btn.BringToFront();
+                flpDanhsachban.Controls.Add(btn);
             }
 
-            // Dua nut dong ban xuong duoi so do
-            int soHang = (int)Math.Ceiling(
-                dsHienThi.Count / (double)soCot
-            );
+            flpDanhsachban.ResumeLayout();
 
-            btnDongban.Location = new Point(
-                pnlMain.ClientSize.Width - btnDongban.Width - 40,
-                viTriBatDauY +
-                soHang * (cao + khoangCachDoc) + 5
-            );
-
-            btnDongban.BringToFront();
+            CapNhatThongKe();
         }
 
-        // Su kien khi bam vao ban
+
+        // CAP NHAT THONG KE
+        private void CapNhatThongKe()
+        {
+            int tong = danhSachBan.Count;
+            int trong = 0;
+            int dangSuDung = 0;
+
+            foreach (ThongTinBan ban in danhSachBan)
+            {
+                if (ban.TrangThai == "Trống")
+                    trong++;
+                else
+                    dangSuDung++;
+            }
+
+            lblTongban.Text = tong.ToString();
+            lblBantrong.Text = trong.ToString();
+            lblDPV.Text = dangSuDung.ToString();
+        }
+
+
+        // SU KIEN CHON BAN
         private void BtnBan_Click(object sender, EventArgs e)
         {
             Button btn = sender as Button;
@@ -395,23 +209,39 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
 
             banDangChon = btn;
 
-            ThongTinBan ban = btn.Tag as ThongTinBan;
+            ThongTinBan ban =
+                btn.Tag as ThongTinBan;
 
             if (ban == null)
                 return;
 
-            // Danh dau ban dang chon
-            foreach (Button nut in danhSachNutBan)
+            // Bo vien chon o cac ban khac
+            foreach (Control control in flpDanhsachban.Controls)
             {
+                Button nut = control as Button;
+
+                if (nut == null)
+                    continue;
+
+                ThongTinBan thongTin =
+                    nut.Tag as ThongTinBan;
+
+                if (thongTin == null)
+                    continue;
+
                 nut.FlatAppearance.BorderSize = 1;
+
                 nut.FlatAppearance.BorderColor =
-                    Color.FromArgb(70, 65, 55);
+                    thongTin.TrangThai == "Trống"
+                    ? mauVienTrong
+                    : mauVienDangDung;
             }
 
+            // Danh dau ban dang chon
             btn.FlatAppearance.BorderSize = 3;
             btn.FlatAppearance.BorderColor = mauVienChon;
 
-            // Neu ban dang trong thi hoi mo ban
+            // Neu ban trong thi hoi mo ban
             if (ban.TrangThai == "Trống")
             {
                 DialogResult kq = MessageBox.Show(
@@ -423,7 +253,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
 
                 if (kq == DialogResult.Yes)
                 {
-                    CapNhatTrangThai(ban.MaBan, "Đang sử dụng");
+                    CapNhatTrangThai(
+                        ban.MaBan,
+                        "Đang sử dụng"
+                    );
                 }
             }
             else
@@ -431,12 +264,16 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
                 MessageBox.Show(
                     ban.TenBan +
                     " đang được sử dụng.\n" +
-                    "Bạn có thể chọn nút Đóng bàn nếu muốn đóng bàn này."
+                    "Bạn có thể chọn nút Đóng bàn nếu muốn đóng bàn này.",
+                    "Thông tin bàn",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
                 );
             }
         }
 
-        // Cap nhat trang thai trong SQL Server
+
+        // CAP NHAT TRANG THAI BAN
         private void CapNhatTrangThai(
             int maBan,
             string trangThaiMoi)
@@ -452,7 +289,8 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
                         SET TrangThai = @TrangThai
                         WHERE MaBan = @MaBan";
 
-                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    using (SqlCommand cmd =
+                        new SqlCommand(sql, conn))
                     {
                         cmd.Parameters.AddWithValue(
                             "@TrangThai",
@@ -471,7 +309,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
                             MessageBox.Show(
                                 trangThaiMoi == "Trống"
                                     ? "Đóng bàn thành công!"
-                                    : "Mở bàn thành công!"
+                                    : "Mở bàn thành công!",
+                                "Thông báo",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information
                             );
 
                             TaiDanhSachBan();
@@ -479,7 +320,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
                         else
                         {
                             MessageBox.Show(
-                                "Không tìm thấy bàn cần cập nhật!"
+                                "Không tìm thấy bàn cần cập nhật!",
+                                "Thông báo",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning
                             );
                         }
                     }
@@ -488,28 +332,46 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Lỗi cập nhật trạng thái bàn!\n" + ex.Message
+                    "Lỗi cập nhật trạng thái bàn!\n" + ex.Message,
+                    "Lỗi",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
                 );
             }
         }
 
-        // Dong ban dang duoc chon
+
+        // DONG BAN
         private void btnDongBan_Click(object sender, EventArgs e)
         {
-            if (banDangChon == null || banDangChon.Tag == null)
+            if (banDangChon == null ||
+                banDangChon.Tag == null)
             {
-                MessageBox.Show("Vui lòng chọn bàn cần đóng!");
+                MessageBox.Show(
+                    "Vui lòng chọn bàn cần đóng!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
                 return;
             }
 
-            ThongTinBan ban = banDangChon.Tag as ThongTinBan;
+            ThongTinBan ban =
+                banDangChon.Tag as ThongTinBan;
 
             if (ban == null)
                 return;
 
             if (ban.TrangThai == "Trống")
             {
-                MessageBox.Show("Bàn này hiện đang trống!");
+                MessageBox.Show(
+                    "Bàn này hiện đang trống!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+
                 return;
             }
 
@@ -526,34 +388,32 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
             }
         }
 
-        // Loc tang 1
-        private void button1_Click(object sender, EventArgs e)
+
+        // CHUYEN BAN
+        private void btnChuyenban_Click(object sender, EventArgs e)
         {
-            HienThiBan("Tầng 1");
+            MessageBox.Show(
+                "Chức năng chuyển bàn chưa được triển khai.",
+                "Thông báo",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+            );
         }
 
-        // Loc tang 2
-        private void button2_Click(object sender, EventArgs e)
-        {
-            HienThiBan("Tầng 2");
-        }
 
-        // Hien thi tat ca
-        private void button3_Click(object sender, EventArgs e)
+        // LAM MOI DANH SACH
+        private void btnLammoi_Click(object sender, EventArgs e)
         {
-            HienThiBan("Tất cả");
-        }
+            banDangChon = null;
 
-        private void button7_Click(object sender, EventArgs e)
-        {
-        }
+            TaiDanhSachBan();
 
-        private void btnQuanlyban_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void btnGoimon_Click(object sender, EventArgs e)
-        {
+            MessageBox.Show(
+                "Đã cập nhật danh sách bàn!",
+                "Thông báo",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+            );
         }
     }
 }

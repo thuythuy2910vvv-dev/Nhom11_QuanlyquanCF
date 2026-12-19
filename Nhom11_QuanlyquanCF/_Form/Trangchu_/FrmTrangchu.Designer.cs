@@ -28,15 +28,15 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea11 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend11 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series11 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint61 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(12.12D, 1200000D);
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint62 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(13.12D, 1800000D);
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint63 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(14.12D, 2500000D);
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint64 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(15.12D, 2000000D);
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint65 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(16.12D, 3100000D);
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint66 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(16.12D, 2700000D);
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint1 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(12.12D, 1200000D);
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint2 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(13.12D, 1800000D);
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint3 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(14.12D, 2500000D);
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint4 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(15.12D, 2000000D);
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint5 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(16.12D, 3100000D);
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint6 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(16.12D, 2700000D);
             this.pnlSideBar = new System.Windows.Forms.Panel();
             this.btnDangxuat = new System.Windows.Forms.Button();
             this.btnQuanlynguyenlieu = new System.Windows.Forms.Button();
@@ -52,12 +52,12 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.btnCaidat = new System.Windows.Forms.Button();
             this.pnlHeader = new System.Windows.Forms.Panel();
-            this.pnlTrangchu = new System.Windows.Forms.Panel();
             this.btnThongbao = new System.Windows.Forms.Button();
             this.pctAvatar = new System.Windows.Forms.PictureBox();
             this.lblTenNV = new System.Windows.Forms.Label();
             this.lblMota = new System.Windows.Forms.Label();
             this.lblTieude = new System.Windows.Forms.Label();
+            this.pnlTrangchu = new System.Windows.Forms.Panel();
             this.pnlThongke = new System.Windows.Forms.Panel();
             this.label13 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
@@ -92,8 +92,8 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pnlSideBar.SuspendLayout();
             this.pnlHeader.SuspendLayout();
-            this.pnlTrangchu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pctAvatar)).BeginInit();
+            this.pnlTrangchu.SuspendLayout();
             this.pnlThongke.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
@@ -123,7 +123,7 @@
             this.pnlSideBar.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pnlSideBar.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlSideBar.Location = new System.Drawing.Point(0, 0);
-            this.pnlSideBar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlSideBar.Margin = new System.Windows.Forms.Padding(4);
             this.pnlSideBar.Name = "pnlSideBar";
             this.pnlSideBar.Padding = new System.Windows.Forms.Padding(10, 15, 10, 10);
             this.pnlSideBar.Size = new System.Drawing.Size(190, 670);
@@ -137,7 +137,7 @@
             this.btnDangxuat.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDangxuat.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
             this.btnDangxuat.Location = new System.Drawing.Point(10, 578);
-            this.btnDangxuat.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnDangxuat.Margin = new System.Windows.Forms.Padding(4);
             this.btnDangxuat.Name = "btnDangxuat";
             this.btnDangxuat.Size = new System.Drawing.Size(170, 43);
             this.btnDangxuat.TabIndex = 17;
@@ -154,7 +154,7 @@
             this.btnQuanlynguyenlieu.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnQuanlynguyenlieu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
             this.btnQuanlynguyenlieu.Location = new System.Drawing.Point(10, 435);
-            this.btnQuanlynguyenlieu.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnQuanlynguyenlieu.Margin = new System.Windows.Forms.Padding(4);
             this.btnQuanlynguyenlieu.Name = "btnQuanlynguyenlieu";
             this.btnQuanlynguyenlieu.Size = new System.Drawing.Size(170, 43);
             this.btnQuanlynguyenlieu.TabIndex = 15;
@@ -171,7 +171,7 @@
             this.btnQuanlytaikhoan.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnQuanlytaikhoan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
             this.btnQuanlytaikhoan.Location = new System.Drawing.Point(10, 536);
-            this.btnQuanlytaikhoan.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnQuanlytaikhoan.Margin = new System.Windows.Forms.Padding(4);
             this.btnQuanlytaikhoan.Name = "btnQuanlytaikhoan";
             this.btnQuanlytaikhoan.Size = new System.Drawing.Size(170, 43);
             this.btnQuanlytaikhoan.TabIndex = 17;
@@ -188,7 +188,7 @@
             this.btnThongke.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnThongke.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
             this.btnThongke.Location = new System.Drawing.Point(10, 485);
-            this.btnThongke.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnThongke.Margin = new System.Windows.Forms.Padding(4);
             this.btnThongke.Name = "btnThongke";
             this.btnThongke.Size = new System.Drawing.Size(170, 43);
             this.btnThongke.TabIndex = 16;
@@ -205,7 +205,7 @@
             this.btnQuanlykho.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnQuanlykho.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
             this.btnQuanlykho.Location = new System.Drawing.Point(10, 385);
-            this.btnQuanlykho.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnQuanlykho.Margin = new System.Windows.Forms.Padding(4);
             this.btnQuanlykho.Name = "btnQuanlykho";
             this.btnQuanlykho.Size = new System.Drawing.Size(170, 43);
             this.btnQuanlykho.TabIndex = 14;
@@ -222,7 +222,7 @@
             this.btnQuanlyhoadon.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnQuanlyhoadon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
             this.btnQuanlyhoadon.Location = new System.Drawing.Point(10, 335);
-            this.btnQuanlyhoadon.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnQuanlyhoadon.Margin = new System.Windows.Forms.Padding(4);
             this.btnQuanlyhoadon.Name = "btnQuanlyhoadon";
             this.btnQuanlyhoadon.Size = new System.Drawing.Size(170, 43);
             this.btnQuanlyhoadon.TabIndex = 13;
@@ -239,7 +239,7 @@
             this.btnQuanlynhommon.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnQuanlynhommon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
             this.btnQuanlynhommon.Location = new System.Drawing.Point(10, 285);
-            this.btnQuanlynhommon.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnQuanlynhommon.Margin = new System.Windows.Forms.Padding(4);
             this.btnQuanlynhommon.Name = "btnQuanlynhommon";
             this.btnQuanlynhommon.Size = new System.Drawing.Size(170, 43);
             this.btnQuanlynhommon.TabIndex = 12;
@@ -256,7 +256,7 @@
             this.btnQuanlydouong.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnQuanlydouong.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
             this.btnQuanlydouong.Location = new System.Drawing.Point(10, 235);
-            this.btnQuanlydouong.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnQuanlydouong.Margin = new System.Windows.Forms.Padding(4);
             this.btnQuanlydouong.Name = "btnQuanlydouong";
             this.btnQuanlydouong.Size = new System.Drawing.Size(170, 43);
             this.btnQuanlydouong.TabIndex = 11;
@@ -273,7 +273,7 @@
             this.btnGoimon.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnGoimon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
             this.btnGoimon.Location = new System.Drawing.Point(10, 185);
-            this.btnGoimon.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnGoimon.Margin = new System.Windows.Forms.Padding(4);
             this.btnGoimon.Name = "btnGoimon";
             this.btnGoimon.Size = new System.Drawing.Size(170, 43);
             this.btnGoimon.TabIndex = 10;
@@ -290,7 +290,7 @@
             this.btnQuanlyban.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnQuanlyban.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
             this.btnQuanlyban.Location = new System.Drawing.Point(10, 135);
-            this.btnQuanlyban.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnQuanlyban.Margin = new System.Windows.Forms.Padding(4);
             this.btnQuanlyban.Name = "btnQuanlyban";
             this.btnQuanlyban.Size = new System.Drawing.Size(170, 43);
             this.btnQuanlyban.TabIndex = 9;
@@ -308,18 +308,19 @@
             this.btnTrangchu.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTrangchu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
             this.btnTrangchu.Location = new System.Drawing.Point(10, 85);
-            this.btnTrangchu.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnTrangchu.Margin = new System.Windows.Forms.Padding(4);
             this.btnTrangchu.Name = "btnTrangchu";
             this.btnTrangchu.Size = new System.Drawing.Size(170, 43);
             this.btnTrangchu.TabIndex = 8;
             this.btnTrangchu.Text = "\t🏠 Trang chủ";
             this.btnTrangchu.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnTrangchu.UseVisualStyleBackColor = true;
+            this.btnTrangchu.Click += new System.EventHandler(this.btnTrangchu_Click);
             // 
             // panel2
             // 
             this.panel2.Location = new System.Drawing.Point(240, 86);
-            this.panel2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel2.Margin = new System.Windows.Forms.Padding(4);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(1355, 55);
             this.panel2.TabIndex = 7;
@@ -332,14 +333,13 @@
             this.btnCaidat.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCaidat.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
             this.btnCaidat.Location = new System.Drawing.Point(10, 616);
-            this.btnCaidat.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnCaidat.Margin = new System.Windows.Forms.Padding(4);
             this.btnCaidat.Name = "btnCaidat";
             this.btnCaidat.Size = new System.Drawing.Size(170, 43);
             this.btnCaidat.TabIndex = 7;
             this.btnCaidat.Text = "⚙ Cài đặt";
             this.btnCaidat.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnCaidat.UseVisualStyleBackColor = true;
-           // this.btnCaidat.Click += new System.EventHandler(this.btnCaidat_Click);
             // 
             // pnlHeader
             // 
@@ -351,31 +351,15 @@
             this.pnlHeader.Controls.Add(this.lblTieude);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(190, 0);
-            this.pnlHeader.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlHeader.Margin = new System.Windows.Forms.Padding(4);
             this.pnlHeader.Name = "pnlHeader";
             this.pnlHeader.Size = new System.Drawing.Size(1026, 95);
             this.pnlHeader.TabIndex = 6;
             // 
-            // pnlTrangchu
-            // 
-            this.pnlTrangchu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(243)))), ((int)(((byte)(234)))));
-            this.pnlTrangchu.Controls.Add(this.pnlThongke);
-            this.pnlTrangchu.Controls.Add(this.panel1);
-            this.pnlTrangchu.Controls.Add(this.pnlHoadonganday);
-            this.pnlTrangchu.Controls.Add(this.panel3);
-            this.pnlTrangchu.Controls.Add(this.pictureBox1);
-            this.pnlTrangchu.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlTrangchu.Location = new System.Drawing.Point(190, 95);
-            this.pnlTrangchu.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.pnlTrangchu.Name = "pnlTrangchu";
-            this.pnlTrangchu.Size = new System.Drawing.Size(1026, 575);
-            this.pnlTrangchu.TabIndex = 7;
-            this.pnlTrangchu.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlTrangchu_Paint);
-            // 
             // btnThongbao
             // 
             this.btnThongbao.Location = new System.Drawing.Point(823, 19);
-            this.btnThongbao.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnThongbao.Margin = new System.Windows.Forms.Padding(4);
             this.btnThongbao.Name = "btnThongbao";
             this.btnThongbao.Size = new System.Drawing.Size(140, 31);
             this.btnThongbao.TabIndex = 4;
@@ -385,7 +369,7 @@
             // pctAvatar
             // 
             this.pctAvatar.Location = new System.Drawing.Point(1083, 15);
-            this.pctAvatar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pctAvatar.Margin = new System.Windows.Forms.Padding(4);
             this.pctAvatar.Name = "pctAvatar";
             this.pctAvatar.Size = new System.Drawing.Size(108, 63);
             this.pctAvatar.TabIndex = 3;
@@ -424,6 +408,22 @@
             this.lblTieude.TabIndex = 0;
             this.lblTieude.Text = "Chào mừng trở lại!";
             // 
+            // pnlTrangchu
+            // 
+            this.pnlTrangchu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(243)))), ((int)(((byte)(234)))));
+            this.pnlTrangchu.Controls.Add(this.pnlThongke);
+            this.pnlTrangchu.Controls.Add(this.panel1);
+            this.pnlTrangchu.Controls.Add(this.pnlHoadonganday);
+            this.pnlTrangchu.Controls.Add(this.panel3);
+            this.pnlTrangchu.Controls.Add(this.pictureBox1);
+            this.pnlTrangchu.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlTrangchu.Location = new System.Drawing.Point(190, 95);
+            this.pnlTrangchu.Margin = new System.Windows.Forms.Padding(4);
+            this.pnlTrangchu.Name = "pnlTrangchu";
+            this.pnlTrangchu.Size = new System.Drawing.Size(1026, 575);
+            this.pnlTrangchu.TabIndex = 7;
+            this.pnlTrangchu.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlTrangchu_Paint);
+            // 
             // pnlThongke
             // 
             this.pnlThongke.Controls.Add(this.label13);
@@ -440,7 +440,7 @@
             this.pnlThongke.Controls.Add(this.lblNoidung);
             this.pnlThongke.Controls.Add(this.lblSoban);
             this.pnlThongke.Location = new System.Drawing.Point(8, 9);
-            this.pnlThongke.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlThongke.Margin = new System.Windows.Forms.Padding(4);
             this.pnlThongke.Name = "pnlThongke";
             this.pnlThongke.Size = new System.Drawing.Size(909, 105);
             this.pnlThongke.TabIndex = 7;
@@ -587,7 +587,7 @@
             this.panel1.Controls.Add(this.label3);
             this.panel1.Controls.Add(this.chart1);
             this.panel1.Location = new System.Drawing.Point(8, 121);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(397, 215);
             this.panel1.TabIndex = 8;
@@ -605,24 +605,24 @@
             // 
             // chart1
             // 
-            chartArea11.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea11);
-            legend11.Name = "Legend1";
-            this.chart1.Legends.Add(legend11);
+            chartArea1.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            this.chart1.Legends.Add(legend1);
             this.chart1.Location = new System.Drawing.Point(-4, 33);
-            this.chart1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.chart1.Margin = new System.Windows.Forms.Padding(4);
             this.chart1.Name = "chart1";
-            series11.ChartArea = "ChartArea1";
-            series11.Color = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(147)))), ((int)(((byte)(96)))));
-            series11.Legend = "Legend1";
-            series11.Name = "Doanh thu";
-            series11.Points.Add(dataPoint61);
-            series11.Points.Add(dataPoint62);
-            series11.Points.Add(dataPoint63);
-            series11.Points.Add(dataPoint64);
-            series11.Points.Add(dataPoint65);
-            series11.Points.Add(dataPoint66);
-            this.chart1.Series.Add(series11);
+            series1.ChartArea = "ChartArea1";
+            series1.Color = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(147)))), ((int)(((byte)(96)))));
+            series1.Legend = "Legend1";
+            series1.Name = "Doanh thu";
+            series1.Points.Add(dataPoint1);
+            series1.Points.Add(dataPoint2);
+            series1.Points.Add(dataPoint3);
+            series1.Points.Add(dataPoint4);
+            series1.Points.Add(dataPoint5);
+            series1.Points.Add(dataPoint6);
+            this.chart1.Series.Add(series1);
             this.chart1.Size = new System.Drawing.Size(401, 182);
             this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
@@ -632,7 +632,7 @@
             this.pnlHoadonganday.Controls.Add(this.label14);
             this.pnlHoadonganday.Controls.Add(this.dgvHoadonganday);
             this.pnlHoadonganday.Location = new System.Drawing.Point(413, 121);
-            this.pnlHoadonganday.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlHoadonganday.Margin = new System.Windows.Forms.Padding(4);
             this.pnlHoadonganday.Name = "pnlHoadonganday";
             this.pnlHoadonganday.Size = new System.Drawing.Size(504, 215);
             this.pnlHoadonganday.TabIndex = 9;
@@ -660,7 +660,7 @@
             this.colTongtien,
             this.colTrangthai});
             this.dgvHoadonganday.Location = new System.Drawing.Point(1, 37);
-            this.dgvHoadonganday.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgvHoadonganday.Margin = new System.Windows.Forms.Padding(4);
             this.dgvHoadonganday.Name = "dgvHoadonganday";
             this.dgvHoadonganday.ReadOnly = true;
             this.dgvHoadonganday.RowHeadersVisible = false;
@@ -701,7 +701,7 @@
             this.panel3.Controls.Add(this.dataGridView1);
             this.panel3.Controls.Add(this.label9);
             this.panel3.Location = new System.Drawing.Point(4, 343);
-            this.panel3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel3.Margin = new System.Windows.Forms.Padding(4);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(620, 123);
             this.panel3.TabIndex = 10;
@@ -715,7 +715,7 @@
             this.colDV,
             this.colTrangthai1});
             this.dataGridView1.Location = new System.Drawing.Point(8, 31);
-            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersVisible = false;
             this.dataGridView1.RowHeadersWidth = 51;
@@ -767,7 +767,7 @@
             this.pictureBox1.BackgroundImage = global::Nhom11_QuanlyquanCF.Properties.Resources.coffee;
             this.pictureBox1.Image = global::Nhom11_QuanlyquanCF.Properties.Resources.coffee;
             this.pictureBox1.Location = new System.Drawing.Point(632, 344);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(285, 119);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -783,15 +783,15 @@
             this.Controls.Add(this.pnlTrangchu);
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.pnlSideBar);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "FrmTrangchu";
             this.Text = "FrmTrangchu";
             this.Load += new System.EventHandler(this.FrmTrangchu_Load);
             this.pnlSideBar.ResumeLayout(false);
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();
-            this.pnlTrangchu.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pctAvatar)).EndInit();
+            this.pnlTrangchu.ResumeLayout(false);
             this.pnlThongke.ResumeLayout(false);
             this.pnlThongke.PerformLayout();
             this.panel1.ResumeLayout(false);

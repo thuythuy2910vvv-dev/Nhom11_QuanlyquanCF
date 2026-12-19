@@ -73,7 +73,7 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
 
         private void btnDangxuat_Click(object sender, EventArgs e)
         {
-            DialogResult ketQua = MessageBox.Show("Bạn có chắc chắn muốn đăng xuất không?","Xác nhận đăng xuất",MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DialogResult ketQua = MessageBox.Show("Bạn có chắc chắn muốn đăng xuất không?", "Xác nhận đăng xuất", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (ketQua == DialogResult.Yes)
             {
@@ -100,11 +100,13 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
                 return;
             }
 
-            // Mở form quản lý tài khoản
-            Nhom11_QuanlyquanCF._Form.QuanlyTK.FrmQuanlyTK frm =
-                new Nhom11_QuanlyquanCF._Form.QuanlyTK.FrmQuanlyTK();
+            //// Mở form quản lý tài khoản
+            //Nhom11_QuanlyquanCF._Form.QuanlyTK.FrmQuanlyTK frm =
+            //    new Nhom11_QuanlyquanCF._Form.QuanlyTK.FrmQuanlyTK();
 
-            frm.ShowDialog();
+            Moform(new Nhom11_QuanlyquanCF._Form.QuanlyTK.FrmQuanlyTK());
+
+            //frm.ShowDialog();
         }
 
         private void Moform(Form form)
@@ -112,8 +114,8 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
             pnlTrangchu.Controls.Clear();
 
             form.TopLevel = false;
-            form.FormBorderStyle= FormBorderStyle.None;
-            form.Dock= DockStyle.Fill;
+            form.FormBorderStyle = FormBorderStyle.None;
+            form.Dock = DockStyle.Fill;
 
             pnlTrangchu.Controls.Add(form);
             form.Show();
@@ -175,6 +177,9 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
 
         }
 
-       
+        private void btnTrangchu_Click(object sender, EventArgs e)
+        {
+            Moform(new _Form.Trangchu.FrmTrangchu());
+        }
     }
 }

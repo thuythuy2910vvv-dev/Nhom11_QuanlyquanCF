@@ -15,7 +15,7 @@ namespace Nhom11_QuanlyquanCF._Form.Thongke
     public partial class FrmThongke : Form
     {
 
-        private string strCon = @"Data Source=DESKTOP-IV2Q32M\SQLEXPRESS;Initial Catalog=QLQuanCafe;Integrated Security=True;Encrypt=False";
+        private string strCon = @"Data Source=DESKTOP-IV2Q32M\SQLEXPRESS;Initial Catalog=Quancaphe_V2;Integrated Security=True;Encrypt=False";
         public FrmThongke()
         {
             InitializeComponent();
