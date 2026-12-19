@@ -22,7 +22,7 @@ namespace Nhom11_QuanlyquanCF.Class
 
         public static bool LaQuanLyKho()
         {
-            return phiendangnhap.MaVaiTro == "QL";
+            return phiendangnhap.MaVaiTro == "QLY";
         }
         public static bool YeuCauAdmin()
         {
