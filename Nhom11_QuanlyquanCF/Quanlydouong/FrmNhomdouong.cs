@@ -244,7 +244,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
 
             dangSua = true;
 
-            
+
             txtTenNhom.Enabled = true;
             txtTenNhom.ReadOnly = false;
 
@@ -738,3 +738,6 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
 
     }
 }
+
+
+

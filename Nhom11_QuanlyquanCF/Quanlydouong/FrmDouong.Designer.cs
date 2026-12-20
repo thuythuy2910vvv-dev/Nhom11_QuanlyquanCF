@@ -328,7 +328,6 @@
             this.dgvDoUong.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvDoUong.Size = new System.Drawing.Size(819, 291);
             this.dgvDoUong.TabIndex = 5;
-            this.dgvDoUong.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDoUong_CellContentClick);
             this.dgvDoUong.Click += new System.EventHandler(this.dgvDoUong_Click);
             // 
             // colMa1
@@ -567,7 +566,6 @@
             this.lblMoTa.TabIndex = 1;
             this.lblMoTa.Text = "Quản lý danh mục, giá bán và trạng thái kinh doanh\t";
             this.lblMoTa.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.lblMoTa.Click += new System.EventHandler(this.lblMoTa_Click);
             // 
             // lblTieuDe
             // 
