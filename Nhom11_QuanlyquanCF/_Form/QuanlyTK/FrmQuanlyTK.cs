@@ -338,8 +338,8 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                         cmd.Parameters.AddWithValue("@HoTen", txtHoten.Text.Trim());
                         cmd.Parameters.AddWithValue("@SoDT", txtSoDT.Text.Trim());
 
-                        cmd.Parameters.AddWithValue("@MaVaiTro",
-                            Convert.ToInt32(cboVaitro2.SelectedValue));
+                        cmd.Parameters.Add("@MaVaiTro", SqlDbType.VarChar, 3).Value =
+                            cboVaitro2.SelectedValue.ToString();
 
                         cmd.Parameters.Add("@TrangThai", SqlDbType.Bit).Value =
                             cboTrangthai2.SelectedIndex == 0;
@@ -409,8 +409,7 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
                         cmd.Parameters.AddWithValue("@TrangThai", trangThaiMoi);
-                        cmd.Parameters.Add("@MaVaiTro", SqlDbType.VarChar, 3).Value =
-                            cboVaitro2.SelectedValue.ToString();
+                        cmd.Parameters.AddWithValue("@MaTK", Convert.ToInt32(txtMaTK.Text));
 
                         cmd.ExecuteNonQuery();
                     }
@@ -619,42 +618,48 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
         {
             try
             {
+                string maVT = cboVaitro1.SelectedValue?.ToString() ?? "";
+
                 using (SqlConnection conn = Database.GetConnection())
                 {
                     string sql = @"
-                        SELECT *,
-                            CASE MaVaiTro
-                                WHEN 1 THEN N'Admin'
-                                WHEN 2 THEN N'Thu ngân'
-                                WHEN 3 THEN N'Nhân viên phục vụ'
-                                WHEN 4 THEN N'Quản lý kho'
-                            END AS TenVaiTro,
-                            CASE WHEN TrangThai = 1
+                        SELECT
+                            tk.MaTaiKhoan,
+                            tk.TenDangNhap,
+                            tk.MatKhau,
+                            tk.HoTen,
+                            tk.SoDienThoai,
+                            tk.Email,
+                            tk.MaVaiTro,
+                            vt.TenVaiTro,
+                            tk.TrangThai,
+                            CASE WHEN tk.TrangThai = 1
                                 THEN N'Hoạt động'
                                 ELSE N'Đã khóa'
-                            END AS TenTrangThai
-                        FROM tblTaiKhoan
-                        WHERE (TenDangNhap LIKE @TuKhoa
-                            OR HoTen LIKE @TuKhoa)";
+                            END AS TenTrangThai,
+                            tk.NgayTao
+                        FROM dbo.tblTaiKhoan AS tk
+                        INNER JOIN dbo.tblVaiTro AS vt
+                            ON tk.MaVaiTro = vt.MaVaiTro
+                        WHERE (tk.TenDangNhap LIKE @TuKhoa
+                            OR tk.HoTen LIKE @TuKhoa
+                            OR CAST(tk.MaTaiKhoan AS NVARCHAR(20)) LIKE @TuKhoa)";
 
-                    if (Convert.ToInt32(cboVaitro1.SelectedValue) != 0)
-                        sql += " AND MaVaiTro = @MaVaiTro";
+                    if (maVT != "")
+                        sql += " AND tk.MaVaiTro = @MaVaiTro";
 
                     if (cboTrangthai1.SelectedIndex == 1)
-                        sql += " AND TrangThai = 1";
+                        sql += " AND tk.TrangThai = 1";
                     else if (cboTrangthai1.SelectedIndex == 2)
-                        sql += " AND TrangThai = 0";
+                        sql += " AND tk.TrangThai = 0";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
                         cmd.Parameters.AddWithValue("@TuKhoa",
                             "%" + txtTimkiem.Text.Trim() + "%");
 
-                        if (Convert.ToInt32(cboVaitro1.SelectedValue) != 0)
-                        {
-                            cmd.Parameters.AddWithValue("@MaVaiTro",
-                                Convert.ToInt32(cboVaitro1.SelectedValue));
-                        }
+                        if (maVT != "")
+                            cmd.Parameters.Add("@MaVaiTro", SqlDbType.VarChar, 3).Value = maVT;
 
                         SqlDataAdapter da = new SqlDataAdapter(cmd);
                         DataTable dt = new DataTable();
@@ -667,6 +672,13 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                         dgvTaikhoan.Columns["MaVaiTro"].Visible = false;
                         dgvTaikhoan.Columns["TrangThai"].Visible = false;
                         dgvTaikhoan.Columns["NgayTao"].Visible = false;
+
+                        dgvTaikhoan.Columns["MaTaiKhoan"].HeaderText = "Mã tài khoản";
+                        dgvTaikhoan.Columns["TenDangNhap"].HeaderText = "Tên đăng nhập";
+                        dgvTaikhoan.Columns["HoTen"].HeaderText = "Họ tên";
+                        dgvTaikhoan.Columns["SoDienThoai"].HeaderText = "Số điện thoại";
+                        dgvTaikhoan.Columns["TenVaiTro"].HeaderText = "Vai trò";
+                        dgvTaikhoan.Columns["TenTrangThai"].HeaderText = "Trạng thái";
 
                         dgvTaikhoan.AutoSizeColumnsMode =
                             DataGridViewAutoSizeColumnsMode.Fill;
