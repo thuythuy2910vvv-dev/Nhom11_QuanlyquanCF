@@ -3,8 +3,9 @@ using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Text.RegularExpressions;
-using System.Windows.Forms;
 using System.Text.RegularExpressions;
+using System.Windows.Forms;
+using static Nhom11_QuanlyquanCF.Class.Matkhauhelper;
 
 
 namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
@@ -244,12 +245,8 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                 return false;
             }
 
-            if (dangThem && txtMatkhau.Text.Trim() == "")
-            {
-                MessageBox.Show("Vui lòng nhập mật khẩu!");
-                txtMatkhau.Focus();
+            if (dangThem && !KiemTraMatKhau(txtMatkhau.Text, txtMatkhau))
                 return false;
-            }
 
             if (txtHoten.Text.Trim() == "")
             {
@@ -280,6 +277,32 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                 return false;
             }
 
+            return true;
+        }
+        // Kiểm tra độ mạnh mật khẩu - dùng chung cho Thêm và Đặt lại
+        private bool KiemTraMatKhau(string matKhau, TextBox txt)
+        {
+            string loi = null;
+
+            if (string.IsNullOrWhiteSpace(matKhau))
+                loi = "Vui lòng nhập mật khẩu!";
+            else if (matKhau.Length < 8)
+                loi = "Mật khẩu phải có ít nhất 8 ký tự!";
+            else if (!Regex.IsMatch(matKhau, "[A-Z]"))
+                loi = "Mật khẩu phải có ít nhất 1 chữ cái in hoa!";
+            else if (!Regex.IsMatch(matKhau, "[a-z]"))
+                loi = "Mật khẩu phải có ít nhất 1 chữ cái in thường!";
+            else if (!Regex.IsMatch(matKhau, "[0-9]"))
+                loi = "Mật khẩu phải có ít nhất 1 chữ số!";
+            else if (!Regex.IsMatch(matKhau, @"[^a-zA-Z0-9]"))
+                loi = "Mật khẩu phải có ít nhất 1 ký tự đặc biệt!";
+
+            if (loi != null)
+            {
+                MessageBox.Show(loi);
+                txt.Focus();
+                return false;
+            }
             return true;
         }
 
@@ -334,7 +357,7 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
                         cmd.Parameters.AddWithValue("@TenDN", txtTenDN.Text.Trim());
-                        cmd.Parameters.AddWithValue("@MatKhau", txtMatkhau.Text.Trim());
+                        cmd.Parameters.AddWithValue("@MatKhau", txtMatkhau.Text);
                         cmd.Parameters.AddWithValue("@HoTen", txtHoten.Text.Trim());
                         cmd.Parameters.AddWithValue("@SoDT", txtSoDT.Text.Trim());
 
@@ -510,9 +533,16 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                 txtMKmoi.Focus();
                 return;
             }
+            if (matKhauMoi != xacNhanMK)
+            {
 
-            // Kiểm tra độ dài mật khẩu
-            if (matKhauMoi.Length < 8)
+                MessageBox.Show("Vui lòng nhập mật khẩu mới!");
+                txtMKmoi.Focus();
+                return;
+            }
+
+                // Kiểm tra độ dài mật khẩu
+                if (matKhauMoi.Length < 8)
             {
                 MessageBox.Show("Mật khẩu phải có ít nhất 8 ký tự!");
                 txtMKmoi.Focus();
@@ -589,7 +619,7 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
-                        cmd.Parameters.AddWithValue("@MatKhau", matKhauMoi);
+                        cmd.Parameters.AddWithValue("@MatKhau", MatKhauHelper.Bam(matKhauMoi));
                         cmd.Parameters.AddWithValue("@MaTK", maTK);
 
                         int soDong = cmd.ExecuteNonQuery();

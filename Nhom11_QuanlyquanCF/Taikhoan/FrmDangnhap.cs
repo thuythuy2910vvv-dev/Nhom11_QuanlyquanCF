@@ -1,4 +1,5 @@
 ﻿using Nhom11_QuanlyquanCF._Form.Trangchu;
+using Nhom11_QuanlyquanCF.Class;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,7 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Nhom11_QuanlyquanCF.Class;
+using static Nhom11_QuanlyquanCF.Class.Matkhauhelper;
 namespace Nhom11_QuanlyquanCF.Taikhoan
 {
     public partial class FrmDangnhap : Form
@@ -60,7 +61,7 @@ namespace Nhom11_QuanlyquanCF.Taikhoan
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
                         cmd.Parameters.AddWithValue("@TenDangNhap", tenDangNhap);
-                        cmd.Parameters.AddWithValue("@MatKhau", matKhau);
+                        cmd.Parameters.AddWithValue("@MatKhau", MatKhauHelper.Bam(matKhau));
 
                         using (SqlDataReader reader = cmd.ExecuteReader())
                         {
@@ -79,7 +80,7 @@ namespace Nhom11_QuanlyquanCF.Taikhoan
                                 phiendangnhap.MaVaiTro =
                                     reader["MaVaiTro"].ToString();
 
-                                MessageBox.Show("Đăng nhập thành công!");
+                                //MessageBox.Show("Đăng nhập thành công!");
 
                                 // Mo giao dien chinh
                                 this.Hide();

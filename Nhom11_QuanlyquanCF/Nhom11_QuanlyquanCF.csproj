@@ -50,6 +50,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class\Database.cs" />
+    <Compile Include="Class\Matkhauhelper.cs" />
     <Compile Include="Class\phanquyen.cs" />
     <Compile Include="Class\phiendangnhap.cs" />
     <Compile Include="Quanlydouong\FrmDouong.cs">
