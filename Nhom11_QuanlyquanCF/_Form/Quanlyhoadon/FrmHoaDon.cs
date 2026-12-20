@@ -76,12 +76,12 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                             txttenthungân.Text = reader["ThuNgan"].ToString();
                             mskNgaylap.Text = Convert.ToDateTime(reader["NgayLap"])
                             .ToString("dd'/'MM'/'yyyy");
-                            txtTongtien.Text =Convert.ToDecimal(
+                            txtTongtien.Text = Convert.ToDecimal(
                             reader["TongThanhToan"]
                             ).ToString("N0",
                             new System.Globalization.CultureInfo("vi-VN"));
 
-                            string trangThai =reader["TrangThai"].ToString();
+                            string trangThai = reader["TrangThai"].ToString();
 
                             cboTrangthai.Text = trangThai;
                             return trangThai;
@@ -101,6 +101,11 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
         }
         private void btnHuy_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(4, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền xóa hóa đơn!");
+                return;
+            }
             string maHoaDon = txtMahoadon.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(maHoaDon))
@@ -112,7 +117,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                     MessageBoxIcon.Warning);
                 return;
             }
-           
+
             string trangThai;
             try
             {
@@ -132,12 +137,12 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
             if (trangThai == "DaThanhToan")
             {
-                MessageBox.Show( "Hóa đơn đã thanh toán, không thể hủy!");
+                MessageBox.Show("Hóa đơn đã thanh toán, không thể hủy!");
                 return;
             }
             if (trangThai == "DaHuy")
             {
-                MessageBox.Show( "Hóa đơn này đã được hủy trước đó!");
+                MessageBox.Show("Hóa đơn này đã được hủy trước đó!");
                 return;
             }
 
@@ -334,7 +339,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
         }
         private void btnTimkiem_Click_1(object sender, EventArgs e)
         {
-            
+
             string maHoaDon = txtTimkiem.Text.Trim();
             txtMahoadon.Clear();
             txtSoban.Clear();
@@ -384,11 +389,11 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
                     txtMahoadon.Text = row["MaHoaDon"].ToString();
                     txtSoban.Text = row["TenBan"].ToString();
-                    txttenthungân.Text =row["ThuNgan"].ToString();
-                    mskNgaylap.Text =Convert.ToDateTime(row["NgayLap"])
+                    txttenthungân.Text = row["ThuNgan"].ToString();
+                    mskNgaylap.Text = Convert.ToDateTime(row["NgayLap"])
                     .ToString("dd'/'MM'/'yyyy");
 
-                    txtTongtien.Text =Convert.ToDecimal(row["TongThanhToan"])
+                    txtTongtien.Text = Convert.ToDecimal(row["TongThanhToan"])
                     .ToString("N0", new System.Globalization.CultureInfo("vi-VN"));
                     cboTrangthai.Text = row["TrangThai"].ToString();
 
@@ -692,7 +697,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                                 return;
                             }
 
-                            ev.Graphics.DrawString(dong,font,Brushes.Black,
+                            ev.Graphics.DrawString(dong, font, Brushes.Black,
                                new RectangleF(x, y, rong, cao));
 
                             y += cao;
@@ -723,7 +728,24 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                     MessageBoxIcon.Error);
             }
         }
+
+
+
+        private void ApDungQuyen()
+        {
+            btnThem.Enabled = PhanQuyen.CoQuyen(4, PhanQuyen.THEM);
+            btnLuu.Enabled = PhanQuyen.CoQuyen(4, PhanQuyen.SUA);
+            btnHuy.Enabled = PhanQuyen.CoQuyen(4, PhanQuyen.XOA);
+        }
+
+        private void FrmQLBan_Load(object sender, EventArgs e)
+        {
+            ApDungQuyen();
+        }
+    
+
     }
-}
+    }
+
 
 

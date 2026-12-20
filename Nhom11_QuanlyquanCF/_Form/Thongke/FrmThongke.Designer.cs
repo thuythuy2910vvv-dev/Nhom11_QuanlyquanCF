@@ -429,7 +429,7 @@ namespace Nhom11_QuanlyquanCF._Form.Thongke
 
         private void btnHuy_Click(object sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            
         }
 
         private void pnlTongquan_Paint(object sender, PaintEventArgs e)

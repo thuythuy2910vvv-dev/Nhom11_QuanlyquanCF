@@ -563,7 +563,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
   
         private void ApDungQuyen()
         {
-            btnChuyenban.Enabled = PhanQuyen.CoQuyen(1, PhanQuyen.THEM);
+            btnChuyenban.Enabled = PhanQuyen.CoQuyen(1, PhanQuyen.SUA);
             btnDongban.Enabled = PhanQuyen.CoQuyen(1, PhanQuyen.SUA);
         }
 

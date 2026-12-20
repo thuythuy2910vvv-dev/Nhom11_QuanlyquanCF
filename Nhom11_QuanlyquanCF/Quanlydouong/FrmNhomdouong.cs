@@ -176,6 +176,11 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
 
         private void btnThem_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(2, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền thêm nhóm đồ uống!");
+                return;
+            }
             dangThemMoi = true;
             dangSua = false;
 
@@ -217,6 +222,11 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
 
         private void btnSua_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(2, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền này!");
+                return;
+            }
             if (string.IsNullOrWhiteSpace(txtMaNhom.Text))
             {
                 MessageBox.Show(
@@ -244,7 +254,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
 
             dangSua = true;
 
-            
+
             txtTenNhom.Enabled = true;
             txtTenNhom.ReadOnly = false;
 
@@ -312,6 +322,11 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
 
         private void btnXoa_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(2, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền này");
+                return;
+            }
             if (string.IsNullOrWhiteSpace(txtMaNhom.Text))
             {
                 MessageBox.Show(
@@ -390,6 +405,11 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
 
         private void btnTt_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(2, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền này!");
+                return;
+            }
             if (string.IsNullOrWhiteSpace(txtMaNhom.Text))
             {
                 MessageBox.Show("Vui lòng chọn nhóm đồ uống!");
@@ -735,6 +755,19 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                 }
             }
         }
-
+        private void ApDungQuyen()
+        {
+            btnThem.Enabled = PhanQuyen.CoQuyen(2, PhanQuyen.THEM);
+            btnSua.Enabled = PhanQuyen.CoQuyen(2, PhanQuyen.SUA);
+            btnXoa.Enabled = PhanQuyen.CoQuyen(2, PhanQuyen.XOA);
+            btnTt.Enabled = PhanQuyen.CoQuyen(2, PhanQuyen.XOA);
+        }
+        private void FrmQLBan_Load(object sender, EventArgs e)
+        {
+            ApDungQuyen();
+        }
     }
 }
+
+
+

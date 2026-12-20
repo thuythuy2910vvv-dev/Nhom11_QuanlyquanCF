@@ -19,6 +19,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
         public FrmThanhToan()
         {
             InitializeComponent();
+            pnlSideBar.Controls.Clear();
         }
         private string maHoaDonDaTinh = "";
         private void btnTinhtongtien_Click(object sender, EventArgs e)
@@ -681,6 +682,17 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
+        }
+        private void ApDungQuyen()
+        {
+            btnTinhtongtien.Enabled = PhanQuyen.CoQuyen(5, PhanQuyen.XEM);
+            btnXacnhan.Enabled = PhanQuyen.CoQuyen(5, PhanQuyen.SUA);
+            btnIn.Enabled = PhanQuyen.CoQuyen(5, PhanQuyen.XACNHAN);
+        }
+
+        private void FrmQLBan_Load(object sender, EventArgs e)
+        {
+            ApDungQuyen();
         }
     }
 }

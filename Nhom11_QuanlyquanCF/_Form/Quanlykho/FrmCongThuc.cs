@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Nhom11_QuanlyquanCF.Class;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;

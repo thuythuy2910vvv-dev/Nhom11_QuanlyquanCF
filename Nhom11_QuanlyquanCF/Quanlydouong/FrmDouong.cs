@@ -57,8 +57,9 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                     d.DonGia,
                     d.DonViTinh,
                     d.TrangThai
-                FROM DoUong d
-                LEFT JOIN NHOMMON n ON d.MaNhom = n.MaNhom
+                FROM dbo.DoUong AS d
+                INNER JOIN dbo.NHOMMON AS n
+                    ON d.MaNhom = n.MaNhom
                 ORDER BY d.MaDoUong";
 
                     SqlDataAdapter da = new SqlDataAdapter(sql, conn);
@@ -82,6 +83,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                 }
             }
         }
+
 
         private void LoadNhom()
         {
@@ -176,11 +178,13 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                     d.DonGia,
                     d.DonViTinh,
                     d.TrangThai
-                FROM DoUong d
-                LEFT JOIN NHOMMON n ON d.MaNhom = n.MaNhom
+                FROM dbo.DoUong AS d
+                INNER JOIN dbo.NHOMMON AS n
+                    ON d.MaNhom = n.MaNhom
                 WHERE
                 (
-                    d.MaDoUong LIKE N'%' + @TuKhoa + N'%'
+                    CONVERT(NVARCHAR(20), d.MaDoUong)
+                        LIKE N'%' + @TuKhoa + N'%'
                     OR d.TenDoUong LIKE N'%' + @TuKhoa + N'%'
                 )
                 AND
@@ -230,8 +234,15 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                 }
             }
         }
+
         private void btnThem_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(3, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền thêm món!");
+                return;
+            }
+
             dangThemMoi = true;
 
             resetvalue();
@@ -258,35 +269,55 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
             CapNhatNutTrangThai("");
         }
 
+
         private void btnL_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(3, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền thêm món!");
+                return;
+            }
+            // 1. Kiểm tra các thông tin bắt buộc
             if (txtMa.Text.Trim() == "" ||
-            txtTen.Text.Trim() == "" ||
-            cboNhom.SelectedIndex == -1 ||
-            txtGia.Text.Trim() == "" ||
-            txtDvt.Text.Trim() == "" ||
-            cboTrangthai.Text.Trim() == "")
+                txtTen.Text.Trim() == "" ||
+                cboNhom.SelectedIndex == -1 ||
+                txtGia.Text.Trim() == "" ||
+                txtDvt.Text.Trim() == "" ||
+                cboTrangthai.Text.Trim() == "")
             {
                 MessageBox.Show("Vui lòng nhập đầy đủ thông tin!");
                 return;
             }
 
+            // 2. Kiểm tra mã đồ uống phải là số nguyên
+            int maDoUong;
+
+            if (!int.TryParse(txtMa.Text.Trim(), out maDoUong))
+            {
+                MessageBox.Show("Mã đồ uống phải là số nguyên!");
+                txtMa.Focus();
+                return;
+            }
+
+            // 3. Kiểm tra đơn giá
             decimal donGia;
 
             if (!decimal.TryParse(txtGia.Text.Trim(), out donGia)
-                || donGia < 0)
+                || donGia <= 0)
             {
-                MessageBox.Show("Đơn giá không hợp lệ!");
+                MessageBox.Show("Đơn giá phải là số lớn hơn 0!");
                 txtGia.Focus();
                 return;
             }
 
+            // 4. Kiểm tra chế độ thêm mới
             if (!dangThemMoi)
             {
                 MessageBox.Show("Vui lòng nhấn Thêm trước khi lưu!");
                 return;
             }
 
+            // 5. Kết nối database và thêm đồ uống
             using (SqlConnection conn = Database.GetConnection())
             {
                 try
@@ -294,52 +325,63 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                     conn.Open();
 
                     string sql = @"
-                    INSERT INTO DoUong
-                    (
-                    MaDoUong,
-                    TenDoUong,
-                    MaNhom,
-                    DonGia,
-                    DonViTinh,
-                    TrangThai
-                    )
-                    VALUES
-                    (
-                    @Ma,
-                    @Ten,
-                    @MaNhom,
-                    @Gia,
-                    @DVT,
-                    @TrangThai
-                    )";
+    INSERT INTO dbo.DoUong
+    (
+        MaDoUong,
+        TenDoUong,
+        MaNhom,
+        DonGia,
+        DonViTinh,
+        Mota,
+        TrangThai
+    )
+    VALUES
+    (
+        @Ma,
+        @Ten,
+        @MaNhom,
+        @Gia,
+        @DVT,
+        N'',
+        @TrangThai
+    )";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
-                        cmd.Parameters.Add("@Ma", SqlDbType.VarChar, 10)
-                            .Value = txtMa.Text.Trim();
+                        // Mã đồ uống có kiểu INT
+                        cmd.Parameters.Add("@Ma", SqlDbType.Int)
+                            .Value = maDoUong;
 
+                        // Tên đồ uống
                         cmd.Parameters.Add("@Ten", SqlDbType.NVarChar, 200)
                             .Value = txtTen.Text.Trim();
 
+                        // Mã nhóm
                         cmd.Parameters.Add("@MaNhom", SqlDbType.VarChar, 10)
                             .Value = cboNhom.SelectedValue.ToString();
 
-                        SqlParameter pGia = cmd.Parameters.Add("@Gia", SqlDbType.Decimal);
+                        // Đơn giá
+                        SqlParameter pGia = cmd.Parameters.Add(
+                            "@Gia", SqlDbType.Decimal);
+
                         pGia.Precision = 18;
                         pGia.Scale = 2;
                         pGia.Value = donGia;
 
-                        cmd.Parameters.Add("@DVT", SqlDbType.NVarChar, 60)
+                        // Đơn vị tính
+                        cmd.Parameters.Add("@DVT", SqlDbType.NVarChar, 40)
                             .Value = txtDvt.Text.Trim();
 
-                        cmd.Parameters.Add("@TrangThai", SqlDbType.NVarChar, 60)
-                            .Value = cboTrangthai.Text;
+                        // Trạng thái
+                        cmd.Parameters.Add("@TrangThai", SqlDbType.NVarChar, 100)
+                            .Value = cboTrangthai.Text.Trim();
 
                         cmd.ExecuteNonQuery();
                     }
 
                     MessageBox.Show("Thêm đồ uống thành công!");
 
+                    // 6. Đưa form về trạng thái ban đầu
                     dangThemMoi = false;
 
                     resetvalue();
@@ -348,6 +390,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                     btnThem.Enabled = true;
                     btnL.Enabled = false;
                     btnBoqua.Enabled = false;
+
                     txtMa.Enabled = false;
                 }
                 catch (SqlException ex)
@@ -361,8 +404,14 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
             }
         }
 
+
         private void btnSua_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(3, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền sửa!");
+                return;
+            }
             if (txtMa.Text.Trim() == "")
             {
                 MessageBox.Show("Vui lòng chọn đồ uống cần sửa!");
@@ -382,9 +431,9 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
             decimal donGia;
 
             if (!decimal.TryParse(txtGia.Text.Trim(), out donGia)
-                || donGia < 0)
+                || donGia <= 0)
             {
-                MessageBox.Show("Đơn giá không hợp lệ!");
+                MessageBox.Show("Đơn giá phải lớn hơn 0!");
                 txtGia.Focus();
                 return;
             }
@@ -396,7 +445,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                     conn.Open();
 
                     string sql = @"
-                UPDATE DoUong 
+                UPDATE DOUONG
                 SET
                     TenDoUong = @Ten,
                     MaNhom = @MaNhom,
@@ -407,8 +456,16 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
-                        cmd.Parameters.Add("@Ma", SqlDbType.VarChar, 10)
-                            .Value = txtMa.Text.Trim();
+                        int maDoUong;
+
+                        if (!int.TryParse(txtMa.Text.Trim(), out maDoUong))
+                        {
+                            MessageBox.Show("Mã đồ uống không hợp lệ!");
+                            return;
+                        }
+
+                        cmd.Parameters.Add("@Ma", SqlDbType.Int)
+                            .Value = maDoUong;
 
                         cmd.Parameters.Add("@Ten", SqlDbType.NVarChar, 200)
                             .Value = txtTen.Text.Trim();
@@ -421,7 +478,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                         pGia.Scale = 2;
                         pGia.Value = donGia;
 
-                        cmd.Parameters.Add("@DVT", SqlDbType.NVarChar, 60)
+                        cmd.Parameters.Add("@DVT", SqlDbType.NVarChar, 40)
                             .Value = txtDvt.Text.Trim();
 
                         cmd.Parameters.Add("@TrangThai", SqlDbType.NVarChar, 60)
@@ -493,6 +550,11 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
 
         private void btnXoa_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(3, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền xóa món!");
+                return;
+            }
             if (txtMa.Text.Trim() == "")
             {
                 MessageBox.Show("Vui lòng chọn đồ uống cần xóa!");
@@ -516,13 +578,21 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                     conn.Open();
 
                     string sql = @"
-                DELETE FROM DoUong 
+                DELETE FROM DOUONG
                 WHERE MaDoUong = @Ma";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
-                        cmd.Parameters.Add("@Ma", SqlDbType.VarChar, 10)
-                       .Value = txtMa.Text.Trim();
+                        int maDoUong;
+
+                        if (!int.TryParse(txtMa.Text.Trim(), out maDoUong))
+                        {
+                            MessageBox.Show("Mã đồ uống không hợp lệ!");
+                            return;
+                        }
+
+                        cmd.Parameters.Add("@Ma", SqlDbType.Int)
+                            .Value = maDoUong;
 
                         int ketQua = cmd.ExecuteNonQuery();
 
@@ -575,6 +645,11 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
 
         private void btnTrangthai_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(3, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền sửa hoạt động!");
+                return;
+            }
             // Kiểm tra đã chọn đồ uống chưa
             if (dgvDoUong.CurrentRow == null ||
                 dgvDoUong.CurrentRow.IsNewRow)
@@ -591,8 +666,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                 return;
             }
 
-            string maDoUong = row["MaDoUong"].ToString();
-            string tenDoUong = row["TenDoUong"].ToString();
+            int maDoUong = Convert.ToInt32(row["MaDoUong"]); string tenDoUong = row["TenDoUong"].ToString();
             string trangThaiCu = row["TrangThai"].ToString().Trim();
 
             // Xác định trạng thái mới
@@ -632,7 +706,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                     conn.Open();
 
                     string sql = @"
-                UPDATE DoUong 
+                UPDATE DOUONG
                 SET TrangThai = @TrangThaiMoi
                 WHERE MaDoUong = @MaDoUong";
 
@@ -641,7 +715,7 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                         cmd.Parameters.Add("@TrangThaiMoi", SqlDbType.NVarChar, 60)
                             .Value = trangThaiMoi;
 
-                        cmd.Parameters.Add("@MaDoUong", SqlDbType.VarChar, 10)
+                        cmd.Parameters.Add("@MaDoUong", SqlDbType.Int)
                             .Value = maDoUong;
 
                         int ketQua = cmd.ExecuteNonQuery();
@@ -719,19 +793,21 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                 btnNgungkd.Text = "Ngừng kinh doanh";
                 btnNgungkd.Enabled = false;
             }
+
         }
-
-
-
-        private void dgvDoUong_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void ApDungQuyen()
         {
-            // Xử lý khi nhấn vào nội dung ô trong bảng đồ uống
+            btnThem.Enabled = PhanQuyen.CoQuyen(3, PhanQuyen.THEM);
+            btnSua.Enabled = PhanQuyen.CoQuyen(3, PhanQuyen.SUA);
+            btnXoa.Enabled = PhanQuyen.CoQuyen(3, PhanQuyen.XOA);
+            btnNgungkd.Enabled = PhanQuyen.CoQuyen(3, PhanQuyen.XOA);
         }
-
-        private void lblMoTa_Click(object sender, EventArgs e)
+        private void FrmQLBan_Load(object sender, EventArgs e)
         {
-            // Chưa cần xử lý sự kiện này
+            ApDungQuyen();
         }
-
     }
 }
+
+
+
