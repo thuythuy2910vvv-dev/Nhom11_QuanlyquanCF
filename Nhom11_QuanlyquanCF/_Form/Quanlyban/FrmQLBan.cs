@@ -560,6 +560,17 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+  
+        private void ApDungQuyen()
+        {
+            btnChuyenban.Enabled = PhanQuyen.CoQuyen(1, PhanQuyen.THEM);
+            btnDongban.Enabled = PhanQuyen.CoQuyen(1, PhanQuyen.SUA);
+        }
+
+        private void FrmQLBan_Load(object sender, EventArgs e)
+        {
+            ApDungQuyen();
+        }
     }
     }
 

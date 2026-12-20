@@ -41,7 +41,7 @@ namespace Nhom11_QuanlyquanCF.Class
 
         private static Dictionary<int, bool[]> dsQuyen = new Dictionary<int, bool[]>();
 
-        // Gọi 1 lần sau khi đăng nhập (hoặc đầu FrmTrangchu)
+        
         public static void TaiPhanQuyen()
         {
             dsQuyen.Clear();
