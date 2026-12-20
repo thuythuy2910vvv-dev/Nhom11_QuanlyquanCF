@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Nhom11_QuanlyquanCF.Class;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -315,6 +316,11 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
         }
         private void btnThemNL_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(7, PhanQuyen.THEM))
+            {
+                MessageBox.Show("Bạn không có quyền này!");
+                return;
+            }
             trangThaiThaoTac = "THEM";
             XoaTrangONhap();
             txtMaNL.Text = SinhMaNguyenLieuMoi();
@@ -336,6 +342,11 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
 
         private void btnXoaNL_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(7, PhanQuyen.XOA))
+            {
+                MessageBox.Show("Bạn không có quyền này!");
+                return;
+            }
             if (string.IsNullOrEmpty(txtMaNL.Text))
             {
                 MessageBox.Show("Vui lòng chọn nguyên liệu cần xóa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -360,6 +371,11 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(7, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền này!");
+                return;
+            }
             string tenMoi = txtTenNL.Text.Trim();
             if (string.IsNullOrWhiteSpace(tenMoi))
             {
@@ -446,6 +462,18 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
             HienThiDuLieu(dtNguyenLieu);
             XoaTrangONhap();
             TrangThaiMacDinh();
+        }
+        private void ApDungQuyen()
+        {
+            btnLuu.Enabled = PhanQuyen.CoQuyen(7, PhanQuyen.XACNHAN);
+            btnThemNL.Enabled = PhanQuyen.CoQuyen(7, PhanQuyen.THEM);
+            btnXoaNL.Enabled = PhanQuyen.CoQuyen(7, PhanQuyen.XOA);
+            btnSuaNL.Enabled = PhanQuyen.CoQuyen(7, PhanQuyen.SUA);
+        }
+
+        private void FrmQLBan_Load(object sender, EventArgs e)
+        {
+            ApDungQuyen();
         }
     }
 }
