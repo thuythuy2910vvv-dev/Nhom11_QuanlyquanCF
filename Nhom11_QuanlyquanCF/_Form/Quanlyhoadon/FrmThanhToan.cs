@@ -682,6 +682,17 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                     MessageBoxIcon.Error);
             }
         }
+        private void ApDungQuyen()
+        {
+            btnTinhtongtien.Enabled = PhanQuyen.CoQuyen(5, PhanQuyen.XEM);
+            btnXacnhan.Enabled = PhanQuyen.CoQuyen(5, PhanQuyen.SUA);
+            btnIn.Enabled = PhanQuyen.CoQuyen(5, PhanQuyen.XACNHAN);
+        }
+
+        private void FrmQLBan_Load(object sender, EventArgs e)
+        {
+            ApDungQuyen();
+        }
     }
 }
  

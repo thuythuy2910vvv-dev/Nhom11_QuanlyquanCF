@@ -43,6 +43,7 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
             btnQuanlykho.Visible = PhanQuyen.CoQuyen(9);
             btnThongke.Visible = PhanQuyen.CoQuyen(10);
             btnQuanlytaikhoan.Visible = PhanQuyen.CoQuyen(11);
+            btnThanhtoan.Visible = PhanQuyen.CoQuyen(5);
         }
             
         
@@ -145,5 +146,9 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
 
         }
 
+        private void btnThanhtoan_Click(object sender, EventArgs e)
+        {
+            Moform(new _Form.Quanlyhoadon.FrmThanhToan());
+        }
     }
 }
