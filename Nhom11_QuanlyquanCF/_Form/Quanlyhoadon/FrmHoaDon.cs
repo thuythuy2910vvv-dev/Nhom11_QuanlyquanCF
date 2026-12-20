@@ -101,6 +101,11 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
         }
         private void btnHuy_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(4, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền xóa hóa đơn!");
+                return;
+            }
             string maHoaDon = txtMahoadon.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(maHoaDon))
