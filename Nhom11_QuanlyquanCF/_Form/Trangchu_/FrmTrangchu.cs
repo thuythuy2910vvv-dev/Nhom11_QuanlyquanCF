@@ -38,7 +38,7 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
             btnQuanlynhommon.Visible = PhanQuyen.CoQuyen(2);
             btnQuanlydouong.Visible = PhanQuyen.CoQuyen(3);
             btnQuanlyhoadon.Visible = PhanQuyen.CoQuyen(4);
-            btnGoimon.Visible = PhanQuyen.CoQuyen(4, PhanQuyen.THEM);
+            btnGoimon.Visible = PhanQuyen.CoQuyen(13);
             btnQuanlynguyenlieu.Visible = PhanQuyen.CoQuyen(7);
             btnQuanlykho.Visible = PhanQuyen.CoQuyen(9);
             btnThongke.Visible = PhanQuyen.CoQuyen(10);

@@ -695,9 +695,24 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
 
         private void btnGuibep_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(13, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền gửi bếp!");
+                return;
+            }
             MessageBox.Show("Gửi bếp thành công", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+        }
+        private void ApDungQuyen()
+        {
+            btnGuibep.Enabled = PhanQuyen.CoQuyen(13, PhanQuyen.XACNHAN);
+            btnTamtinh.Enabled = PhanQuyen.CoQuyen(13, PhanQuyen.XEM);
+            btnThanhtoan.Enabled = PhanQuyen.CoQuyen(13, PhanQuyen.XACNHAN);
+        }
 
+        private void FrmQLBan_Load(object sender, EventArgs e)
+        {
+            ApDungQuyen();
         }
     }
 }
