@@ -32,6 +32,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
                 DataGridViewSelectionMode.FullRowSelect;
             dgvChiTietNhap.MultiSelect = false;
             dgvChiTietNhap.RowHeadersVisible = false;
+            dgvChiTietNhap.DefaultCellStyle.SelectionForeColor = Color.FromArgb(150, 118, 94);
 
             string[] tenCot = {
         "STT", "MaNL", "TenNL", "DonViTinh",
@@ -56,14 +57,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
             NapComboBoxNguyenLieu();
             TaoPhieuMoi();
 
-            cboNguyenLieu.SelectedIndexChanged += cboNguyenLieu_SelectedIndexChanged;
-            dgvChiTietNhap.CellClick += dgvChiTietNhap_CellClick;
-            btnThem.Click += btnThem_Click;
-            btnCapNhat.Click += btnCapNhat_Click;
-            btnXoa.Click += btnXoa_Click;
-            btnLuuPhieu.Click += btnLuuPhieu_Click;
-            btnHuyPhieu.Click += btnHuyPhieu_Click;
-
+            // Giữ lại duy nhất sự kiện này vì Designer chưa gắn
             this.Activated += (s, ev) => NapComboBoxNguyenLieu();
         }
         private void KhoiTaoCacBangPhieuNhap()
@@ -109,9 +103,9 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
             DataView dv = new DataView(FrmNguyenLieu.dtNguyenLieu);
             dv.RowFilter = "TrangThai = 'Đang sử dụng'";
 
-            cboNguyenLieu.DataSource = dv;
             cboNguyenLieu.DisplayMember = "TenNL";
             cboNguyenLieu.ValueMember = "MaNL";
+            cboNguyenLieu.DataSource = dv;
             cboNguyenLieu.DropDownStyle = ComboBoxStyle.DropDownList;
 
             if (!string.IsNullOrEmpty(maDangChon))

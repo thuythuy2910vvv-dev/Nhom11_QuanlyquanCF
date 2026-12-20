@@ -86,7 +86,7 @@
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlHeader.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(1389, 102);
+            this.pnlHeader.Size = new System.Drawing.Size(1499, 102);
             this.pnlHeader.TabIndex = 31;
             // 
             // lblMota
@@ -96,7 +96,7 @@
             this.lblMota.Location = new System.Drawing.Point(14, 69);
             this.lblMota.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblMota.Name = "lblMota";
-            this.lblMota.Size = new System.Drawing.Size(387, 19);
+            this.lblMota.Size = new System.Drawing.Size(454, 22);
             this.lblMota.TabIndex = 1;
             this.lblMota.Text = "Lập phiếu nhập nguyên liệu và cập nhật số lượng tồn kho";
             // 
@@ -108,7 +108,7 @@
             this.lblTieude.Location = new System.Drawing.Point(9, 8);
             this.lblTieude.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTieude.Name = "lblTieude";
-            this.lblTieude.Size = new System.Drawing.Size(315, 41);
+            this.lblTieude.Size = new System.Drawing.Size(375, 48);
             this.lblTieude.TabIndex = 0;
             this.lblTieude.Text = "QUẢN LÝ NHẬP KHO";
             // 
@@ -138,7 +138,7 @@
             this.mskNgayNhap.Location = new System.Drawing.Point(188, 73);
             this.mskNgayNhap.Mask = "00/00/0000";
             this.mskNgayNhap.Name = "mskNgayNhap";
-            this.mskNgayNhap.Size = new System.Drawing.Size(413, 27);
+            this.mskNgayNhap.Size = new System.Drawing.Size(413, 30);
             this.mskNgayNhap.TabIndex = 17;
             this.mskNgayNhap.ValidatingType = typeof(System.DateTime);
             // 
@@ -150,7 +150,7 @@
             this.txtTongTien.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtTongTien.Name = "txtTongTien";
             this.txtTongTien.ReadOnly = true;
-            this.txtTongTien.Size = new System.Drawing.Size(413, 27);
+            this.txtTongTien.Size = new System.Drawing.Size(413, 30);
             this.txtTongTien.TabIndex = 23;
             // 
             // txtGhiChu
@@ -158,7 +158,7 @@
             this.txtGhiChu.Location = new System.Drawing.Point(925, 73);
             this.txtGhiChu.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtGhiChu.Name = "txtGhiChu";
-            this.txtGhiChu.Size = new System.Drawing.Size(413, 27);
+            this.txtGhiChu.Size = new System.Drawing.Size(413, 30);
             this.txtGhiChu.TabIndex = 22;
             // 
             // txtNhanVien
@@ -167,7 +167,7 @@
             this.txtNhanVien.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtNhanVien.Name = "txtNhanVien";
             this.txtNhanVien.ReadOnly = true;
-            this.txtNhanVien.Size = new System.Drawing.Size(413, 27);
+            this.txtNhanVien.Size = new System.Drawing.Size(413, 30);
             this.txtNhanVien.TabIndex = 21;
             // 
             // label12
@@ -176,7 +176,7 @@
             this.label12.Location = new System.Drawing.Point(773, 129);
             this.label12.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(78, 19);
+            this.label12.Size = new System.Drawing.Size(90, 22);
             this.label12.TabIndex = 19;
             this.label12.Text = "Tổng tiền:";
             // 
@@ -186,7 +186,7 @@
             this.label8.Location = new System.Drawing.Point(773, 75);
             this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(67, 19);
+            this.label8.Size = new System.Drawing.Size(78, 22);
             this.label8.TabIndex = 18;
             this.label8.Text = "Ghi chú:";
             // 
@@ -197,7 +197,7 @@
             this.label7.Location = new System.Drawing.Point(54, -5);
             this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(164, 18);
+            this.label7.Size = new System.Drawing.Size(200, 22);
             this.label7.TabIndex = 17;
             this.label7.Text = "Thông tin phiếu nhập";
             // 
@@ -207,7 +207,7 @@
             this.label6.Location = new System.Drawing.Point(44, 81);
             this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(84, 19);
+            this.label6.Size = new System.Drawing.Size(99, 22);
             this.label6.TabIndex = 9;
             this.label6.Text = "Ngày nhập:";
             // 
@@ -217,7 +217,7 @@
             this.label2.Location = new System.Drawing.Point(44, 129);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(81, 19);
+            this.label2.Size = new System.Drawing.Size(96, 22);
             this.label2.TabIndex = 8;
             this.label2.Text = "Nhân viên:";
             // 
@@ -227,7 +227,7 @@
             this.label3.Location = new System.Drawing.Point(773, 26);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(104, 19);
+            this.label3.Size = new System.Drawing.Size(122, 22);
             this.label3.TabIndex = 7;
             this.label3.Text = "Nhà cung cấp:";
             // 
@@ -238,7 +238,7 @@
             this.cboNhaCungCap.Location = new System.Drawing.Point(925, 23);
             this.cboNhaCungCap.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.cboNhaCungCap.Name = "cboNhaCungCap";
-            this.cboNhaCungCap.Size = new System.Drawing.Size(413, 27);
+            this.cboNhaCungCap.Size = new System.Drawing.Size(413, 30);
             this.cboNhaCungCap.TabIndex = 3;
             // 
             // txtMaPhieu
@@ -247,7 +247,7 @@
             this.txtMaPhieu.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtMaPhieu.Name = "txtMaPhieu";
             this.txtMaPhieu.ReadOnly = true;
-            this.txtMaPhieu.Size = new System.Drawing.Size(413, 27);
+            this.txtMaPhieu.Size = new System.Drawing.Size(413, 30);
             this.txtMaPhieu.TabIndex = 1;
             // 
             // label1
@@ -256,7 +256,7 @@
             this.label1.Location = new System.Drawing.Point(44, 26);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(77, 19);
+            this.label1.Size = new System.Drawing.Size(90, 22);
             this.label1.TabIndex = 0;
             this.label1.Text = "Mã phiếu:";
             // 
@@ -420,7 +420,7 @@
             this.cboNguyenLieu.Location = new System.Drawing.Point(180, 111);
             this.cboNguyenLieu.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.cboNguyenLieu.Name = "cboNguyenLieu";
-            this.cboNguyenLieu.Size = new System.Drawing.Size(308, 27);
+            this.cboNguyenLieu.Size = new System.Drawing.Size(308, 30);
             this.cboNguyenLieu.TabIndex = 8;
             this.cboNguyenLieu.SelectedIndexChanged += new System.EventHandler(this.cboNguyenLieu_SelectedIndexChanged);
             // 
@@ -429,7 +429,7 @@
             this.txtDongia.Location = new System.Drawing.Point(798, 171);
             this.txtDongia.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtDongia.Name = "txtDongia";
-            this.txtDongia.Size = new System.Drawing.Size(308, 27);
+            this.txtDongia.Size = new System.Drawing.Size(308, 30);
             this.txtDongia.TabIndex = 16;
             // 
             // txtĐVT
@@ -438,7 +438,7 @@
             this.txtĐVT.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtĐVT.Name = "txtĐVT";
             this.txtĐVT.ReadOnly = true;
-            this.txtĐVT.Size = new System.Drawing.Size(308, 27);
+            this.txtĐVT.Size = new System.Drawing.Size(308, 30);
             this.txtĐVT.TabIndex = 12;
             // 
             // txtSoluong
@@ -446,7 +446,7 @@
             this.txtSoluong.Location = new System.Drawing.Point(798, 119);
             this.txtSoluong.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtSoluong.Name = "txtSoluong";
-            this.txtSoluong.Size = new System.Drawing.Size(308, 27);
+            this.txtSoluong.Size = new System.Drawing.Size(308, 30);
             this.txtSoluong.TabIndex = 9;
             // 
             // label11
@@ -455,7 +455,7 @@
             this.label11.Location = new System.Drawing.Point(36, 171);
             this.label11.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(89, 19);
+            this.label11.Size = new System.Drawing.Size(105, 22);
             this.label11.TabIndex = 7;
             this.label11.Text = "Đơn vị tính:";
             // 
@@ -465,7 +465,7 @@
             this.label10.Location = new System.Drawing.Point(658, 124);
             this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(110, 19);
+            this.label10.Size = new System.Drawing.Size(130, 22);
             this.label10.TabIndex = 6;
             this.label10.Text = "Số lượng nhập:";
             // 
@@ -475,7 +475,7 @@
             this.label9.Location = new System.Drawing.Point(36, 119);
             this.label9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(96, 19);
+            this.label9.Size = new System.Drawing.Size(110, 22);
             this.label9.TabIndex = 5;
             this.label9.Text = "Nguyên liệu:";
             // 
@@ -485,7 +485,7 @@
             this.label5.Location = new System.Drawing.Point(658, 171);
             this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(67, 19);
+            this.label5.Size = new System.Drawing.Size(79, 22);
             this.label5.TabIndex = 1;
             this.label5.Text = "Đơn giá:";
             // 
@@ -496,7 +496,7 @@
             this.label4.Location = new System.Drawing.Point(36, 68);
             this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(178, 18);
+            this.label4.Size = new System.Drawing.Size(216, 22);
             this.label4.TabIndex = 0;
             this.label4.Text = "Chọn nguyên liệu nhập";
             // 
@@ -526,10 +526,11 @@
             // 
             // FrmNhapKho
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 19F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 22F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(243)))), ((int)(((byte)(234)))));
-            this.ClientSize = new System.Drawing.Size(1389, 815);
+            this.ClientSize = new System.Drawing.Size(1078, 524);
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.pnlCongcu);
             this.Controls.Add(this.panel1);
@@ -542,11 +543,9 @@
             this.Controls.Add(this.btnHuyPhieu);
             this.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            this.MaximumSize = new System.Drawing.Size(1816, 862);
             this.Name = "FrmNhapKho";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "BYTE - QUẢN LÝ NHẬP KHO";
-            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.FrmNhapKho_Load);
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();
