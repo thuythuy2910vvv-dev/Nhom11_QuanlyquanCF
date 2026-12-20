@@ -32,11 +32,7 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
 
         private void FrmQuanlyTK_Load(object sender, EventArgs e)
         {
-            if (!PhanQuyen.YeuCauAdmin())
-            {
-                this.Close();
-                return;
-            }
+            
             LoadVaiTro();
             LoadTrangThai();
             LoadTaiKhoan();
@@ -225,11 +221,7 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
 
         private void btnSuaTK_Click(object sender, EventArgs e)
         {
-            if (!PhanQuyen.LaAdmin())
-            {
-                MessageBox.Show("Bạn không có quyền sửa tài khoản!");
-                return;
-            }
+            
             if (txtMaTK.Text == "")
             {
                 MessageBox.Show("Vui lòng chọn tài khoản cần sửa!");
@@ -293,11 +285,7 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
-            if (!PhanQuyen.LaAdmin())
-            {
-                MessageBox.Show("Bạn không có quyền thực hiện thao tác này!");
-                return;
-            }
+            
             if (!KiemTraDuLieu()) return;
             if (!dangThem && LaChinhMinh())
             {
@@ -395,12 +383,7 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
         }
         private void btnKhoaTK_Click(object sender, EventArgs e)
         {
-            //MessageBox.Show("Mã đăng nhập: " + PhanQuyen.MaTaiKhoanDangNhap + " | Mã đang chọn: " + txtMaTK.Text);
-            if (!PhanQuyen.LaAdmin())
-            {
-                MessageBox.Show("Bạn không có quyền khóa tài khoản!");
-                return;
-            }
+            
             if (txtMaTK.Text == "")
             {
                 MessageBox.Show("Vui lòng chọn tài khoản!");
@@ -455,11 +438,8 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
         // 14. XÓA TÀI KHOẢN (KHÓA THAY VÌ XÓA VĨNH VIỄN)
         private void btnXoaTK_Click(object sender, EventArgs e)
         {
-            if (!PhanQuyen.LaAdmin())
-            {
-                MessageBox.Show("Bạn không có quyền xóa tài khoản!");
-                return;
-            }
+            
+            
             if (txtMaTK.Text == "")
             {
                 MessageBox.Show("Vui lòng chọn tài khoản cần xóa!");
@@ -512,12 +492,6 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
 
         private void btnDatlaiMK_Click(object sender, EventArgs e)
         {
-            // Kiểm tra quyền Admin
-            if (!PhanQuyen.LaAdmin())
-            {
-                MessageBox.Show("Bạn không có quyền đặt lại mật khẩu!");
-                return;
-            }
 
             // Kiểm tra tài khoản được chọn
             if (!int.TryParse(txtMaTK.Text, out int maTK))
