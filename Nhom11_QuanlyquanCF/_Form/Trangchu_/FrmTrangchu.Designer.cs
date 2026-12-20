@@ -49,6 +49,7 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.btnThanhtoan = new System.Windows.Forms.Button();
+            this.btnQuanlyCT = new System.Windows.Forms.Button();
             this.pnlSideBar.SuspendLayout();
             this.pnlHeader.SuspendLayout();
             this.pnlTrangchu.SuspendLayout();
@@ -59,6 +60,7 @@
             // pnlSideBar
             // 
             this.pnlSideBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(118)))), ((int)(((byte)(94)))));
+            this.pnlSideBar.Controls.Add(this.btnQuanlyCT);
             this.pnlSideBar.Controls.Add(this.btnThanhtoan);
             this.pnlSideBar.Controls.Add(this.btnDangxuat);
             this.pnlSideBar.Controls.Add(this.btnQuanlynguyenlieu);
@@ -103,7 +105,7 @@
             this.btnQuanlynguyenlieu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnQuanlynguyenlieu.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnQuanlynguyenlieu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
-            this.btnQuanlynguyenlieu.Location = new System.Drawing.Point(8, 353);
+            this.btnQuanlynguyenlieu.Location = new System.Drawing.Point(8, 323);
             this.btnQuanlynguyenlieu.Name = "btnQuanlynguyenlieu";
             this.btnQuanlynguyenlieu.Size = new System.Drawing.Size(128, 35);
             this.btnQuanlynguyenlieu.TabIndex = 15;
@@ -119,7 +121,7 @@
             this.btnQuanlytaikhoan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnQuanlytaikhoan.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnQuanlytaikhoan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
-            this.btnQuanlytaikhoan.Location = new System.Drawing.Point(8, 436);
+            this.btnQuanlytaikhoan.Location = new System.Drawing.Point(8, 446);
             this.btnQuanlytaikhoan.Name = "btnQuanlytaikhoan";
             this.btnQuanlytaikhoan.Size = new System.Drawing.Size(128, 35);
             this.btnQuanlytaikhoan.TabIndex = 17;
@@ -135,7 +137,7 @@
             this.btnThongke.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnThongke.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnThongke.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
-            this.btnThongke.Location = new System.Drawing.Point(8, 394);
+            this.btnThongke.Location = new System.Drawing.Point(8, 405);
             this.btnThongke.Name = "btnThongke";
             this.btnThongke.Size = new System.Drawing.Size(128, 35);
             this.btnThongke.TabIndex = 16;
@@ -151,7 +153,7 @@
             this.btnQuanlykho.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnQuanlykho.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnQuanlykho.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
-            this.btnQuanlykho.Location = new System.Drawing.Point(8, 313);
+            this.btnQuanlykho.Location = new System.Drawing.Point(8, 282);
             this.btnQuanlykho.Name = "btnQuanlykho";
             this.btnQuanlykho.Size = new System.Drawing.Size(128, 35);
             this.btnQuanlykho.TabIndex = 14;
@@ -167,7 +169,7 @@
             this.btnQuanlyhoadon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnQuanlyhoadon.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnQuanlyhoadon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
-            this.btnQuanlyhoadon.Location = new System.Drawing.Point(8, 272);
+            this.btnQuanlyhoadon.Location = new System.Drawing.Point(8, 241);
             this.btnQuanlyhoadon.Name = "btnQuanlyhoadon";
             this.btnQuanlyhoadon.Size = new System.Drawing.Size(128, 35);
             this.btnQuanlyhoadon.TabIndex = 13;
@@ -183,7 +185,7 @@
             this.btnQuanlynhommon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnQuanlynhommon.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnQuanlynhommon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
-            this.btnQuanlynhommon.Location = new System.Drawing.Point(8, 232);
+            this.btnQuanlynhommon.Location = new System.Drawing.Point(8, 200);
             this.btnQuanlynhommon.Name = "btnQuanlynhommon";
             this.btnQuanlynhommon.Size = new System.Drawing.Size(128, 35);
             this.btnQuanlynhommon.TabIndex = 12;
@@ -199,7 +201,7 @@
             this.btnQuanlydouong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnQuanlydouong.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnQuanlydouong.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
-            this.btnQuanlydouong.Location = new System.Drawing.Point(8, 191);
+            this.btnQuanlydouong.Location = new System.Drawing.Point(8, 159);
             this.btnQuanlydouong.Name = "btnQuanlydouong";
             this.btnQuanlydouong.Size = new System.Drawing.Size(128, 35);
             this.btnQuanlydouong.TabIndex = 11;
@@ -215,7 +217,7 @@
             this.btnGoimon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnGoimon.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnGoimon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
-            this.btnGoimon.Location = new System.Drawing.Point(8, 150);
+            this.btnGoimon.Location = new System.Drawing.Point(8, 118);
             this.btnGoimon.Name = "btnGoimon";
             this.btnGoimon.Size = new System.Drawing.Size(128, 35);
             this.btnGoimon.TabIndex = 10;
@@ -231,7 +233,7 @@
             this.btnQuanlyban.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnQuanlyban.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnQuanlyban.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
-            this.btnQuanlyban.Location = new System.Drawing.Point(8, 110);
+            this.btnQuanlyban.Location = new System.Drawing.Point(8, 80);
             this.btnQuanlyban.Name = "btnQuanlyban";
             this.btnQuanlyban.Size = new System.Drawing.Size(128, 35);
             this.btnQuanlyban.TabIndex = 9;
@@ -248,7 +250,7 @@
             this.btnTrangchu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTrangchu.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTrangchu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
-            this.btnTrangchu.Location = new System.Drawing.Point(8, 69);
+            this.btnTrangchu.Location = new System.Drawing.Point(8, 42);
             this.btnTrangchu.Name = "btnTrangchu";
             this.btnTrangchu.Size = new System.Drawing.Size(128, 35);
             this.btnTrangchu.TabIndex = 8;
@@ -352,6 +354,22 @@
             this.btnThanhtoan.UseVisualStyleBackColor = true;
             this.btnThanhtoan.Click += new System.EventHandler(this.btnThanhtoan_Click);
             // 
+            // btnQuanlyCT
+            // 
+            this.btnQuanlyCT.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnQuanlyCT.FlatAppearance.BorderSize = 0;
+            this.btnQuanlyCT.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnQuanlyCT.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnQuanlyCT.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
+            this.btnQuanlyCT.Location = new System.Drawing.Point(8, 364);
+            this.btnQuanlyCT.Name = "btnQuanlyCT";
+            this.btnQuanlyCT.Size = new System.Drawing.Size(128, 35);
+            this.btnQuanlyCT.TabIndex = 19;
+            this.btnQuanlyCT.Text = "Quản lý công thức";
+            this.btnQuanlyCT.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnQuanlyCT.UseVisualStyleBackColor = true;
+            this.btnQuanlyCT.Click += new System.EventHandler(this.btnQuanlyCT_Click);
+            // 
             // FrmTrangchu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -398,5 +416,6 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Panel pnlText;
         private System.Windows.Forms.Button btnThanhtoan;
+        private System.Windows.Forms.Button btnQuanlyCT;
     }
 }

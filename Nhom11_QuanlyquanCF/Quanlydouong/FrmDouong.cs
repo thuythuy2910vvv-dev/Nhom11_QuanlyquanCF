@@ -237,6 +237,12 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
 
         private void btnThem_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(3, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền thêm món!");
+                return;
+            }
+
             dangThemMoi = true;
 
             resetvalue();
@@ -266,6 +272,11 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
 
         private void btnL_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(3, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền thêm món!");
+                return;
+            }
             // 1. Kiểm tra các thông tin bắt buộc
             if (txtMa.Text.Trim() == "" ||
                 txtTen.Text.Trim() == "" ||
@@ -396,6 +407,11 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
 
         private void btnSua_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(3, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền sửa!");
+                return;
+            }
             if (txtMa.Text.Trim() == "")
             {
                 MessageBox.Show("Vui lòng chọn đồ uống cần sửa!");
@@ -534,6 +550,11 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
 
         private void btnXoa_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(3, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền xóa món!");
+                return;
+            }
             if (txtMa.Text.Trim() == "")
             {
                 MessageBox.Show("Vui lòng chọn đồ uống cần xóa!");
@@ -624,6 +645,11 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
 
         private void btnTrangthai_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(3, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền sửa hoạt động!");
+                return;
+            }
             // Kiểm tra đã chọn đồ uống chưa
             if (dgvDoUong.CurrentRow == null ||
                 dgvDoUong.CurrentRow.IsNewRow)
@@ -767,6 +793,18 @@ namespace Nhom11_QuanlyquanCF.Quanlydouong
                 btnNgungkd.Text = "Ngừng kinh doanh";
                 btnNgungkd.Enabled = false;
             }
+
+        }
+        private void ApDungQuyen()
+        {
+            btnThem.Enabled = PhanQuyen.CoQuyen(3, PhanQuyen.THEM);
+            btnSua.Enabled = PhanQuyen.CoQuyen(3, PhanQuyen.SUA);
+            btnXoa.Enabled = PhanQuyen.CoQuyen(3, PhanQuyen.XOA);
+            btnNgungkd.Enabled = PhanQuyen.CoQuyen(3, PhanQuyen.XOA);
+        }
+        private void FrmQLBan_Load(object sender, EventArgs e)
+        {
+            ApDungQuyen();
         }
     }
 }

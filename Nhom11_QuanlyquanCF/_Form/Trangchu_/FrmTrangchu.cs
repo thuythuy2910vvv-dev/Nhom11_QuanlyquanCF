@@ -150,5 +150,10 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
         {
             Moform(new _Form.Quanlyhoadon.FrmThanhToan());
         }
+
+        private void btnQuanlyCT_Click(object sender, EventArgs e)
+        {
+            Moform(new _Form.Quanlykho.FrmCongThuc());
+        }
     }
 }
