@@ -92,6 +92,7 @@
             this.txtMatkhau.Name = "txtMatkhau";
             this.txtMatkhau.Size = new System.Drawing.Size(221, 20);
             this.txtMatkhau.TabIndex = 5;
+            this.txtMatkhau.UseSystemPasswordChar = true;
             // 
             // txtTendn
             // 

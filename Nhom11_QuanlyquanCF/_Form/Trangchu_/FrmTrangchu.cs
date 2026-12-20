@@ -20,56 +20,32 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
         }
 
         private void ApDungPhanQuyen()
-        {
-            // Mac dinh an cac chuc nang
-            btnQuanlyban.Visible = false;
-            btnGoimon.Visible = false;
-            btnQuanlydouong.Visible = false;
-            btnQuanlynhommon.Visible = false;
-            btnQuanlyhoadon.Visible = false;
-            btnQuanlykho.Visible = false;
-            btnQuanlynguyenlieu.Visible = false;
-            btnThongke.Visible = false;
-            btnQuanlytaikhoan.Visible = false;
+        {                   
+            try
+            {
+                PhanQuyen.TaiPhanQuyen();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi tải phân quyền: " + ex.Message);
+            }
 
-            // Trang chu va dang xuat luon hien
+            // Trang chủ và đăng xuất luôn hiện
             btnTrangchu.Visible = true;
             btnDangxuat.Visible = true;
 
-            // ADMIN
-            if (PhanQuyen.LaAdmin())
-            {
-                btnQuanlyban.Visible = true;
-                btnGoimon.Visible = true;
-                btnQuanlydouong.Visible = true;
-                btnQuanlynhommon.Visible = true;
-                btnQuanlyhoadon.Visible = true;
-                btnQuanlykho.Visible = true;
-                btnQuanlynguyenlieu.Visible = true;
-                btnThongke.Visible = true;
-                btnQuanlytaikhoan.Visible = true;
-            }
-
-            // THU NGAN
-            else if (PhanQuyen.LaThuNgan())
-            {
-                btnQuanlyhoadon.Visible = true;
-            }
-
-            // NHAN VIEN PHUC VU
-            else if (PhanQuyen.LaNhanVienPhucVu())
-            {
-                btnQuanlyban.Visible = true;
-                btnGoimon.Visible = true;
-            }
-
-            // QUAN LY KHO
-            else if (PhanQuyen.LaQuanLyKho())
-            {
-                btnQuanlykho.Visible = true;
-                btnQuanlynguyenlieu.Visible = true;
-            }
+            btnQuanlyban.Visible = PhanQuyen.CoQuyen(1);
+            btnQuanlynhommon.Visible = PhanQuyen.CoQuyen(2);
+            btnQuanlydouong.Visible = PhanQuyen.CoQuyen(3);
+            btnQuanlyhoadon.Visible = PhanQuyen.CoQuyen(4);
+            btnGoimon.Visible = PhanQuyen.CoQuyen(4, PhanQuyen.THEM);
+            btnQuanlynguyenlieu.Visible = PhanQuyen.CoQuyen(7);
+            btnQuanlykho.Visible = PhanQuyen.CoQuyen(9);
+            btnThongke.Visible = PhanQuyen.CoQuyen(10);
+            btnQuanlytaikhoan.Visible = PhanQuyen.CoQuyen(11);
         }
+            
+        
 
         private void btnDangxuat_Click(object sender, EventArgs e)
         {
@@ -85,17 +61,7 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
 
         private void btnQuanlytaikhoan_Click(object sender, EventArgs e)
         {
-            // Kiểm tra quyền Admin
-            if (!PhanQuyen.LaAdmin())
-            {
-                MessageBox.Show(
-                    "Bạn không có quyền quản lý tài khoản!",
-                    "Thông báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning
-                );
-                return;
-            }
+           
 
 
             Moform(new Nhom11_QuanlyquanCF._Form.QuanlyTK.FrmQuanlyTK());
