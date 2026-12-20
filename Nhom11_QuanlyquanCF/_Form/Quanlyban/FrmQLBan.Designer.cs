@@ -1,4 +1,7 @@
 ﻿
+using System.Drawing;
+using System.Windows.Forms;
+
 namespace Nhom11_QuanlyquanCF._Form.Quanlyban
 {
     partial class FrmQLBan
@@ -13,6 +16,8 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
             }
             base.Dispose(disposing);
         }
+
+        #region Windows Form Designer generated code
 
         private void InitializeComponent()
         {
@@ -30,7 +35,6 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
             this.pnlDangphucvu = new System.Windows.Forms.Panel();
             this.lblDPV = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.lblTieudeSodo = new System.Windows.Forms.Label();
             this.lblBantrongthongbao = new System.Windows.Forms.Label();
             this.lblDangphucvu = new System.Windows.Forms.Label();
@@ -49,74 +53,71 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
             this.btnB12 = new System.Windows.Forms.Button();
             this.btnB13 = new System.Windows.Forms.Button();
             this.btnB14 = new System.Windows.Forms.Button();
+            this.btnB15 = new System.Windows.Forms.Button();
+            this.btnB16 = new System.Windows.Forms.Button();
+            this.btnB17 = new System.Windows.Forms.Button();
             this.btnDongban = new System.Windows.Forms.Button();
             this.btnChuyenban = new System.Windows.Forms.Button();
             this.btnLammoi = new System.Windows.Forms.Button();
-
             this.pnlHeader.SuspendLayout();
             this.pnlMain.SuspendLayout();
             this.pnlSoban.SuspendLayout();
             this.pnlTongban.SuspendLayout();
             this.pnlBantrong.SuspendLayout();
             this.pnlDangphucvu.SuspendLayout();
-            this.tableLayoutPanel1.SuspendLayout();
             this.flpDanhsachban.SuspendLayout();
             this.SuspendLayout();
-
-            // FrmQLBan
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(248, 243, 234);
-            this.ClientSize = new System.Drawing.Size(1100, 700);
-            this.Name = "FrmQLBan";
-            this.Text = "Quản lý bàn";
-
+            // 
             // pnlHeader
-            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(150, 118, 94);
+            // 
+            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(118)))), ((int)(((byte)(94)))));
             this.pnlHeader.Controls.Add(this.lblMota);
             this.pnlHeader.Controls.Add(this.lblTieude);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(1100, 76);
+            this.pnlHeader.Size = new System.Drawing.Size(1482, 76);
             this.pnlHeader.TabIndex = 0;
-
-            // lblTieude
-            this.lblTieude.AutoSize = true;
-            this.lblTieude.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold);
-            this.lblTieude.ForeColor = System.Drawing.Color.White;
-            this.lblTieude.Location = new System.Drawing.Point(24, 9);
-            this.lblTieude.Name = "lblTieude";
-            this.lblTieude.Size = new System.Drawing.Size(176, 40);
-            this.lblTieude.TabIndex = 0;
-            this.lblTieude.Text = "QUẢN LÝ BÀN";
-
+            // 
             // lblMota
+            // 
             this.lblMota.AutoSize = true;
             this.lblMota.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblMota.ForeColor = System.Drawing.Color.White;
             this.lblMota.Location = new System.Drawing.Point(28, 49);
             this.lblMota.Name = "lblMota";
-            this.lblMota.Size = new System.Drawing.Size(240, 20);
+            this.lblMota.Size = new System.Drawing.Size(242, 20);
             this.lblMota.TabIndex = 1;
             this.lblMota.Text = "Theo dõi trạng thái bàn trong quán";
-
+            // 
+            // lblTieude
+            // 
+            this.lblTieude.AutoSize = true;
+            this.lblTieude.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold);
+            this.lblTieude.ForeColor = System.Drawing.Color.White;
+            this.lblTieude.Location = new System.Drawing.Point(24, 9);
+            this.lblTieude.Name = "lblTieude";
+            this.lblTieude.Size = new System.Drawing.Size(213, 40);
+            this.lblTieude.TabIndex = 0;
+            this.lblTieude.Text = "QUẢN LÝ BÀN";
+            // 
             // pnlMain
-            this.pnlMain.BackColor = System.Drawing.Color.FromArgb(248, 243, 234);
+            // 
+            this.pnlMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(243)))), ((int)(((byte)(234)))));
             this.pnlMain.Controls.Add(this.pnlSoban);
             this.pnlMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlMain.Location = new System.Drawing.Point(0, 76);
             this.pnlMain.Name = "pnlMain";
             this.pnlMain.Padding = new System.Windows.Forms.Padding(18);
-            this.pnlMain.Size = new System.Drawing.Size(1100, 624);
+            this.pnlMain.Size = new System.Drawing.Size(1482, 577);
             this.pnlMain.TabIndex = 1;
-
+            // 
             // pnlSoban
-            this.pnlSoban.BackColor = System.Drawing.Color.FromArgb(248, 243, 234);
+            // 
+            this.pnlSoban.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(243)))), ((int)(((byte)(234)))));
             this.pnlSoban.Controls.Add(this.pnlTongban);
             this.pnlSoban.Controls.Add(this.pnlBantrong);
             this.pnlSoban.Controls.Add(this.pnlDangphucvu);
-            this.pnlSoban.Controls.Add(this.tableLayoutPanel1);
             this.pnlSoban.Controls.Add(this.lblTieudeSodo);
             this.pnlSoban.Controls.Add(this.lblBantrongthongbao);
             this.pnlSoban.Controls.Add(this.lblDangphucvu);
@@ -127,10 +128,11 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
             this.pnlSoban.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlSoban.Location = new System.Drawing.Point(18, 18);
             this.pnlSoban.Name = "pnlSoban";
-            this.pnlSoban.Size = new System.Drawing.Size(1064, 588);
+            this.pnlSoban.Size = new System.Drawing.Size(1446, 541);
             this.pnlSoban.TabIndex = 0;
-
+            // 
             // pnlTongban
+            // 
             this.pnlTongban.BackColor = System.Drawing.Color.White;
             this.pnlTongban.Controls.Add(this.lblTongban);
             this.pnlTongban.Controls.Add(this.label1);
@@ -138,119 +140,128 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
             this.pnlTongban.Name = "pnlTongban";
             this.pnlTongban.Size = new System.Drawing.Size(310, 85);
             this.pnlTongban.TabIndex = 0;
-
+            // 
+            // lblTongban
+            // 
             this.lblTongban.AutoSize = true;
             this.lblTongban.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-            this.lblTongban.ForeColor = System.Drawing.Color.FromArgb(150, 118, 94);
+            this.lblTongban.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(118)))), ((int)(((byte)(94)))));
             this.lblTongban.Location = new System.Drawing.Point(20, 7);
             this.lblTongban.Name = "lblTongban";
-            this.lblTongban.Size = new System.Drawing.Size(38, 46);
+            this.lblTongban.Size = new System.Drawing.Size(40, 46);
             this.lblTongban.TabIndex = 0;
             this.lblTongban.Text = "0";
-
+            // 
+            // label1
+            // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.label1.ForeColor = System.Drawing.Color.DimGray;
             this.label1.Location = new System.Drawing.Point(22, 52);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(76, 23);
+            this.label1.Size = new System.Drawing.Size(83, 23);
             this.label1.TabIndex = 1;
             this.label1.Text = "Tổng bàn";
-
+            // 
             // pnlBantrong
+            // 
             this.pnlBantrong.BackColor = System.Drawing.Color.White;
             this.pnlBantrong.Controls.Add(this.lblBantrong);
             this.pnlBantrong.Controls.Add(this.label2);
-            this.pnlBantrong.Location = new System.Drawing.Point(345, 5);
+            this.pnlBantrong.Location = new System.Drawing.Point(477, 5);
             this.pnlBantrong.Name = "pnlBantrong";
             this.pnlBantrong.Size = new System.Drawing.Size(310, 85);
             this.pnlBantrong.TabIndex = 1;
-
+            // 
+            // lblBantrong
+            // 
             this.lblBantrong.AutoSize = true;
             this.lblBantrong.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-            this.lblBantrong.ForeColor = System.Drawing.Color.FromArgb(75, 145, 100);
+            this.lblBantrong.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(145)))), ((int)(((byte)(100)))));
             this.lblBantrong.Location = new System.Drawing.Point(20, 7);
             this.lblBantrong.Name = "lblBantrong";
-            this.lblBantrong.Size = new System.Drawing.Size(38, 46);
+            this.lblBantrong.Size = new System.Drawing.Size(40, 46);
             this.lblBantrong.TabIndex = 0;
             this.lblBantrong.Text = "0";
-
+            // 
+            // label2
+            // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.label2.ForeColor = System.Drawing.Color.DimGray;
             this.label2.Location = new System.Drawing.Point(22, 52);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(83, 23);
+            this.label2.Size = new System.Drawing.Size(86, 23);
             this.label2.TabIndex = 1;
             this.label2.Text = "Bàn trống";
-
+            // 
             // pnlDangphucvu
+            // 
             this.pnlDangphucvu.BackColor = System.Drawing.Color.White;
             this.pnlDangphucvu.Controls.Add(this.lblDPV);
             this.pnlDangphucvu.Controls.Add(this.label3);
-            this.pnlDangphucvu.Location = new System.Drawing.Point(685, 5);
+            this.pnlDangphucvu.Location = new System.Drawing.Point(964, 5);
             this.pnlDangphucvu.Name = "pnlDangphucvu";
             this.pnlDangphucvu.Size = new System.Drawing.Size(310, 85);
             this.pnlDangphucvu.TabIndex = 2;
-
+            // 
+            // lblDPV
+            // 
             this.lblDPV.AutoSize = true;
             this.lblDPV.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-            this.lblDPV.ForeColor = System.Drawing.Color.FromArgb(190, 125, 75);
+            this.lblDPV.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(190)))), ((int)(((byte)(125)))), ((int)(((byte)(75)))));
             this.lblDPV.Location = new System.Drawing.Point(20, 7);
             this.lblDPV.Name = "lblDPV";
-            this.lblDPV.Size = new System.Drawing.Size(38, 46);
+            this.lblDPV.Size = new System.Drawing.Size(40, 46);
             this.lblDPV.TabIndex = 0;
             this.lblDPV.Text = "0";
-
+            // 
+            // label3
+            // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.label3.ForeColor = System.Drawing.Color.DimGray;
             this.label3.Location = new System.Drawing.Point(22, 52);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(112, 23);
+            this.label3.Size = new System.Drawing.Size(117, 23);
             this.label3.TabIndex = 1;
             this.label3.Text = "Đang phục vụ";
-
-            // Tiêu đề sơ đồ
+            // 
+            // lblTieudeSodo
+            // 
             this.lblTieudeSodo.AutoSize = true;
             this.lblTieudeSodo.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.lblTieudeSodo.ForeColor = System.Drawing.Color.FromArgb(90, 65, 48);
+            this.lblTieudeSodo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(65)))), ((int)(((byte)(48)))));
             this.lblTieudeSodo.Location = new System.Drawing.Point(5, 110);
             this.lblTieudeSodo.Name = "lblTieudeSodo";
-            this.lblTieudeSodo.Size = new System.Drawing.Size(130, 30);
+            this.lblTieudeSodo.Size = new System.Drawing.Size(117, 30);
             this.lblTieudeSodo.TabIndex = 3;
             this.lblTieudeSodo.Text = "Sơ đồ bàn";
-
-            // Chú thích
+            // 
+            // lblBantrongthongbao
+            // 
             this.lblBantrongthongbao.AutoSize = true;
             this.lblBantrongthongbao.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblBantrongthongbao.ForeColor = System.Drawing.Color.FromArgb(75, 145, 100);
+            this.lblBantrongthongbao.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(145)))), ((int)(((byte)(100)))));
             this.lblBantrongthongbao.Location = new System.Drawing.Point(650, 116);
             this.lblBantrongthongbao.Name = "lblBantrongthongbao";
-            this.lblBantrongthongbao.Size = new System.Drawing.Size(83, 20);
+            this.lblBantrongthongbao.Size = new System.Drawing.Size(87, 20);
             this.lblBantrongthongbao.TabIndex = 4;
             this.lblBantrongthongbao.Text = "● Bàn trống";
-
+            // 
+            // lblDangphucvu
+            // 
             this.lblDangphucvu.AutoSize = true;
             this.lblDangphucvu.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblDangphucvu.ForeColor = System.Drawing.Color.FromArgb(190, 125, 75);
+            this.lblDangphucvu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(190)))), ((int)(((byte)(125)))), ((int)(((byte)(75)))));
             this.lblDangphucvu.Location = new System.Drawing.Point(790, 116);
             this.lblDangphucvu.Name = "lblDangphucvu";
-            this.lblDangphucvu.Size = new System.Drawing.Size(112, 20);
+            this.lblDangphucvu.Size = new System.Drawing.Size(113, 20);
             this.lblDangphucvu.TabIndex = 5;
             this.lblDangphucvu.Text = "● Đang phục vụ";
-
-            // tableLayoutPanel1
-            this.tableLayoutPanel1.ColumnCount = 1;
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(5, 145);
-            this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 1;
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(1, 1);
-            this.tableLayoutPanel1.TabIndex = 6;
-
+            // 
             // flpDanhsachban
+            // 
             this.flpDanhsachban.AutoScroll = true;
             this.flpDanhsachban.BackColor = System.Drawing.Color.White;
             this.flpDanhsachban.Controls.Add(this.btnB1);
@@ -267,96 +278,339 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
             this.flpDanhsachban.Controls.Add(this.btnB12);
             this.flpDanhsachban.Controls.Add(this.btnB13);
             this.flpDanhsachban.Controls.Add(this.btnB14);
+            this.flpDanhsachban.Controls.Add(this.btnB15);
+            this.flpDanhsachban.Controls.Add(this.btnB16);
+            this.flpDanhsachban.Controls.Add(this.btnB17);
             this.flpDanhsachban.Location = new System.Drawing.Point(5, 150);
             this.flpDanhsachban.Name = "flpDanhsachban";
             this.flpDanhsachban.Padding = new System.Windows.Forms.Padding(10);
-            this.flpDanhsachban.Size = new System.Drawing.Size(990, 340);
+            this.flpDanhsachban.Size = new System.Drawing.Size(1269, 340);
             this.flpDanhsachban.TabIndex = 7;
-
-            // Các nút bàn mẫu
-            System.Windows.Forms.Button[] buttons = {
-                btnB1, btnB2, btnB3, btnB4, btnB5, btnB6, btnB7,
-                btnB8, btnB9, btnB10, btnB11, btnB12, btnB13, btnB14
-            };
-
-            for (int i = 0; i < buttons.Length; i++)
-            {
-                buttons[i].BackColor = System.Drawing.Color.FromArgb(224, 240, 229);
-                buttons[i].FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-                buttons[i].FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(150, 190, 160);
-                buttons[i].Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-                buttons[i].ForeColor = System.Drawing.Color.FromArgb(65, 85, 65);
-                buttons[i].Name = "btnB" + (i + 1);
-                buttons[i].Size = new System.Drawing.Size(150, 100);
-                buttons[i].Margin = new System.Windows.Forms.Padding(8);
-                buttons[i].Text = "Bàn " + (i + 1).ToString("00") + "\r\nTrống";
-                buttons[i].UseVisualStyleBackColor = false;
-            }
-
+            // 
+            // btnB1
+            // 
+            this.btnB1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB1.Location = new System.Drawing.Point(18, 18);
+            this.btnB1.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB1.Name = "btnB1";
+            this.btnB1.Size = new System.Drawing.Size(150, 100);
+            this.btnB1.TabIndex = 0;
+            this.btnB1.Text = "Bàn 01\r\nTrống";
+            this.btnB1.UseVisualStyleBackColor = false;
+            // 
+            // btnB2
+            // 
+            this.btnB2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB2.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB2.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB2.Location = new System.Drawing.Point(184, 18);
+            this.btnB2.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB2.Name = "btnB2";
+            this.btnB2.Size = new System.Drawing.Size(150, 100);
+            this.btnB2.TabIndex = 1;
+            this.btnB2.Text = "Bàn 02\r\nTrống";
+            this.btnB2.UseVisualStyleBackColor = false;
+            // 
+            // btnB3
+            // 
+            this.btnB3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB3.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB3.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB3.Location = new System.Drawing.Point(350, 18);
+            this.btnB3.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB3.Name = "btnB3";
+            this.btnB3.Size = new System.Drawing.Size(150, 100);
+            this.btnB3.TabIndex = 2;
+            this.btnB3.Text = "Bàn 03\r\nTrống";
+            this.btnB3.UseVisualStyleBackColor = false;
+            // 
+            // btnB4
+            // 
+            this.btnB4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB4.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB4.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB4.Location = new System.Drawing.Point(516, 18);
+            this.btnB4.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB4.Name = "btnB4";
+            this.btnB4.Size = new System.Drawing.Size(150, 100);
+            this.btnB4.TabIndex = 3;
+            this.btnB4.Text = "Bàn 04\r\nTrống";
+            this.btnB4.UseVisualStyleBackColor = false;
+            // 
+            // btnB5
+            // 
+            this.btnB5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB5.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB5.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB5.Location = new System.Drawing.Point(682, 18);
+            this.btnB5.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB5.Name = "btnB5";
+            this.btnB5.Size = new System.Drawing.Size(150, 100);
+            this.btnB5.TabIndex = 4;
+            this.btnB5.Text = "Bàn 05\r\nTrống";
+            this.btnB5.UseVisualStyleBackColor = false;
+            // 
+            // btnB6
+            // 
+            this.btnB6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB6.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB6.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB6.Location = new System.Drawing.Point(848, 18);
+            this.btnB6.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB6.Name = "btnB6";
+            this.btnB6.Size = new System.Drawing.Size(150, 100);
+            this.btnB6.TabIndex = 5;
+            this.btnB6.Text = "Bàn 06\r\nTrống";
+            this.btnB6.UseVisualStyleBackColor = false;
+            // 
+            // btnB7
+            // 
+            this.btnB7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB7.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB7.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB7.Location = new System.Drawing.Point(1014, 18);
+            this.btnB7.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB7.Name = "btnB7";
+            this.btnB7.Size = new System.Drawing.Size(150, 100);
+            this.btnB7.TabIndex = 6;
+            this.btnB7.Text = "Bàn 07\r\nTrống";
+            this.btnB7.UseVisualStyleBackColor = false;
+            // 
+            // btnB8
+            // 
+            this.btnB8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB8.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB8.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB8.Location = new System.Drawing.Point(18, 134);
+            this.btnB8.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB8.Name = "btnB8";
+            this.btnB8.Size = new System.Drawing.Size(150, 100);
+            this.btnB8.TabIndex = 7;
+            this.btnB8.Text = "Bàn 08\r\nTrống";
+            this.btnB8.UseVisualStyleBackColor = false;
+            // 
+            // btnB9
+            // 
+            this.btnB9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB9.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB9.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB9.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB9.Location = new System.Drawing.Point(184, 134);
+            this.btnB9.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB9.Name = "btnB9";
+            this.btnB9.Size = new System.Drawing.Size(150, 100);
+            this.btnB9.TabIndex = 8;
+            this.btnB9.Text = "Bàn 09\r\nTrống";
+            this.btnB9.UseVisualStyleBackColor = false;
+            // 
+            // btnB10
+            // 
+            this.btnB10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB10.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB10.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB10.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB10.Location = new System.Drawing.Point(350, 134);
+            this.btnB10.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB10.Name = "btnB10";
+            this.btnB10.Size = new System.Drawing.Size(150, 100);
+            this.btnB10.TabIndex = 9;
+            this.btnB10.Text = "Bàn 10\r\nTrống";
+            this.btnB10.UseVisualStyleBackColor = false;
+            // 
+            // btnB11
+            // 
+            this.btnB11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB11.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB11.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB11.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB11.Location = new System.Drawing.Point(516, 134);
+            this.btnB11.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB11.Name = "btnB11";
+            this.btnB11.Size = new System.Drawing.Size(150, 100);
+            this.btnB11.TabIndex = 10;
+            this.btnB11.Text = "Bàn 11\r\nTrống";
+            this.btnB11.UseVisualStyleBackColor = false;
+            // 
+            // btnB12
+            // 
+            this.btnB12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB12.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB12.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB12.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB12.Location = new System.Drawing.Point(682, 134);
+            this.btnB12.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB12.Name = "btnB12";
+            this.btnB12.Size = new System.Drawing.Size(150, 100);
+            this.btnB12.TabIndex = 11;
+            this.btnB12.Text = "Bàn 12\r\nTrống";
+            this.btnB12.UseVisualStyleBackColor = false;
+            // 
+            // btnB13
+            // 
+            this.btnB13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB13.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB13.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB13.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB13.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB13.Location = new System.Drawing.Point(848, 134);
+            this.btnB13.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB13.Name = "btnB13";
+            this.btnB13.Size = new System.Drawing.Size(150, 100);
+            this.btnB13.TabIndex = 12;
+            this.btnB13.Text = "Bàn 13\r\nTrống";
+            this.btnB13.UseVisualStyleBackColor = false;
+            // 
+            // btnB14
+            // 
+            this.btnB14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB14.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB14.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB14.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB14.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB14.Location = new System.Drawing.Point(1014, 134);
+            this.btnB14.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB14.Name = "btnB14";
+            this.btnB14.Size = new System.Drawing.Size(150, 100);
+            this.btnB14.TabIndex = 13;
+            this.btnB14.Text = "Bàn 14\r\nTrống";
+            this.btnB14.UseVisualStyleBackColor = false;
+            // 
+            // btnB15
+            // 
+            this.btnB15.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB15.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB15.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB15.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB15.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB15.Location = new System.Drawing.Point(18, 250);
+            this.btnB15.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB15.Name = "btnB15";
+            this.btnB15.Size = new System.Drawing.Size(150, 100);
+            this.btnB15.TabIndex = 14;
+            this.btnB15.Text = "Bàn 15\r\nTrống";
+            this.btnB15.UseVisualStyleBackColor = false;
+            // 
+            // btnB16
+            // 
+            this.btnB16.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB16.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB16.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB16.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB16.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB16.Location = new System.Drawing.Point(184, 250);
+            this.btnB16.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB16.Name = "btnB16";
+            this.btnB16.Size = new System.Drawing.Size(150, 100);
+            this.btnB16.TabIndex = 15;
+            this.btnB16.Text = "Bàn 16\r\nTrống";
+            this.btnB16.UseVisualStyleBackColor = false;
+            // 
+            // btnB17
+            // 
+            this.btnB17.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(240)))), ((int)(((byte)(229)))));
+            this.btnB17.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(190)))), ((int)(((byte)(160)))));
+            this.btnB17.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnB17.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnB17.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(85)))), ((int)(((byte)(65)))));
+            this.btnB17.Location = new System.Drawing.Point(350, 250);
+            this.btnB17.Margin = new System.Windows.Forms.Padding(8);
+            this.btnB17.Name = "btnB17";
+            this.btnB17.Size = new System.Drawing.Size(150, 100);
+            this.btnB17.TabIndex = 16;
+            this.btnB17.Text = "Bàn 17\r\nTrống";
+            this.btnB17.UseVisualStyleBackColor = false;
+            // 
             // btnDongban
-            this.btnDongban.BackColor = System.Drawing.Color.FromArgb(150, 118, 94);
-            this.btnDongban.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            // 
+            this.btnDongban.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(118)))), ((int)(((byte)(94)))));
             this.btnDongban.FlatAppearance.BorderSize = 0;
+            this.btnDongban.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDongban.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnDongban.ForeColor = System.Drawing.Color.White;
-            this.btnDongban.Location = new System.Drawing.Point(620, 515);
+            this.btnDongban.Location = new System.Drawing.Point(794, 501);
             this.btnDongban.Name = "btnDongban";
             this.btnDongban.Size = new System.Drawing.Size(120, 40);
             this.btnDongban.TabIndex = 8;
             this.btnDongban.Text = "Đóng bàn";
             this.btnDongban.UseVisualStyleBackColor = false;
-
+            // 
             // btnChuyenban
-            this.btnChuyenban.BackColor = System.Drawing.Color.FromArgb(190, 155, 125);
-            this.btnChuyenban.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            // 
+            this.btnChuyenban.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(190)))), ((int)(((byte)(155)))), ((int)(((byte)(125)))));
             this.btnChuyenban.FlatAppearance.BorderSize = 0;
+            this.btnChuyenban.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnChuyenban.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnChuyenban.ForeColor = System.Drawing.Color.White;
-            this.btnChuyenban.Location = new System.Drawing.Point(755, 515);
+            this.btnChuyenban.Location = new System.Drawing.Point(983, 501);
             this.btnChuyenban.Name = "btnChuyenban";
             this.btnChuyenban.Size = new System.Drawing.Size(120, 40);
             this.btnChuyenban.TabIndex = 9;
             this.btnChuyenban.Text = "Chuyển bàn";
             this.btnChuyenban.UseVisualStyleBackColor = false;
-            this.btnChuyenban.Click += new System.EventHandler(this.btnChuyenban_Click);
-
+            // 
             // btnLammoi
-            this.btnLammoi.BackColor = System.Drawing.Color.FromArgb(105, 135, 105);
-            this.btnLammoi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            // 
+            this.btnLammoi.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(135)))), ((int)(((byte)(105)))));
             this.btnLammoi.FlatAppearance.BorderSize = 0;
+            this.btnLammoi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLammoi.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnLammoi.ForeColor = System.Drawing.Color.White;
-            this.btnLammoi.Location = new System.Drawing.Point(890, 515);
+            this.btnLammoi.Location = new System.Drawing.Point(1169, 500);
             this.btnLammoi.Name = "btnLammoi";
             this.btnLammoi.Size = new System.Drawing.Size(105, 40);
             this.btnLammoi.TabIndex = 10;
             this.btnLammoi.Text = "Làm mới";
             this.btnLammoi.UseVisualStyleBackColor = false;
-            this.btnLammoi.Click += new System.EventHandler(this.btnLammoi_Click);
-
-            // Add controls
-            this.pnlSoban.ResumeLayout(false);
-            this.pnlSoban.PerformLayout();
-            this.pnlDangphucvu.ResumeLayout(false);
-            this.pnlDangphucvu.PerformLayout();
-            this.pnlBantrong.ResumeLayout(false);
-            this.pnlBantrong.PerformLayout();
-            this.pnlTongban.ResumeLayout(false);
-            this.pnlTongban.PerformLayout();
-            this.tableLayoutPanel1.ResumeLayout(false);
-            this.flpDanhsachban.ResumeLayout(false);
-            this.pnlMain.ResumeLayout(false);
-            this.pnlHeader.ResumeLayout(false);
-            this.pnlHeader.PerformLayout();
-
+            // 
+            // FrmQLBan
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(243)))), ((int)(((byte)(234)))));
+            this.ClientSize = new System.Drawing.Size(1482, 653);
             this.Controls.Add(this.pnlMain);
             this.Controls.Add(this.pnlHeader);
-
+            this.Name = "FrmQLBan";
+            this.Text = "Quản lý bàn";
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();
             this.pnlMain.ResumeLayout(false);
+            this.pnlSoban.ResumeLayout(false);
+            this.pnlSoban.PerformLayout();
+            this.pnlTongban.ResumeLayout(false);
+            this.pnlTongban.PerformLayout();
+            this.pnlBantrong.ResumeLayout(false);
+            this.pnlBantrong.PerformLayout();
+            this.pnlDangphucvu.ResumeLayout(false);
+            this.pnlDangphucvu.PerformLayout();
+            this.flpDanhsachban.ResumeLayout(false);
             this.ResumeLayout(false);
+
         }
+
+        #endregion
 
         private System.Windows.Forms.Panel pnlHeader;
         private System.Windows.Forms.Label lblMota;
@@ -372,7 +626,6 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
         private System.Windows.Forms.Panel pnlDangphucvu;
         private System.Windows.Forms.Label lblDPV;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.Label lblTieudeSodo;
         private System.Windows.Forms.Label lblBantrongthongbao;
         private System.Windows.Forms.Label lblDangphucvu;
@@ -391,6 +644,9 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
         private System.Windows.Forms.Button btnB12;
         private System.Windows.Forms.Button btnB13;
         private System.Windows.Forms.Button btnB14;
+        private System.Windows.Forms.Button btnB15;
+        private System.Windows.Forms.Button btnB16;
+        private System.Windows.Forms.Button btnB17;
         private System.Windows.Forms.Button btnDongban;
         private System.Windows.Forms.Button btnChuyenban;
         private System.Windows.Forms.Button btnLammoi;

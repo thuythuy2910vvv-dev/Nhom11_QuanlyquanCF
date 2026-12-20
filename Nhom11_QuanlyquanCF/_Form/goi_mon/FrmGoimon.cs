@@ -692,5 +692,12 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
         {
 
         }
+
+        private void btnGuibep_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Gửi bếp thành công", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+
+        }
     }
 }

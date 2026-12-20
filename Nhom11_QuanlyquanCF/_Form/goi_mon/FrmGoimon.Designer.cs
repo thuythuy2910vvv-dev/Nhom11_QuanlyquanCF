@@ -54,6 +54,9 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
             this.pnlBottom = new System.Windows.Forms.Panel();
             this.btnDong = new System.Windows.Forms.Button();
             this.btnXacNhan = new System.Windows.Forms.Button();
+            this.btnGuibep = new System.Windows.Forms.Button();
+            this.btnTamtinh = new System.Windows.Forms.Button();
+            this.btnThanhtoan = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.tblMain.SuspendLayout();
             this.pnlTrai.SuspendLayout();
@@ -204,9 +207,9 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
             | System.Windows.Forms.AnchorStyles.Right)));
             this.flpDanhSachMon.AutoScroll = true;
             this.flpDanhSachMon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(241)))), ((int)(((byte)(231)))));
-            this.flpDanhSachMon.Location = new System.Drawing.Point(10, 47);
+            this.flpDanhSachMon.Location = new System.Drawing.Point(-5, 55);
             this.flpDanhSachMon.Name = "flpDanhSachMon";
-            this.flpDanhSachMon.Size = new System.Drawing.Size(673, 936);
+            this.flpDanhSachMon.Size = new System.Drawing.Size(688, 390);
             this.flpDanhSachMon.TabIndex = 1;
             this.flpDanhSachMon.Paint += new System.Windows.Forms.PaintEventHandler(this.flpDanhSachMon_Paint);
             // 
@@ -244,13 +247,13 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
             this.dgvGioHang.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvGioHang.BackgroundColor = System.Drawing.Color.White;
             this.dgvGioHang.ColumnHeadersHeight = 29;
-            this.dgvGioHang.Location = new System.Drawing.Point(32, 55);
+            this.dgvGioHang.Location = new System.Drawing.Point(0, 55);
             this.dgvGioHang.MultiSelect = false;
             this.dgvGioHang.Name = "dgvGioHang";
             this.dgvGioHang.RowHeadersVisible = false;
             this.dgvGioHang.RowHeadersWidth = 51;
             this.dgvGioHang.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvGioHang.Size = new System.Drawing.Size(748, 828);
+            this.dgvGioHang.Size = new System.Drawing.Size(558, 403);
             this.dgvGioHang.TabIndex = 1;
             this.dgvGioHang.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvGioHang_CellContentClick_1);
             // 
@@ -269,6 +272,9 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
             // pnlBottom
             // 
             this.pnlBottom.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(241)))), ((int)(((byte)(231)))));
+            this.pnlBottom.Controls.Add(this.btnThanhtoan);
+            this.pnlBottom.Controls.Add(this.btnTamtinh);
+            this.pnlBottom.Controls.Add(this.btnGuibep);
             this.pnlBottom.Controls.Add(this.btnDong);
             this.pnlBottom.Controls.Add(this.btnXacNhan);
             this.pnlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
@@ -305,6 +311,34 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
             this.btnXacNhan.Text = "XÁC NHẬN GỌI MÓN";
             this.btnXacNhan.UseVisualStyleBackColor = false;
             // 
+            // btnGuibep
+            // 
+            this.btnGuibep.Location = new System.Drawing.Point(909, 18);
+            this.btnGuibep.Name = "btnGuibep";
+            this.btnGuibep.Size = new System.Drawing.Size(115, 40);
+            this.btnGuibep.TabIndex = 2;
+            this.btnGuibep.Text = "Gửi bếp";
+            this.btnGuibep.UseVisualStyleBackColor = true;
+            this.btnGuibep.Click += new System.EventHandler(this.btnGuibep_Click);
+            // 
+            // btnTamtinh
+            // 
+            this.btnTamtinh.Location = new System.Drawing.Point(1085, 18);
+            this.btnTamtinh.Name = "btnTamtinh";
+            this.btnTamtinh.Size = new System.Drawing.Size(115, 40);
+            this.btnTamtinh.TabIndex = 3;
+            this.btnTamtinh.Text = "In tạm tính";
+            this.btnTamtinh.UseVisualStyleBackColor = true;
+            // 
+            // btnThanhtoan
+            // 
+            this.btnThanhtoan.Location = new System.Drawing.Point(1257, 18);
+            this.btnThanhtoan.Name = "btnThanhtoan";
+            this.btnThanhtoan.Size = new System.Drawing.Size(115, 40);
+            this.btnThanhtoan.TabIndex = 4;
+            this.btnThanhtoan.Text = "Thanh toán";
+            this.btnThanhtoan.UseVisualStyleBackColor = true;
+            // 
             // FrmGoimon
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 19F);
@@ -333,5 +367,9 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
             this.ResumeLayout(false);
 
         }
+
+        private System.Windows.Forms.Button btnThanhtoan;
+        private System.Windows.Forms.Button btnTamtinh;
+        private System.Windows.Forms.Button btnGuibep;
     }
 }
