@@ -5,6 +5,10 @@ namespace Nhom11_QuanlyquanCF.Class
 {
     public static class PhanQuyen
     {
+        public static int MaTaiKhoanDangNhap
+        {
+            get { return phiendangnhap.MaTaiKhoan; }
+        }
         public static bool LaAdmin()
         {
             return phiendangnhap.MaVaiTro == "ADM";
@@ -23,6 +27,10 @@ namespace Nhom11_QuanlyquanCF.Class
         public static bool LaQuanLyKho()
         {
             return phiendangnhap.MaVaiTro == "QLY";
+        }
+        public static bool LaPhaChe()
+        {
+            return phiendangnhap.MaVaiTro == "PC";
         }
         public static bool YeuCauAdmin()
         {

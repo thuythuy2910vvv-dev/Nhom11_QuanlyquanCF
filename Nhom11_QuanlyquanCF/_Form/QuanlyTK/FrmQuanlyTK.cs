@@ -299,7 +299,19 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                 return;
             }
             if (!KiemTraDuLieu()) return;
-
+            if (!dangThem && LaChinhMinh())
+            {
+                if (cboTrangthai2.SelectedIndex != 0)
+                {
+                    MessageBox.Show("Bạn không thể khóa chính tài khoản đang đăng nhập!");
+                    return;
+                }
+                if (cboVaitro2.SelectedValue.ToString() != "ADM")
+                {
+                    MessageBox.Show("Bạn không thể tự hạ quyền của chính mình!");
+                    return;
+                }
+            }
             try
             {
                 using (SqlConnection conn = Database.GetConnection())
@@ -376,9 +388,14 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
                 MessageBox.Show("Lỗi: " + ex.Message);
             }
         }
-
+        private bool LaChinhMinh()
+        {
+            return int.TryParse(txtMaTK.Text, out int ma)
+                && ma == PhanQuyen.MaTaiKhoanDangNhap;
+        }
         private void btnKhoaTK_Click(object sender, EventArgs e)
         {
+            //MessageBox.Show("Mã đăng nhập: " + PhanQuyen.MaTaiKhoanDangNhap + " | Mã đang chọn: " + txtMaTK.Text);
             if (!PhanQuyen.LaAdmin())
             {
                 MessageBox.Show("Bạn không có quyền khóa tài khoản!");
@@ -387,6 +404,11 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
             if (txtMaTK.Text == "")
             {
                 MessageBox.Show("Vui lòng chọn tài khoản!");
+                return;
+            }
+            if (LaChinhMinh())
+            {
+                MessageBox.Show("Bạn không thể khóa chính tài khoản đang đăng nhập!");
                 return;
             }
 
@@ -427,6 +449,7 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
             {
                 MessageBox.Show("Lỗi: " + ex.Message);
             }
+
         }
 
         // 14. XÓA TÀI KHOẢN (KHÓA THAY VÌ XÓA VĨNH VIỄN)
@@ -440,6 +463,11 @@ namespace Nhom11_QuanlyquanCF._Form.QuanlyTK
             if (txtMaTK.Text == "")
             {
                 MessageBox.Show("Vui lòng chọn tài khoản cần xóa!");
+                return;
+            }
+            if (LaChinhMinh())
+            {
+                MessageBox.Show("Bạn không thể xóa chính tài khoản đang đăng nhập!");
                 return;
             }
 
