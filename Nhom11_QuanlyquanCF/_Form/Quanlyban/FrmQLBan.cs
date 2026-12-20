@@ -45,6 +45,11 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
             public string KhuVuc { get; set; }
             public int SoCho { get; set; }
             public string TrangThai { get; set; }
+
+            public override string ToString()
+            {
+                return TenBan + " - " + SoCho + " chỗ - " + KhuVuc;
+            }
         }
 
         // TAI DANH SACH BAN TU SQL SERVER
@@ -259,17 +264,6 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
                     );
                 }
             }
-            else
-            {
-                MessageBox.Show(
-                    ban.TenBan +
-                    " đang được sử dụng.\n" +
-                    "Bạn có thể chọn nút Đóng bàn nếu muốn đóng bàn này.",
-                    "Thông tin bàn",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                );
-            }
         }
 
 
@@ -390,30 +384,182 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
 
 
         // CHUYEN BAN
-        private void btnChuyenban_Click(object sender, EventArgs e)
+        private void btnChuyenban_Click_1(object sender, EventArgs e)
         {
-            MessageBox.Show(
-                "Chức năng chuyển bàn chưa được triển khai.",
-                "Thông báo",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information
-            );
+            if (banDangChon == null || banDangChon.Tag == null)
+            {
+                MessageBox.Show("Vui lòng chọn bàn cần chuyển!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            ThongTinBan banNguon = banDangChon.Tag as ThongTinBan;
+            if (banNguon == null)
+                return;
+
+            if (banNguon.TrangThai == "Trống")
+            {
+                MessageBox.Show(banNguon.TenBan + " đang trống, không có gì để chuyển!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            List<ThongTinBan> dsBanTrong = new List<ThongTinBan>();
+            foreach (ThongTinBan ban in danhSachBan)
+            {
+                if (ban.TrangThai == "Trống")
+                    dsBanTrong.Add(ban);
+            }
+
+            if (dsBanTrong.Count == 0)
+            {
+                MessageBox.Show("Hiện không còn bàn trống để chuyển tới!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            ThongTinBan banDich = ChonBanDich(banNguon, dsBanTrong);
+            if (banDich == null)
+                return;
+
+            DialogResult kq = MessageBox.Show(
+                "Chuyển từ " + banNguon.TenBan + " sang " + banDich.TenBan + "?",
+                "Xác nhận chuyển bàn", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (kq == DialogResult.Yes)
+                ThucHienChuyenBan(banNguon, banDich);
         }
 
-
-        // LAM MOI DANH SACH
-        private void btnLammoi_Click(object sender, EventArgs e)
+        private ThongTinBan ChonBanDich(ThongTinBan banNguon, List<ThongTinBan> dsBanTrong)
         {
-            banDangChon = null;
+            using (Form frm = new Form())
+            {
+                frm.Text = "Chuyển bàn";
+                frm.StartPosition = FormStartPosition.CenterParent;
+                frm.FormBorderStyle = FormBorderStyle.FixedDialog;
+                frm.MaximizeBox = false;
+                frm.MinimizeBox = false;
+                frm.ClientSize = new Size(380, 150);
+                frm.BackColor = Color.FromArgb(248, 243, 234);
+                frm.Font = new Font("Segoe UI", 10F);
 
-            TaiDanhSachBan();
+                Label lbl = new Label();
+                lbl.Text = "Chuyển " + banNguon.TenBan + " sang bàn:";
+                lbl.AutoSize = true;
+                lbl.Location = new Point(20, 20);
 
-            MessageBox.Show(
-                "Đã cập nhật danh sách bàn!",
-                "Thông báo",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information
-            );
+                ComboBox cbo = new ComboBox();
+                cbo.DropDownStyle = ComboBoxStyle.DropDownList;
+                cbo.Location = new Point(20, 52);
+                cbo.Width = 340;
+                foreach (ThongTinBan ban in dsBanTrong)
+                    cbo.Items.Add(ban);
+                cbo.SelectedIndex = 0;
+
+                Button btnOk = new Button();
+                btnOk.Text = "Chuyển";
+                btnOk.Size = new Size(100, 34);
+                btnOk.Location = new Point(150, 100);
+                btnOk.DialogResult = DialogResult.OK;
+                btnOk.FlatStyle = FlatStyle.Flat;
+                btnOk.FlatAppearance.BorderSize = 0;
+                btnOk.BackColor = Color.FromArgb(150, 118, 94);
+                btnOk.ForeColor = Color.White;
+
+                Button btnHuy = new Button();
+                btnHuy.Text = "Hủy";
+                btnHuy.Size = new Size(100, 34);
+                btnHuy.Location = new Point(260, 100);
+                btnHuy.DialogResult = DialogResult.Cancel;
+                btnHuy.FlatStyle = FlatStyle.Flat;
+                btnHuy.FlatAppearance.BorderSize = 0;
+                btnHuy.BackColor = Color.FromArgb(190, 155, 125);
+                btnHuy.ForeColor = Color.White;
+
+                frm.Controls.Add(lbl);
+                frm.Controls.Add(cbo);
+                frm.Controls.Add(btnOk);
+                frm.Controls.Add(btnHuy);
+                frm.AcceptButton = btnOk;
+                frm.CancelButton = btnHuy;
+
+                if (frm.ShowDialog(this) == DialogResult.OK)
+                    return cbo.SelectedItem as ThongTinBan;
+
+                return null;
+            }
+        }
+
+        private void ThucHienChuyenBan(ThongTinBan banNguon, ThongTinBan banDich)
+        {
+            try
+            {
+                using (SqlConnection conn = Database.GetConnection())
+                {
+                    conn.Open();
+
+                    using (SqlTransaction tran = conn.BeginTransaction())
+                    {
+                        try
+                        {
+                            // Bàn đích: chỉ đổi nếu vẫn còn trống
+                            using (SqlCommand cmd = new SqlCommand(
+                                @"UPDATE Ban SET TrangThai = N'Đang sử dụng'
+                          WHERE MaBan = @MaBan AND TrangThai = N'Trống'", conn, tran))
+                            {
+                                cmd.Parameters.AddWithValue("@MaBan", banDich.MaBan);
+
+                                if (cmd.ExecuteNonQuery() == 0)
+                                {
+                                    tran.Rollback();
+                                    MessageBox.Show(
+                                        banDich.TenBan + " vừa có người sử dụng, vui lòng chọn bàn khác!",
+                                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                    TaiDanhSachBan();
+                                    return;
+                                }
+                            }
+
+                            // Bàn nguồn: trả về trống
+                            using (SqlCommand cmd = new SqlCommand(
+                                "UPDATE Ban SET TrangThai = N'Trống' WHERE MaBan = @MaBan", conn, tran))
+                            {
+                                cmd.Parameters.AddWithValue("@MaBan", banNguon.MaBan);
+                                cmd.ExecuteNonQuery();
+                            }
+
+                            // Chuyển hóa đơn chưa thanh toán sang bàn mới
+                            using (SqlCommand cmd = new SqlCommand(
+                                @"UPDATE HoaDon SET MaBan = @MaBanMoi
+                          WHERE MaBan = @MaBanCu AND TrangThai = N'ChuaThanhToan'", conn, tran))
+                            {
+                                cmd.Parameters.AddWithValue("@MaBanMoi", banDich.MaBan);
+                                cmd.Parameters.AddWithValue("@MaBanCu", banNguon.MaBan);
+                                cmd.ExecuteNonQuery();
+                            }
+
+                            tran.Commit();
+                        }
+                        catch
+                        {
+                            tran.Rollback();
+                            throw;
+                        }
+                    }
+                }
+
+                MessageBox.Show(
+                    "Đã chuyển từ " + banNguon.TenBan + " sang " + banDich.TenBan + "!",
+                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                TaiDanhSachBan();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi chuyển bàn!\n" + ex.Message, "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
-}
+    }
+

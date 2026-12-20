@@ -569,6 +569,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
             this.btnChuyenban.TabIndex = 9;
             this.btnChuyenban.Text = "Chuyển bàn";
             this.btnChuyenban.UseVisualStyleBackColor = false;
+            this.btnChuyenban.Click += new System.EventHandler(this.btnChuyenban_Click_1);
             // 
             // btnLammoi
             // 
