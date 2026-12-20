@@ -45,12 +45,14 @@
             this.lblMota = new System.Windows.Forms.Label();
             this.lblTieude = new System.Windows.Forms.Label();
             this.pnlTrangchu = new System.Windows.Forms.Panel();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.pnlText = new System.Windows.Forms.Panel();
             this.pnlSideBar.SuspendLayout();
             this.pnlHeader.SuspendLayout();
             this.pnlTrangchu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.pnlText.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlSideBar
@@ -295,8 +297,7 @@
             // pnlTrangchu
             // 
             this.pnlTrangchu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(243)))), ((int)(((byte)(234)))));
-            this.pnlTrangchu.Controls.Add(this.label1);
-            this.pnlTrangchu.Controls.Add(this.pictureBox1);
+            this.pnlTrangchu.Controls.Add(this.pnlText);
             this.pnlTrangchu.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlTrangchu.Location = new System.Drawing.Point(142, 77);
             this.pnlTrangchu.Name = "pnlTrangchu";
@@ -304,25 +305,34 @@
             this.pnlTrangchu.TabIndex = 7;
             this.pnlTrangchu.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlTrangchu_Paint);
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(40, 25);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(677, 39);
+            this.label1.TabIndex = 1;
+            this.label1.Text = "QUẢN LÝ QUÁN CÀ PHÊ MÂY COFFEE";
+            // 
             // pictureBox1
             // 
             this.pictureBox1.Image = global::Nhom11_QuanlyquanCF.Properties.Resources.logomaycofffee;
-            this.pictureBox1.Location = new System.Drawing.Point(120, 178);
+            this.pictureBox1.Location = new System.Drawing.Point(105, 129);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(526, 230);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
             // 
-            // label1
+            // pnlText
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(47, 85);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(677, 39);
-            this.label1.TabIndex = 1;
-            this.label1.Text = "QUẢN LÝ QUÁN CÀ PHÊ MÂY COFFEE";
+            this.pnlText.Controls.Add(this.pictureBox1);
+            this.pnlText.Controls.Add(this.label1);
+            this.pnlText.Location = new System.Drawing.Point(22, 16);
+            this.pnlText.Name = "pnlText";
+            this.pnlText.Size = new System.Drawing.Size(744, 412);
+            this.pnlText.TabIndex = 2;
             // 
             // FrmTrangchu
             // 
@@ -340,8 +350,9 @@
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();
             this.pnlTrangchu.ResumeLayout(false);
-            this.pnlTrangchu.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.pnlText.ResumeLayout(false);
+            this.pnlText.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -367,5 +378,6 @@
         private System.Windows.Forms.Panel pnlTrangchu;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Panel pnlText;
     }
 }

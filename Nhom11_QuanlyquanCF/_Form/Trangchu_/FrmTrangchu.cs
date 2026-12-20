@@ -77,10 +77,7 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
 
             if (ketQua == DialogResult.Yes)
             {
-                // Xoa thong tin tai khoan dang dang nhap
                 phiendangnhap.DangXuat();
-
-                // Dong trang chu
                 this.Close();
             }
 
@@ -100,13 +97,9 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
                 return;
             }
 
-            //// Mở form quản lý tài khoản
-            //Nhom11_QuanlyquanCF._Form.QuanlyTK.FrmQuanlyTK frm =
-            //    new Nhom11_QuanlyquanCF._Form.QuanlyTK.FrmQuanlyTK();
 
             Moform(new Nhom11_QuanlyquanCF._Form.QuanlyTK.FrmQuanlyTK());
 
-            //frm.ShowDialog();
         }
 
         private void Moform(Form form)
@@ -179,7 +172,12 @@ namespace Nhom11_QuanlyquanCF._Form.Trangchu
 
         private void btnTrangchu_Click(object sender, EventArgs e)
         {
-            Moform(new _Form.Trangchu.FrmTrangchu());
+            pnlTrangchu.Controls.Clear();
+            pnlText.Parent = pnlTrangchu;
+            pnlTrangchu.Controls.Add(pnlText);
+            pnlText.Visible = true;
+
         }
+
     }
 }
