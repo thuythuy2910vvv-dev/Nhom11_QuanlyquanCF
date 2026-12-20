@@ -52,11 +52,11 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
             this.dgvGioHang = new System.Windows.Forms.DataGridView();
             this.lblTongTien = new System.Windows.Forms.Label();
             this.pnlBottom = new System.Windows.Forms.Panel();
+            this.btnThanhtoan = new System.Windows.Forms.Button();
+            this.btnTamtinh = new System.Windows.Forms.Button();
+            this.btnGuibep = new System.Windows.Forms.Button();
             this.btnDong = new System.Windows.Forms.Button();
             this.btnXacNhan = new System.Windows.Forms.Button();
-            this.btnGuibep = new System.Windows.Forms.Button();
-            this.btnTamtinh = new System.Windows.Forms.Button();
-            this.btnThanhtoan = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.tblMain.SuspendLayout();
             this.pnlTrai.SuspendLayout();
@@ -283,6 +283,35 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
             this.pnlBottom.Size = new System.Drawing.Size(1482, 70);
             this.pnlBottom.TabIndex = 1;
             // 
+            // btnThanhtoan
+            // 
+            this.btnThanhtoan.Location = new System.Drawing.Point(1257, 18);
+            this.btnThanhtoan.Name = "btnThanhtoan";
+            this.btnThanhtoan.Size = new System.Drawing.Size(115, 40);
+            this.btnThanhtoan.TabIndex = 4;
+            this.btnThanhtoan.Text = "Thanh toán";
+            this.btnThanhtoan.UseVisualStyleBackColor = true;
+            this.btnThanhtoan.Click += new System.EventHandler(this.btnThanhtoan_Click);
+            // 
+            // btnTamtinh
+            // 
+            this.btnTamtinh.Location = new System.Drawing.Point(1085, 18);
+            this.btnTamtinh.Name = "btnTamtinh";
+            this.btnTamtinh.Size = new System.Drawing.Size(115, 40);
+            this.btnTamtinh.TabIndex = 3;
+            this.btnTamtinh.Text = "In tạm tính";
+            this.btnTamtinh.UseVisualStyleBackColor = true;
+            // 
+            // btnGuibep
+            // 
+            this.btnGuibep.Location = new System.Drawing.Point(909, 18);
+            this.btnGuibep.Name = "btnGuibep";
+            this.btnGuibep.Size = new System.Drawing.Size(115, 40);
+            this.btnGuibep.TabIndex = 2;
+            this.btnGuibep.Text = "Gửi bếp";
+            this.btnGuibep.UseVisualStyleBackColor = true;
+            this.btnGuibep.Click += new System.EventHandler(this.btnGuibep_Click);
+            // 
             // btnDong
             // 
             this.btnDong.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -310,34 +339,6 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
             this.btnXacNhan.TabIndex = 1;
             this.btnXacNhan.Text = "XÁC NHẬN GỌI MÓN";
             this.btnXacNhan.UseVisualStyleBackColor = false;
-            // 
-            // btnGuibep
-            // 
-            this.btnGuibep.Location = new System.Drawing.Point(909, 18);
-            this.btnGuibep.Name = "btnGuibep";
-            this.btnGuibep.Size = new System.Drawing.Size(115, 40);
-            this.btnGuibep.TabIndex = 2;
-            this.btnGuibep.Text = "Gửi bếp";
-            this.btnGuibep.UseVisualStyleBackColor = true;
-            this.btnGuibep.Click += new System.EventHandler(this.btnGuibep_Click);
-            // 
-            // btnTamtinh
-            // 
-            this.btnTamtinh.Location = new System.Drawing.Point(1085, 18);
-            this.btnTamtinh.Name = "btnTamtinh";
-            this.btnTamtinh.Size = new System.Drawing.Size(115, 40);
-            this.btnTamtinh.TabIndex = 3;
-            this.btnTamtinh.Text = "In tạm tính";
-            this.btnTamtinh.UseVisualStyleBackColor = true;
-            // 
-            // btnThanhtoan
-            // 
-            this.btnThanhtoan.Location = new System.Drawing.Point(1257, 18);
-            this.btnThanhtoan.Name = "btnThanhtoan";
-            this.btnThanhtoan.Size = new System.Drawing.Size(115, 40);
-            this.btnThanhtoan.TabIndex = 4;
-            this.btnThanhtoan.Text = "Thanh toán";
-            this.btnThanhtoan.UseVisualStyleBackColor = true;
             // 
             // FrmGoimon
             // 

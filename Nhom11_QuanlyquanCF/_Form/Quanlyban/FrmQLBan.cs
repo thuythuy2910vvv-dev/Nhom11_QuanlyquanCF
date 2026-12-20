@@ -246,38 +246,38 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
             // Danh dau ban dang chon
             btn.FlatAppearance.BorderSize = 3;
             btn.FlatAppearance.BorderColor = mauVienChon;
-
-            // Neu ban trong thi hoi mo ban
-            if (ban.TrangThai == "Trống")
+       
+            MoformGoimon(ban);
+         }        
+        
+            private void MoformGoimon(ThongTinBan ban)
             {
-                DialogResult kq = MessageBox.Show(
-                    "Bạn muốn mở " + ban.TenBan + " không?",
-                    "Xác nhận mở bàn",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question
-                );
+                FrmGoimon frm = new FrmGoimon(ban.MaBan, ban.TenBan);
+                frm.ShowDialog(this);
 
-                if (kq == DialogResult.Yes)
+                TaiDanhSachBan();        // tải lại trạng thái bàn sau khi đóng form gọi món
+                ChonLaiBan(ban.MaBan);   // giữ bàn vừa bấm ở trạng thái đang chọn
+            }
+
+            private void ChonLaiBan(int maBan)
+            {
+                foreach (Control c in flpDanhsachban.Controls)
                 {
-                    if(CapNhatTrangThai(
-                        ban.MaBan,
-                        "Đang sử dụng"
-                    ))
-                        MoformGoimon(ban);
+                    Button nut = c as Button;
+                    ThongTinBan tt = nut == null ? null : nut.Tag as ThongTinBan;
+
+                    if (tt != null && tt.MaBan == maBan)
+                    {
+                        banDangChon = nut;
+                        nut.FlatAppearance.BorderSize = 3;
+                        nut.FlatAppearance.BorderColor = mauVienChon;
+                        break;
+                    }
                 }
             }
-        }
-        private void MoformGoimon(ThongTinBan ban)
-        {
-            FrmGoimon frm = new FrmGoimon(ban.MaBan, ban.TenBan);
-            frm.ShowDialog(this);
 
-            TaiDanhSachBan();   // quay lại thì tải lại trạng thái bàn
-        }
-
-
-        // CAP NHAT TRANG THAI BAN
-        private bool CapNhatTrangThai(
+// CAP NHAT TRANG THAI BAN
+private bool CapNhatTrangThai(
             int maBan,
             string trangThaiMoi)
         {

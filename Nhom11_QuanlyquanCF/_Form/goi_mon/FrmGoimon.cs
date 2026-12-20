@@ -1,11 +1,12 @@
 ﻿
+using Nhom11_QuanlyquanCF._Form.Quanlyhoadon;
+using Nhom11_QuanlyquanCF.Class;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
-using Nhom11_QuanlyquanCF.Class;
 
 namespace Nhom11_QuanlyquanCF._Form.Goimon
 {
@@ -86,8 +87,7 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
 
             TaoCotGioHang();
 
-            btnDong.Click += btnDong_Click;
-            btnXacNhan.Click += btnXacNhan_Click;
+            btnGuibep.Click += btnGuibep_Click;
             dgvGioHang.CellContentClick += dgvGioHang_CellContentClick;
 
             this.Load += FrmGoimon_Load;
@@ -136,6 +136,8 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
 
         private void TaiDanhSachBan()
         {
+            BanItem banCu = cboBan.SelectedItem as BanItem;
+            int maCanChon = banCu != null ? banCu.MaBan : maBan;
             cboBan.Items.Clear();
 
             using (SqlConnection conn = TaoKetNoi())
@@ -158,7 +160,19 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
             }
 
             if (cboBan.Items.Count > 0)
+            {
                 cboBan.SelectedIndex = 0;
+
+                foreach (object item in cboBan.Items)
+                {
+                    BanItem b = item as BanItem;
+                    if (b != null && b.MaBan == maCanChon)
+                    {
+                        cboBan.SelectedItem = item;
+                        break;
+                    }
+                }
+            }
         }
 
         // =========================
@@ -495,193 +509,6 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
             return tong;
         }
 
-        // =========================
-        // XÁC NHẬN GỌI MÓN
-        // =========================
-
-        private void btnXacNhan_Click(object sender, EventArgs e)
-        {
-            if (cboBan.SelectedItem == null)
-            {
-                MessageBox.Show("Vui lòng chọn bàn!");
-                return;
-            }
-
-            if (gioHang.Count == 0)
-            {
-                MessageBox.Show("Vui lòng chọn ít nhất một món!");
-                return;
-            }
-
-            BanItem ban = cboBan.SelectedItem as BanItem;
-
-            if (ban == null)
-                return;
-
-            DialogResult xacNhan = MessageBox.Show(
-                "Xác nhận gọi món cho " + ban.TenBan +
-                "?\nTổng tiền món mới: " +
-                TinhTongTien().ToString("N0") + " đ",
-                "Xác nhận gọi món",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (xacNhan != DialogResult.Yes)
-                return;
-
-            SqlConnection conn = null;
-            SqlTransaction tran = null;
-
-            try
-            {
-                conn = TaoKetNoi();
-                tran = conn.BeginTransaction();
-
-                int maPhieu;
-
-                // TÌM PHIẾU CHƯA THANH TOÁN CỦA BÀN
-                string sqlTimPhieu = @"
-                    SELECT TOP 1 MaPhieu
-                    FROM PhieuGoiMon
-                    WHERE MaBan = @MaBan
-                      AND TrangThai = N'Chưa thanh toán'
-                    ORDER BY MaPhieu DESC";
-
-                using (SqlCommand cmd = new SqlCommand(
-                    sqlTimPhieu, conn, tran))
-                {
-                    cmd.Parameters.AddWithValue("@MaBan", ban.MaBan);
-
-                    object ketQua = cmd.ExecuteScalar();
-
-                    if (ketQua == null || ketQua == DBNull.Value)
-                    {
-                        // CHƯA CÓ PHIẾU THÌ TẠO PHIẾU MỚI
-                        string sqlTaoPhieu = @"
-                            INSERT INTO PhieuGoiMon
-                                (MaBan, NgayGoi, TongTien, TrangThai)
-                            OUTPUT INSERTED.MaPhieu
-                            VALUES
-                                (@MaBan, GETDATE(), 0, N'Chưa thanh toán')";
-
-                        using (SqlCommand cmdTao = new SqlCommand(
-                            sqlTaoPhieu, conn, tran))
-                        {
-                            cmdTao.Parameters.AddWithValue(
-                                "@MaBan", ban.MaBan);
-
-                            maPhieu = Convert.ToInt32(
-                                cmdTao.ExecuteScalar());
-                        }
-                    }
-                    else
-                    {
-                        maPhieu = Convert.ToInt32(ketQua);
-                    }
-                }
-
-                // THÊM CÁC MÓN VÀO CHI TIẾT PHIẾU
-                foreach (GioHangItem item in gioHang.Values)
-                {
-                    string sqlThemMon = @"
-                        INSERT INTO ChiTietMon
-                            (MaPhieu, MaDoUong, SoLuong, DonGia, ThanhTien)
-                        VALUES
-                            (@MaPhieu, @MaDoUong, @SoLuong, @DonGia, @ThanhTien)";
-
-                    using (SqlCommand cmdThem = new SqlCommand(
-                        sqlThemMon, conn, tran))
-                    {
-                        cmdThem.Parameters.AddWithValue(
-                            "@MaPhieu", maPhieu);
-
-                        cmdThem.Parameters.AddWithValue(
-                            "@MaDoUong", item.MaDoUong);
-
-                        cmdThem.Parameters.AddWithValue(
-                            "@SoLuong", item.SoLuong);
-
-                        cmdThem.Parameters.AddWithValue(
-                            "@DonGia", item.DonGia);
-
-                        cmdThem.Parameters.AddWithValue(
-                            "@ThanhTien", item.ThanhTien);
-
-                        cmdThem.ExecuteNonQuery();
-                    }
-                }
-
-                // CẬP NHẬT TỔNG TIỀN PHIẾU
-                string sqlCapNhatTien = @"
-                    UPDATE PhieuGoiMon
-                    SET TongTien = TongTien + @TongTien
-                    WHERE MaPhieu = @MaPhieu";
-
-                using (SqlCommand cmdTien = new SqlCommand(
-                    sqlCapNhatTien, conn, tran))
-                {
-                    cmdTien.Parameters.AddWithValue(
-                        "@TongTien", TinhTongTien());
-
-                    cmdTien.Parameters.AddWithValue(
-                        "@MaPhieu", maPhieu);
-
-                    cmdTien.ExecuteNonQuery();
-                }
-
-                // CẬP NHẬT TRẠNG THÁI BÀN
-                string sqlCapNhatBan = @"
-                    UPDATE Ban
-                    SET TrangThai = N'Đang sử dụng'
-                    WHERE MaBan = @MaBan";
-
-                using (SqlCommand cmdBan = new SqlCommand(
-                    sqlCapNhatBan, conn, tran))
-                {
-                    cmdBan.Parameters.AddWithValue(
-                        "@MaBan", ban.MaBan);
-
-                    cmdBan.ExecuteNonQuery();
-                }
-
-                tran.Commit();
-
-                MessageBox.Show(
-                    "Gọi món thành công!\nMã phiếu: " + maPhieu,
-                    "Thông báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-
-                gioHang.Clear();
-                CapNhatGioHang();
-                TaiDanhSachBan();
-            }
-            catch (Exception ex)
-            {
-                if (tran != null)
-                    tran.Rollback();
-
-                MessageBox.Show(
-                    "Không thể lưu phiếu gọi món!\n" + ex.Message,
-                    "Lỗi",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-            }
-            finally
-            {
-                if (tran != null)
-                    tran.Dispose();
-
-                if (conn != null)
-                    conn.Dispose();
-            }
-        }
-
-
-        private void btnDong_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
 
         private void flpDanhSachMon_Paint(object sender, PaintEventArgs e)
         {
@@ -695,14 +522,141 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
 
         private void btnGuibep_Click(object sender, EventArgs e)
         {
+      
             if (!PhanQuyen.CoQuyen(13, PhanQuyen.XACNHAN))
             {
                 MessageBox.Show("Bạn không có quyền gửi bếp!");
                 return;
             }
-            MessageBox.Show("Gửi bếp thành công", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+            BanItem ban = cboBan.SelectedItem as BanItem;
+
+            if (ban == null)
+            {
+                MessageBox.Show("Vui lòng chọn bàn!");
+                return;
+            }
+
+            if (gioHang.Count == 0)
+            {
+                MessageBox.Show("Vui lòng chọn ít nhất một món!");
+                return;
+            }
+
+            DialogResult kq = MessageBox.Show(
+                "Gửi bếp " + gioHang.Count + " món cho " + ban.TenBan +
+                "?\nTổng tiền món mới: " + TinhTongTien().ToString("N0") + " đ",
+                "Xác nhận gửi bếp",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (kq != DialogResult.Yes)
+                return;
+
+            try
+            {
+                int maPhieu = LuuGioHangVaoPhieu(ban);
+
+                MessageBox.Show(
+                    "Gửi bếp thành công!\nMã phiếu: " + maPhieu,
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                gioHang.Clear();
+                CapNhatGioHang();
+                TaiDanhSachBan();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Không thể gửi bếp!\n" + ex.Message,
+                    "Lỗi",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
+
+        // Lưu giỏ hàng vào phiếu + chuyển bàn sang "Đang sử dụng" (1 transaction)
+        private int LuuGioHangVaoPhieu(BanItem ban)
+        {
+            using (SqlConnection conn = TaoKetNoi())
+            using (SqlTransaction tran = conn.BeginTransaction())
+            {
+                try
+                {
+                    int maPhieu;
+
+                    using (SqlCommand cmd = new SqlCommand(@"
+                        SELECT TOP 1 MaPhieu
+                        FROM PhieuGoiMon
+                        WHERE MaBan = @MaBan AND TrangThai = N'Chưa thanh toán'
+                        ORDER BY MaPhieu DESC", conn, tran))
+                    {
+                        cmd.Parameters.AddWithValue("@MaBan", ban.MaBan);
+                        object kq = cmd.ExecuteScalar();
+
+                        if (kq == null || kq == DBNull.Value)
+                        {
+                            using (SqlCommand cmdTao = new SqlCommand(@"
+                                INSERT INTO PhieuGoiMon (MaBan, NgayGoi, TongTien, TrangThai)
+                                OUTPUT INSERTED.MaPhieu
+                                VALUES (@MaBan, GETDATE(), 0, N'Chưa thanh toán')", conn, tran))
+                            {
+                                cmdTao.Parameters.AddWithValue("@MaBan", ban.MaBan);
+                                maPhieu = Convert.ToInt32(cmdTao.ExecuteScalar());
+                            }
+                        }
+                        else
+                        {
+                            maPhieu = Convert.ToInt32(kq);
+                        }
+                    }
+
+                    foreach (GioHangItem item in gioHang.Values)
+                    {
+                        using (SqlCommand cmd = new SqlCommand(@"
+                            INSERT INTO ChiTietMon (MaPhieu, MaDoUong, SoLuong, DonGia, ThanhTien)
+                            VALUES (@MaPhieu, @MaDoUong, @SoLuong, @DonGia, @ThanhTien)", conn, tran))
+                        {
+                            cmd.Parameters.AddWithValue("@MaPhieu", maPhieu);
+                            cmd.Parameters.AddWithValue("@MaDoUong", item.MaDoUong);
+                            cmd.Parameters.AddWithValue("@SoLuong", item.SoLuong);
+                            cmd.Parameters.AddWithValue("@DonGia", item.DonGia);
+                            cmd.Parameters.AddWithValue("@ThanhTien", item.ThanhTien);
+                            cmd.ExecuteNonQuery();
+                        }
+                    }
+
+                    using (SqlCommand cmd = new SqlCommand(@"
+                        UPDATE PhieuGoiMon SET TongTien = TongTien + @TongTien
+                        WHERE MaPhieu = @MaPhieu", conn, tran))
+                    {
+                        cmd.Parameters.AddWithValue("@TongTien", TinhTongTien());
+                        cmd.Parameters.AddWithValue("@MaPhieu", maPhieu);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    using (SqlCommand cmd = new SqlCommand(
+                        "UPDATE Ban SET TrangThai = N'Đang sử dụng' WHERE MaBan = @MaBan", conn, tran))
+                    {
+                        cmd.Parameters.AddWithValue("@MaBan", ban.MaBan);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    tran.Commit();
+                    return maPhieu;
+                }
+                catch
+                {
+                    tran.Rollback();
+                    throw;
+                }
+            }
+        }
+        
+
+        
         private void ApDungQuyen()
         {
             btnGuibep.Enabled = PhanQuyen.CoQuyen(13, PhanQuyen.XACNHAN);
@@ -717,14 +671,71 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
         private int maBan;
         private string tenBan;
 
-        public FrmGoimon(int maBan, string tenBan)
+        public FrmGoimon(int maBan, string tenBan) : this()
         {
-            InitializeComponent();
             this.maBan = maBan;
             this.tenBan = tenBan;
             this.Text = "Gọi món - " + tenBan;
 
-            cboBan.SelectedValue= maBan;
+        }
+
+        private void btnThanhtoan_Click(object sender, EventArgs e)
+        {
+            if (!PhanQuyen.CoQuyen(13, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền thanh toán!");
+                return;
+            }
+
+            BanItem ban = cboBan.SelectedItem as BanItem;
+
+            if (ban == null)
+            {
+                MessageBox.Show("Vui lòng chọn bàn!");
+                return;
+            }
+
+            // Món còn trong giỏ thì lưu vào hóa đơn của bàn trước
+            if (gioHang.Count > 0)
+            {
+                List<MonGoi> ds = new List<MonGoi>();
+                foreach (GioHangItem item in gioHang.Values)
+                {
+                    MonGoi m = new MonGoi();
+                    m.MaDoUong = item.MaDoUong;
+                    m.SoLuong = item.SoLuong;
+                    ds.Add(m);
+                }
+
+                int maNV = 1;   // TẠM: thay bằng mã nhân viên đang đăng nhập
+                string loi = NghiepVu.GuiBep(ban.MaBan, maNV, ds);
+
+                if (loi != null)
+                {
+                    MessageBox.Show(loi, "Thông báo",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                gioHang.Clear();
+                CapNhatGioHang();
+            }
+
+            string maHoaDon = NghiepVu.LayHoaDonMo(ban.MaBan);
+
+            if (maHoaDon == null)
+            {
+                MessageBox.Show("Bàn này chưa có món nào để thanh toán!");
+                return;
+            }
+
+            FrmThanhToan frm = new FrmThanhToan(maHoaDon);
+            DialogResult kq = frm.ShowDialog(this);
+
+            TaiDanhSachBan();
+
+            if (kq == DialogResult.OK)
+                this.Close();   // thanh toán xong thì đóng form gọi món
         }
     }
 }
