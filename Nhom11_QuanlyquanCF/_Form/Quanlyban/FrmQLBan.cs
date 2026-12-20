@@ -1,10 +1,11 @@
 ﻿
+using Nhom11_QuanlyquanCF._Form.Goimon;
+using Nhom11_QuanlyquanCF.Class;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
-using Nhom11_QuanlyquanCF.Class;
 
 namespace Nhom11_QuanlyquanCF._Form.Quanlyban
 {
@@ -258,17 +259,25 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
 
                 if (kq == DialogResult.Yes)
                 {
-                    CapNhatTrangThai(
+                    if(CapNhatTrangThai(
                         ban.MaBan,
                         "Đang sử dụng"
-                    );
+                    ))
+                        MoformGoimon(ban);
                 }
             }
+        }
+        private void MoformGoimon(ThongTinBan ban)
+        {
+            FrmGoimon frm = new FrmGoimon(ban.MaBan, ban.TenBan);
+            frm.ShowDialog(this);
+
+            TaiDanhSachBan();   // quay lại thì tải lại trạng thái bàn
         }
 
 
         // CAP NHAT TRANG THAI BAN
-        private void CapNhatTrangThai(
+        private bool CapNhatTrangThai(
             int maBan,
             string trangThaiMoi)
         {
@@ -310,6 +319,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
                             );
 
                             TaiDanhSachBan();
+                            return true;
                         }
                         else
                         {
@@ -319,6 +329,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
                                 MessageBoxButtons.OK,
                                 MessageBoxIcon.Warning
                             );
+                            return false;
                         }
                     }
                 }
@@ -331,6 +342,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyban
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
                 );
+                return false;
             }
         }
 
