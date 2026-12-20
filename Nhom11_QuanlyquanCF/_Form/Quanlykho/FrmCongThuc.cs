@@ -266,6 +266,11 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
 
         private void btnThemNL_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(8, PhanQuyen.THEM))
+            {
+                MessageBox.Show("Bạn không có quyền này!");
+                return;
+            }
             if (cboChonDU.SelectedValue == null)
             {
                 MessageBox.Show("Vui lòng chọn đồ uống trước!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -280,6 +285,11 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
 
         private void btnSuadinhluong_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(8, PhanQuyen.SUA))
+            {
+                MessageBox.Show("Bạn không có quyền này!");
+                return;
+            }
             if (dgvCongthuc.CurrentRow == null || dgvCongthuc.CurrentRow.Index < 0)
             {
                 MessageBox.Show("Vui lòng chọn một nguyên liệu trong bảng công thức để sửa định lượng!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -294,6 +304,11 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
 
         private void btnXoaCT_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(8, PhanQuyen.XOA))
+            {
+                MessageBox.Show("Bạn không có quyền này!");
+                return;
+            }
             if (cboChonDU.SelectedValue == null) return;
 
             if (dgvCongthuc.CurrentRow == null || dgvCongthuc.CurrentRow.Index < 0)
@@ -336,6 +351,11 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(8, PhanQuyen.XACNHAN))
+            {
+                MessageBox.Show("Bạn không có quyền này!");
+                return;
+            }
             if (cboChonDU.SelectedValue == null || cboNguyenLieu.SelectedValue == null) return;
 
             if (!double.TryParse(txtĐinhluong.Text, out double dinhLuong) || dinhLuong <= 0)
@@ -387,6 +407,18 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
         {
             XoaTrangONhap();
             TrangThaiMacDinh();
+        }
+        private void ApDungQuyen()
+        {
+            btnLuu.Enabled = PhanQuyen.CoQuyen(8, PhanQuyen.XACNHAN);
+            btnThemNL.Enabled = PhanQuyen.CoQuyen(8, PhanQuyen.THEM);
+            btnXoaCT.Enabled = PhanQuyen.CoQuyen(8, PhanQuyen.XOA);
+            btnSuadinhluong.Enabled = PhanQuyen.CoQuyen(8, PhanQuyen.SUA);
+        }
+
+        private void FrmQLBan_Load(object sender, EventArgs e)
+        {
+            ApDungQuyen();
         }
     }
 }

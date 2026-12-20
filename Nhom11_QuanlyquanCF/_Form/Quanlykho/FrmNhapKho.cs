@@ -1,13 +1,14 @@
-﻿using System;
+﻿using Nhom11_QuanlyquanCF.Class;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Globalization;
 
 namespace Nhom11_QuanlyquanCF._Form.Quanlykho
 {
@@ -199,6 +200,11 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
         }
         private void btnThem_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(9, PhanQuyen.THEM))
+            {
+                MessageBox.Show("Bạn không có quyền này!");
+                return;
+            }
             if (cboNguyenLieu.SelectedValue == null)
             {
                 MessageBox.Show("Chưa có nguyên liệu nào để chọn!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -244,6 +250,11 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
         }
         private void btnCapNhat_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(9, PhanQuyen.SUA))
+            {
+                MessageBox.Show("Bạn không có quyền này!");
+                return;
+            }
             if (dgvChiTietNhap.CurrentRow == null || dgvChiTietNhap.CurrentRow.Index < 0)
             {
                 MessageBox.Show("Vui lòng chọn một dòng trong bảng chi tiết phiếu nhập để cập nhật!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -273,6 +284,11 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
         }
         private void btnXoa_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.CoQuyen(9, PhanQuyen.XOA))
+            {
+                MessageBox.Show("Bạn không có quyền này!");
+                return;
+            }
             if (dgvChiTietNhap.CurrentRow == null || dgvChiTietNhap.CurrentRow.Index < 0)
             {
                 MessageBox.Show("Vui lòng chọn dòng cần xóa khỏi phiếu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -349,6 +365,18 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlykho
             {
                 TaoPhieuMoi();
             }
+        }
+        private void ApDungQuyen()
+        {
+            
+            btnThem.Enabled = PhanQuyen.CoQuyen(9, PhanQuyen.THEM);
+            btnCapNhat.Enabled = PhanQuyen.CoQuyen(9, PhanQuyen.SUA);
+            btnXoa.Enabled = PhanQuyen.CoQuyen(9, PhanQuyen.XOA);
+        }
+
+        private void FrmQLBan_Load(object sender, EventArgs e)
+        {
+            ApDungQuyen();
         }
     }
 }
