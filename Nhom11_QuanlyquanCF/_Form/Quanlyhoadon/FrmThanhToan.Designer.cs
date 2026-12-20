@@ -93,17 +93,19 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.panel.Controls.Add(this.txtSoban);
             this.panel.Controls.Add(this.txtMahoadon);
             this.panel.Controls.Add(this.label1);
-            this.panel.Location = new System.Drawing.Point(174, 48);
+            this.panel.Location = new System.Drawing.Point(116, 31);
+            this.panel.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panel.Name = "panel";
-            this.panel.Size = new System.Drawing.Size(1072, 665);
+            this.panel.Size = new System.Drawing.Size(715, 432);
             this.panel.TabIndex = 4;
             // 
             // btnTinhtongtien
             // 
             this.btnTinhtongtien.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTinhtongtien.Location = new System.Drawing.Point(107, 484);
+            this.btnTinhtongtien.Location = new System.Drawing.Point(71, 315);
+            this.btnTinhtongtien.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnTinhtongtien.Name = "btnTinhtongtien";
-            this.btnTinhtongtien.Size = new System.Drawing.Size(122, 69);
+            this.btnTinhtongtien.Size = new System.Drawing.Size(81, 45);
             this.btnTinhtongtien.TabIndex = 20;
             this.btnTinhtongtien.Text = "Tổng tiền";
             this.btnTinhtongtien.UseVisualStyleBackColor = true;
@@ -111,18 +113,20 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             // 
             // txtTongthanhtoan
             // 
-            this.txtTongthanhtoan.Location = new System.Drawing.Point(778, 101);
+            this.txtTongthanhtoan.Location = new System.Drawing.Point(519, 66);
+            this.txtTongthanhtoan.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtTongthanhtoan.Name = "txtTongthanhtoan";
-            this.txtTongthanhtoan.Size = new System.Drawing.Size(257, 26);
+            this.txtTongthanhtoan.Size = new System.Drawing.Size(173, 20);
             this.txtTongthanhtoan.TabIndex = 19;
             // 
             // label7
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(566, 101);
+            this.label7.Location = new System.Drawing.Point(377, 66);
+            this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(141, 22);
+            this.label7.Size = new System.Drawing.Size(105, 16);
             this.label7.TabIndex = 18;
             this.label7.Text = "Tổng Thanh toán";
             // 
@@ -130,9 +134,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(566, 60);
+            this.label6.Location = new System.Drawing.Point(377, 39);
+            this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(193, 22);
+            this.label6.Size = new System.Drawing.Size(144, 16);
             this.label6.TabIndex = 17;
             this.label6.Text = "Phương thức thanh toán";
             // 
@@ -142,17 +147,19 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.cboPhuongthuc.Items.AddRange(new object[] {
             "Tiền mặt",
             "Chuyển khoản"});
-            this.cboPhuongthuc.Location = new System.Drawing.Point(778, 58);
+            this.cboPhuongthuc.Location = new System.Drawing.Point(519, 38);
+            this.cboPhuongthuc.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cboPhuongthuc.Name = "cboPhuongthuc";
-            this.cboPhuongthuc.Size = new System.Drawing.Size(231, 28);
+            this.cboPhuongthuc.Size = new System.Drawing.Size(155, 21);
             this.cboPhuongthuc.TabIndex = 16;
             // 
             // btnIn
             // 
             this.btnIn.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnIn.Location = new System.Drawing.Point(807, 491);
+            this.btnIn.Location = new System.Drawing.Point(538, 319);
+            this.btnIn.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnIn.Name = "btnIn";
-            this.btnIn.Size = new System.Drawing.Size(123, 62);
+            this.btnIn.Size = new System.Drawing.Size(82, 40);
             this.btnIn.TabIndex = 14;
             this.btnIn.Text = "In hóa đơn";
             this.btnIn.UseVisualStyleBackColor = true;
@@ -161,9 +168,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             // btnLammoi
             // 
             this.btnLammoi.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLammoi.Location = new System.Drawing.Point(605, 484);
+            this.btnLammoi.Location = new System.Drawing.Point(403, 315);
+            this.btnLammoi.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnLammoi.Name = "btnLammoi";
-            this.btnLammoi.Size = new System.Drawing.Size(117, 69);
+            this.btnLammoi.Size = new System.Drawing.Size(78, 45);
             this.btnLammoi.TabIndex = 12;
             this.btnLammoi.Text = "Làm mới";
             this.btnLammoi.UseVisualStyleBackColor = true;
@@ -172,9 +180,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             // btnXacnhan
             // 
             this.btnXacnhan.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnXacnhan.Location = new System.Drawing.Point(350, 484);
+            this.btnXacnhan.Location = new System.Drawing.Point(233, 315);
+            this.btnXacnhan.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnXacnhan.Name = "btnXacnhan";
-            this.btnXacnhan.Size = new System.Drawing.Size(121, 69);
+            this.btnXacnhan.Size = new System.Drawing.Size(81, 45);
             this.btnXacnhan.TabIndex = 11;
             this.btnXacnhan.Text = "Xác nhận thanh toán";
             this.btnXacnhan.UseVisualStyleBackColor = true;
@@ -184,63 +193,70 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             // 
             this.dgvChitietthanhtoan.BackgroundColor = System.Drawing.Color.White;
             this.dgvChitietthanhtoan.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvChitietthanhtoan.Location = new System.Drawing.Point(79, 248);
+            this.dgvChitietthanhtoan.Location = new System.Drawing.Point(53, 161);
+            this.dgvChitietthanhtoan.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dgvChitietthanhtoan.Name = "dgvChitietthanhtoan";
             this.dgvChitietthanhtoan.RowHeadersWidth = 62;
             this.dgvChitietthanhtoan.RowTemplate.Height = 28;
-            this.dgvChitietthanhtoan.Size = new System.Drawing.Size(728, 192);
+            this.dgvChitietthanhtoan.Size = new System.Drawing.Size(485, 125);
             this.dgvChitietthanhtoan.TabIndex = 10;
             // 
             // cboTrangthai
             // 
             this.cboTrangthai.FormattingEnabled = true;
-            this.cboTrangthai.Location = new System.Drawing.Point(242, 183);
+            this.cboTrangthai.Location = new System.Drawing.Point(161, 119);
+            this.cboTrangthai.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cboTrangthai.Name = "cboTrangthai";
-            this.cboTrangthai.Size = new System.Drawing.Size(257, 28);
+            this.cboTrangthai.Size = new System.Drawing.Size(173, 21);
             this.cboTrangthai.TabIndex = 9;
             // 
             // label5
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(36, 183);
+            this.label5.Location = new System.Drawing.Point(24, 119);
+            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(173, 22);
+            this.label5.Size = new System.Drawing.Size(128, 16);
             this.label5.TabIndex = 8;
             this.label5.Text = "Trạng thái thanh toán";
             // 
             // mskNgaylap
             // 
-            this.mskNgaylap.Location = new System.Drawing.Point(242, 145);
+            this.mskNgaylap.Location = new System.Drawing.Point(161, 94);
+            this.mskNgaylap.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.mskNgaylap.Mask = "00/00/0000";
             this.mskNgaylap.Name = "mskNgaylap";
-            this.mskNgaylap.Size = new System.Drawing.Size(257, 26);
+            this.mskNgaylap.Size = new System.Drawing.Size(173, 20);
             this.mskNgaylap.TabIndex = 7;
             // 
             // label4
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(36, 147);
+            this.label4.Location = new System.Drawing.Point(24, 96);
+            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(81, 22);
+            this.label4.Size = new System.Drawing.Size(57, 16);
             this.label4.TabIndex = 6;
             this.label4.Text = "Ngày lập";
             // 
             // txttenthungân
             // 
-            this.txttenthungân.Location = new System.Drawing.Point(242, 110);
+            this.txttenthungân.Location = new System.Drawing.Point(161, 72);
+            this.txttenthungân.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txttenthungân.Name = "txttenthungân";
-            this.txttenthungân.Size = new System.Drawing.Size(257, 26);
+            this.txttenthungân.Size = new System.Drawing.Size(173, 20);
             this.txttenthungân.TabIndex = 5;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(36, 110);
+            this.label3.Location = new System.Drawing.Point(24, 72);
+            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(81, 22);
+            this.label3.Size = new System.Drawing.Size(61, 16);
             this.label3.TabIndex = 4;
             this.label3.Text = "Thu ngân";
             // 
@@ -248,33 +264,37 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(36, 72);
+            this.label2.Location = new System.Drawing.Point(24, 47);
+            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(64, 22);
+            this.label2.Size = new System.Drawing.Size(46, 16);
             this.label2.TabIndex = 3;
             this.label2.Text = "Số bàn";
             // 
             // txtSoban
             // 
-            this.txtSoban.Location = new System.Drawing.Point(242, 72);
+            this.txtSoban.Location = new System.Drawing.Point(161, 47);
+            this.txtSoban.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtSoban.Name = "txtSoban";
-            this.txtSoban.Size = new System.Drawing.Size(257, 26);
+            this.txtSoban.Size = new System.Drawing.Size(173, 20);
             this.txtSoban.TabIndex = 2;
             // 
             // txtMahoadon
             // 
-            this.txtMahoadon.Location = new System.Drawing.Point(242, 35);
+            this.txtMahoadon.Location = new System.Drawing.Point(161, 23);
+            this.txtMahoadon.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtMahoadon.Name = "txtMahoadon";
-            this.txtMahoadon.Size = new System.Drawing.Size(257, 26);
+            this.txtMahoadon.Size = new System.Drawing.Size(173, 20);
             this.txtMahoadon.TabIndex = 1;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(36, 39);
+            this.label1.Location = new System.Drawing.Point(24, 25);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(104, 22);
+            this.label1.Size = new System.Drawing.Size(74, 16);
             this.label1.TabIndex = 0;
             this.label1.Text = "Mã hóa đơn";
             // 
@@ -293,8 +313,9 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.pnlSideBar.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pnlSideBar.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlSideBar.Location = new System.Drawing.Point(0, 0);
+            this.pnlSideBar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pnlSideBar.Name = "pnlSideBar";
-            this.pnlSideBar.Size = new System.Drawing.Size(180, 675);
+            this.pnlSideBar.Size = new System.Drawing.Size(120, 439);
             this.pnlSideBar.TabIndex = 5;
             // 
             // btnchitieu
@@ -303,9 +324,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.btnchitieu.FlatAppearance.BorderSize = 0;
             this.btnchitieu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnchitieu.ForeColor = System.Drawing.Color.White;
-            this.btnchitieu.Location = new System.Drawing.Point(3, 388);
+            this.btnchitieu.Location = new System.Drawing.Point(2, 252);
+            this.btnchitieu.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnchitieu.Name = "btnchitieu";
-            this.btnchitieu.Size = new System.Drawing.Size(180, 48);
+            this.btnchitieu.Size = new System.Drawing.Size(120, 31);
             this.btnchitieu.TabIndex = 8;
             this.btnchitieu.Text = "▤ Thanh Toán";
             this.btnchitieu.UseVisualStyleBackColor = true;
@@ -317,9 +339,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.btnCaidat.FlatAppearance.BorderSize = 0;
             this.btnCaidat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCaidat.ForeColor = System.Drawing.Color.White;
-            this.btnCaidat.Location = new System.Drawing.Point(-12, 486);
+            this.btnCaidat.Location = new System.Drawing.Point(-8, 316);
+            this.btnCaidat.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnCaidat.Name = "btnCaidat";
-            this.btnCaidat.Size = new System.Drawing.Size(180, 48);
+            this.btnCaidat.Size = new System.Drawing.Size(120, 31);
             this.btnCaidat.TabIndex = 7;
             this.btnCaidat.Text = "⚙ Cài đặt";
             this.btnCaidat.UseVisualStyleBackColor = true;
@@ -330,9 +353,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.btnThongke.FlatAppearance.BorderSize = 0;
             this.btnThongke.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnThongke.ForeColor = System.Drawing.Color.White;
-            this.btnThongke.Location = new System.Drawing.Point(-3, 432);
+            this.btnThongke.Location = new System.Drawing.Point(-2, 281);
+            this.btnThongke.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnThongke.Name = "btnThongke";
-            this.btnThongke.Size = new System.Drawing.Size(180, 48);
+            this.btnThongke.Size = new System.Drawing.Size(120, 31);
             this.btnThongke.TabIndex = 6;
             this.btnThongke.Text = "▥ Thống kê\n";
             this.btnThongke.UseVisualStyleBackColor = true;
@@ -343,9 +367,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.btnNhanvien.FlatAppearance.BorderSize = 0;
             this.btnNhanvien.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNhanvien.ForeColor = System.Drawing.Color.White;
-            this.btnNhanvien.Location = new System.Drawing.Point(0, 345);
+            this.btnNhanvien.Location = new System.Drawing.Point(0, 224);
+            this.btnNhanvien.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnNhanvien.Name = "btnNhanvien";
-            this.btnNhanvien.Size = new System.Drawing.Size(180, 48);
+            this.btnNhanvien.Size = new System.Drawing.Size(120, 31);
             this.btnNhanvien.TabIndex = 5;
             this.btnNhanvien.Text = "♙ Nhân viên\n";
             this.btnNhanvien.UseVisualStyleBackColor = true;
@@ -356,9 +381,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.btnHD.FlatAppearance.BorderSize = 0;
             this.btnHD.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnHD.ForeColor = System.Drawing.Color.White;
-            this.btnHD.Location = new System.Drawing.Point(0, 296);
+            this.btnHD.Location = new System.Drawing.Point(0, 192);
+            this.btnHD.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnHD.Name = "btnHD";
-            this.btnHD.Size = new System.Drawing.Size(180, 48);
+            this.btnHD.Size = new System.Drawing.Size(120, 31);
             this.btnHD.TabIndex = 4;
             this.btnHD.Text = "▤ Hóa đơn\n";
             this.btnHD.UseVisualStyleBackColor = true;
@@ -369,9 +395,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.btnThucdon.FlatAppearance.BorderSize = 0;
             this.btnThucdon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnThucdon.ForeColor = System.Drawing.Color.White;
-            this.btnThucdon.Location = new System.Drawing.Point(0, 247);
+            this.btnThucdon.Location = new System.Drawing.Point(0, 161);
+            this.btnThucdon.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnThucdon.Name = "btnThucdon";
-            this.btnThucdon.Size = new System.Drawing.Size(180, 48);
+            this.btnThucdon.Size = new System.Drawing.Size(120, 31);
             this.btnThucdon.TabIndex = 3;
             this.btnThucdon.Text = "☷ Thực đơn";
             this.btnThucdon.UseVisualStyleBackColor = true;
@@ -382,9 +409,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.btnGoimon.FlatAppearance.BorderSize = 0;
             this.btnGoimon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnGoimon.ForeColor = System.Drawing.Color.White;
-            this.btnGoimon.Location = new System.Drawing.Point(-3, 198);
+            this.btnGoimon.Location = new System.Drawing.Point(-2, 129);
+            this.btnGoimon.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnGoimon.Name = "btnGoimon";
-            this.btnGoimon.Size = new System.Drawing.Size(180, 48);
+            this.btnGoimon.Size = new System.Drawing.Size(120, 31);
             this.btnGoimon.TabIndex = 2;
             this.btnGoimon.Text = "☕ Gọi món";
             this.btnGoimon.UseVisualStyleBackColor = true;
@@ -395,9 +423,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.btnQuanlyban.FlatAppearance.BorderSize = 0;
             this.btnQuanlyban.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnQuanlyban.ForeColor = System.Drawing.Color.White;
-            this.btnQuanlyban.Location = new System.Drawing.Point(0, 149);
+            this.btnQuanlyban.Location = new System.Drawing.Point(0, 97);
+            this.btnQuanlyban.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnQuanlyban.Name = "btnQuanlyban";
-            this.btnQuanlyban.Size = new System.Drawing.Size(180, 48);
+            this.btnQuanlyban.Size = new System.Drawing.Size(120, 31);
             this.btnQuanlyban.TabIndex = 1;
             this.btnQuanlyban.Text = "☕ Quản lý bàn";
             this.btnQuanlyban.UseVisualStyleBackColor = true;
@@ -409,9 +438,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.btnTrangchu.FlatAppearance.BorderSize = 0;
             this.btnTrangchu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTrangchu.ForeColor = System.Drawing.Color.White;
-            this.btnTrangchu.Location = new System.Drawing.Point(0, 106);
+            this.btnTrangchu.Location = new System.Drawing.Point(0, 69);
+            this.btnTrangchu.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnTrangchu.Name = "btnTrangchu";
-            this.btnTrangchu.Size = new System.Drawing.Size(180, 48);
+            this.btnTrangchu.Size = new System.Drawing.Size(120, 31);
             this.btnTrangchu.TabIndex = 0;
             this.btnTrangchu.Text = "\t🏠 Trang chủ";
             this.btnTrangchu.UseVisualStyleBackColor = true;
@@ -423,16 +453,18 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.pnlHeader.Controls.Add(this.lblMota);
             this.pnlHeader.Controls.Add(this.lblTieude);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlHeader.Location = new System.Drawing.Point(180, 0);
+            this.pnlHeader.Location = new System.Drawing.Point(120, 0);
+            this.pnlHeader.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(1033, 77);
+            this.pnlHeader.Size = new System.Drawing.Size(689, 50);
             this.pnlHeader.TabIndex = 6;
             // 
             // pctAvatar
             // 
-            this.pctAvatar.Location = new System.Drawing.Point(812, 12);
+            this.pctAvatar.Location = new System.Drawing.Point(541, 8);
+            this.pctAvatar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pctAvatar.Name = "pctAvatar";
-            this.pctAvatar.Size = new System.Drawing.Size(81, 51);
+            this.pctAvatar.Size = new System.Drawing.Size(54, 33);
             this.pctAvatar.TabIndex = 3;
             this.pctAvatar.TabStop = false;
             // 
@@ -440,9 +472,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             // 
             this.lblMota.AutoSize = true;
             this.lblMota.ForeColor = System.Drawing.Color.White;
-            this.lblMota.Location = new System.Drawing.Point(3, 54);
+            this.lblMota.Location = new System.Drawing.Point(2, 35);
+            this.lblMota.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblMota.Name = "lblMota";
-            this.lblMota.Size = new System.Drawing.Size(370, 20);
+            this.lblMota.Size = new System.Drawing.Size(253, 13);
             this.lblMota.TabIndex = 1;
             this.lblMota.Text = "Quản lý danh sách khách hàng thanh toán hóa đơn";
             // 
@@ -451,20 +484,22 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             this.lblTieude.AutoSize = true;
             this.lblTieude.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTieude.ForeColor = System.Drawing.Color.White;
-            this.lblTieude.Location = new System.Drawing.Point(6, 5);
+            this.lblTieude.Location = new System.Drawing.Point(4, 3);
+            this.lblTieude.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTieude.Name = "lblTieude";
-            this.lblTieude.Size = new System.Drawing.Size(423, 48);
+            this.lblTieude.Size = new System.Drawing.Size(285, 32);
             this.lblTieude.TabIndex = 0;
             this.lblTieude.Text = "QUẢN LÝ THANH TOÁN";
             // 
             // FrmThanhToan
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1213, 675);
+            this.ClientSize = new System.Drawing.Size(809, 439);
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.pnlSideBar);
             this.Controls.Add(this.panel);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "FrmThanhToan";
             this.Text = "FrmThanhToan";
             this.panel.ResumeLayout(false);

@@ -19,6 +19,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
         public FrmThanhToan()
         {
             InitializeComponent();
+            pnlSideBar.Controls.Clear();
         }
         private string maHoaDonDaTinh = "";
         private void btnTinhtongtien_Click(object sender, EventArgs e)
