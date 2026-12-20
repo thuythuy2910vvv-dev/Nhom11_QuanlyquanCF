@@ -714,5 +714,17 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
         {
             ApDungQuyen();
         }
+        private int maBan;
+        private string tenBan;
+
+        public FrmGoimon(int maBan, string tenBan)
+        {
+            InitializeComponent();
+            this.maBan = maBan;
+            this.tenBan = tenBan;
+            this.Text = "Gọi món - " + tenBan;
+
+            cboBan.SelectedValue= maBan;
+        }
     }
 }
