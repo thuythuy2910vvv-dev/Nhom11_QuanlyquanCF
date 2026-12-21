@@ -301,6 +301,7 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
             this.btnTamtinh.TabIndex = 3;
             this.btnTamtinh.Text = "In tạm tính";
             this.btnTamtinh.UseVisualStyleBackColor = true;
+            this.btnTamtinh.Click += new System.EventHandler(this.btnTamtinh_Click);
             // 
             // btnGuibep
             // 

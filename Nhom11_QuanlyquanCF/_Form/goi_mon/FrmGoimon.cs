@@ -6,6 +6,8 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Drawing.Printing;
+using System.Globalization;
 using System.Windows.Forms;
 
 namespace Nhom11_QuanlyquanCF._Form.Goimon
@@ -70,6 +72,7 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
 
         private Dictionary<int, GioHangItem> gioHang =
             new Dictionary<int, GioHangItem>();
+        private List<GioHangItem> daGui = new List<GioHangItem>();
 
         private string nhomDangChon = "";
 
@@ -86,9 +89,22 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
             InitializeComponent();
 
             TaoCotGioHang();
-
+            btnGuibep.Click -= btnGuibep_Click;
             btnGuibep.Click += btnGuibep_Click;
+
+            btnThanhtoan.Click -= btnThanhtoan_Click;
+            btnThanhtoan.Click += btnThanhtoan_Click;
+
+            btnTamtinh.Click -= btnTamtinh_Click;
+            btnTamtinh.Click += btnTamtinh_Click;
+
             dgvGioHang.CellContentClick += dgvGioHang_CellContentClick;
+
+            cboBan.SelectedIndexChanged += (s, e) =>
+            {
+                gioHang.Clear();
+                TaiMonDaGui();
+            };
 
             this.Load += FrmGoimon_Load;
         }
@@ -173,6 +189,48 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
                     }
                 }
             }
+        }
+
+        // =========================
+        // TẢI MÓN ĐÃ GỬI BẾP
+        // =========================
+
+        private void TaiMonDaGui()
+        {
+            daGui.Clear();
+
+            BanItem ban = cboBan.SelectedItem as BanItem;
+
+            if (ban != null)
+            {
+                using (SqlConnection conn = TaoKetNoi())
+                using (SqlCommand cmd = new SqlCommand(@"
+                    SELECT c.MaDoUong, c.TenDoUong, c.DonGia, c.SoLuong
+                    FROM HoaDon h
+                    JOIN ChiTietHoaDon c ON c.MaHoaDon = h.MaHoaDon
+                    WHERE h.MaBan = @MaBan
+                      AND h.TrangThai = N'ChuaThanhToan'
+                      AND c.TrangThaiCheBien <> N'DaHuy'
+                    ORDER BY c.TenDoUong", conn))
+                {
+                    cmd.Parameters.AddWithValue("@MaBan", ban.MaBan);
+
+                    using (SqlDataReader rd = cmd.ExecuteReader())
+                    {
+                        while (rd.Read())
+                        {
+                            GioHangItem item = new GioHangItem();
+                            item.MaDoUong = Convert.ToInt32(rd["MaDoUong"]);
+                            item.TenDoUong = rd["TenDoUong"].ToString();
+                            item.DonGia = Convert.ToDecimal(rd["DonGia"]);
+                            item.SoLuong = Convert.ToInt32(rd["SoLuong"]);
+                            daGui.Add(item);
+                        }
+                    }
+                }
+            }
+
+            CapNhatGioHang();
         }
 
         // =========================
@@ -438,6 +496,22 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
 
             decimal tongTien = 0;
 
+            foreach (GioHangItem item in daGui)
+            {
+                int index = dgvGioHang.Rows.Add(
+                    item.TenDoUong + " (đã gửi bếp)",
+                    item.DonGia.ToString("N0"),
+                    item.SoLuong);
+
+                foreach (string cot in new string[] { "Giam", "Tang", "Xoa" })
+                    dgvGioHang.Rows[index].Cells[cot] = new DataGridViewTextBoxCell();
+
+                dgvGioHang.Rows[index].DefaultCellStyle.BackColor = Color.FromArgb(240, 235, 228);
+                dgvGioHang.Rows[index].DefaultCellStyle.ForeColor = Color.Gray;
+
+                tongTien += item.ThanhTien;
+            }
+
             foreach (GioHangItem item in gioHang.Values)
             {
                 int index = dgvGioHang.Rows.Add(
@@ -522,7 +596,7 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
 
         private void btnGuibep_Click(object sender, EventArgs e)
         {
-      
+
             if (!PhanQuyen.CoQuyen(13, PhanQuyen.XACNHAN))
             {
                 MessageBox.Show("Bạn không có quyền gửi bếp!");
@@ -543,120 +617,36 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
                 return;
             }
 
-            DialogResult kq = MessageBox.Show(
-                "Gửi bếp " + gioHang.Count + " món cho " + ban.TenBan +
-                "?\nTổng tiền món mới: " + TinhTongTien().ToString("N0") + " đ",
-                "Xác nhận gửi bếp",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+            List<MonGoi> ds = new List<MonGoi>();
+            foreach (GioHangItem item in gioHang.Values)
+            {
+                MonGoi m = new MonGoi();
+                m.MaDoUong = item.MaDoUong;
+                m.SoLuong = item.SoLuong;
+                ds.Add(m);
+            }
 
-            if (kq != DialogResult.Yes)
+            int maNV = 1;   // TẠM: thay bằng mã nhân viên đang đăng nhập
+            string loi = NghiepVu.GuiBep(ban.MaBan, maNV, ds);
+
+            if (loi != null)
+            {
+                MessageBox.Show(loi, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
-
-            try
-            {
-                int maPhieu = LuuGioHangVaoPhieu(ban);
-
-                MessageBox.Show(
-                    "Gửi bếp thành công!\nMã phiếu: " + maPhieu,
-                    "Thông báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-
-                gioHang.Clear();
-                CapNhatGioHang();
-                TaiDanhSachBan();
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    "Không thể gửi bếp!\n" + ex.Message,
-                    "Lỗi",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-            }
+
+            MessageBox.Show("Gửi bếp thành công!", "Thông báo",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            gioHang.Clear();
+            TaiDanhSachBan();
+            TaiMonDaGui();
         }
 
-        // Lưu giỏ hàng vào phiếu + chuyển bàn sang "Đang sử dụng" (1 transaction)
-        private int LuuGioHangVaoPhieu(BanItem ban)
-        {
-            using (SqlConnection conn = TaoKetNoi())
-            using (SqlTransaction tran = conn.BeginTransaction())
-            {
-                try
-                {
-                    int maPhieu;
 
-                    using (SqlCommand cmd = new SqlCommand(@"
-                        SELECT TOP 1 MaPhieu
-                        FROM PhieuGoiMon
-                        WHERE MaBan = @MaBan AND TrangThai = N'Chưa thanh toán'
-                        ORDER BY MaPhieu DESC", conn, tran))
-                    {
-                        cmd.Parameters.AddWithValue("@MaBan", ban.MaBan);
-                        object kq = cmd.ExecuteScalar();
 
-                        if (kq == null || kq == DBNull.Value)
-                        {
-                            using (SqlCommand cmdTao = new SqlCommand(@"
-                                INSERT INTO PhieuGoiMon (MaBan, NgayGoi, TongTien, TrangThai)
-                                OUTPUT INSERTED.MaPhieu
-                                VALUES (@MaBan, GETDATE(), 0, N'Chưa thanh toán')", conn, tran))
-                            {
-                                cmdTao.Parameters.AddWithValue("@MaBan", ban.MaBan);
-                                maPhieu = Convert.ToInt32(cmdTao.ExecuteScalar());
-                            }
-                        }
-                        else
-                        {
-                            maPhieu = Convert.ToInt32(kq);
-                        }
-                    }
 
-                    foreach (GioHangItem item in gioHang.Values)
-                    {
-                        using (SqlCommand cmd = new SqlCommand(@"
-                            INSERT INTO ChiTietMon (MaPhieu, MaDoUong, SoLuong, DonGia, ThanhTien)
-                            VALUES (@MaPhieu, @MaDoUong, @SoLuong, @DonGia, @ThanhTien)", conn, tran))
-                        {
-                            cmd.Parameters.AddWithValue("@MaPhieu", maPhieu);
-                            cmd.Parameters.AddWithValue("@MaDoUong", item.MaDoUong);
-                            cmd.Parameters.AddWithValue("@SoLuong", item.SoLuong);
-                            cmd.Parameters.AddWithValue("@DonGia", item.DonGia);
-                            cmd.Parameters.AddWithValue("@ThanhTien", item.ThanhTien);
-                            cmd.ExecuteNonQuery();
-                        }
-                    }
-
-                    using (SqlCommand cmd = new SqlCommand(@"
-                        UPDATE PhieuGoiMon SET TongTien = TongTien + @TongTien
-                        WHERE MaPhieu = @MaPhieu", conn, tran))
-                    {
-                        cmd.Parameters.AddWithValue("@TongTien", TinhTongTien());
-                        cmd.Parameters.AddWithValue("@MaPhieu", maPhieu);
-                        cmd.ExecuteNonQuery();
-                    }
-
-                    using (SqlCommand cmd = new SqlCommand(
-                        "UPDATE Ban SET TrangThai = N'Đang sử dụng' WHERE MaBan = @MaBan", conn, tran))
-                    {
-                        cmd.Parameters.AddWithValue("@MaBan", ban.MaBan);
-                        cmd.ExecuteNonQuery();
-                    }
-
-                    tran.Commit();
-                    return maPhieu;
-                }
-                catch
-                {
-                    tran.Rollback();
-                    throw;
-                }
-            }
-        }
-        
-
-        
         private void ApDungQuyen()
         {
             btnGuibep.Enabled = PhanQuyen.CoQuyen(13, PhanQuyen.XACNHAN);
@@ -733,9 +723,128 @@ namespace Nhom11_QuanlyquanCF._Form.Goimon
             DialogResult kq = frm.ShowDialog(this);
 
             TaiDanhSachBan();
+            if (NghiepVu.LayHoaDonMo(ban.MaBan) == null)
+                this.Close();
+        }
 
-            if (kq == DialogResult.OK)
-                this.Close();   // thanh toán xong thì đóng form gọi món
+        private void btnTamtinh_Click(object sender, EventArgs e)
+        {
+            BanItem ban = cboBan.SelectedItem as BanItem;
+
+            if (ban == null)
+            {
+                MessageBox.Show("Vui lòng chọn bàn!");
+                return;
+            }
+
+            if (daGui.Count == 0 && gioHang.Count == 0)
+            {
+                MessageBox.Show("Bàn này chưa có món nào để in tạm tính!");
+                return;
+            }
+
+            CultureInfo vi = new CultureInfo("vi-VN");
+            List<string> noiDung = new List<string>();
+
+            noiDung.Add("QUÁN CÀ PHÊ - NHÓM 11");
+            noiDung.Add("PHIẾU TẠM TÍNH");
+            noiDung.Add("----------------------------------------");
+            noiDung.Add("Bàn: " + ban.TenBan);
+            noiDung.Add("Giờ in: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm"));
+            noiDung.Add("----------------------------------------");
+
+            decimal tong = 0;
+
+            foreach (GioHangItem item in daGui)
+            {
+                noiDung.Add(item.TenDoUong);
+                noiDung.Add("    " + item.SoLuong + " x " + item.DonGia.ToString("N0", vi)
+                    + " = " + item.ThanhTien.ToString("N0", vi) + " VNĐ");
+                tong += item.ThanhTien;
+            }
+
+            foreach (GioHangItem item in gioHang.Values)
+            {
+                noiDung.Add(item.TenDoUong);
+                noiDung.Add("    " + item.SoLuong + " x " + item.DonGia.ToString("N0", vi)
+                    + " = " + item.ThanhTien.ToString("N0", vi) + " VNĐ");
+                tong += item.ThanhTien;
+            }
+
+            noiDung.Add("----------------------------------------");
+            noiDung.Add("TẠM TÍNH: " + tong.ToString("N0", vi) + " VNĐ");
+            noiDung.Add("(Chưa phải hóa đơn thanh toán)");
+            noiDung.Add("Cảm ơn quý khách!");
+
+            InPhieu(noiDung, "TamTinh_" + ban.TenBan);
+        }
+
+        // In danh sách dòng chữ ra giấy (có xem trước)
+        private void InPhieu(List<string> noiDung, string tenTaiLieu)
+        {
+            try
+            {
+                int dongHienTai = 0;
+
+                using (PrintDocument pd = new PrintDocument())
+                using (Font fontChu = new Font("Arial", 12))
+                using (Font fontDam = new Font("Arial", 14, FontStyle.Bold))
+                using (PrintPreviewDialog preview = new PrintPreviewDialog())
+                {
+                    if (!pd.PrinterSettings.IsValid)
+                    {
+                        MessageBox.Show("Không tìm thấy máy in hợp lệ!");
+                        return;
+                    }
+
+                    pd.DocumentName = tenTaiLieu;
+                    pd.DefaultPageSettings.Margins = new Margins(50, 50, 50, 50);
+
+                    pd.BeginPrint += (s, ev) => { dongHienTai = 0; };
+
+                    pd.PrintPage += (s, ev) =>
+                    {
+                        float x = ev.MarginBounds.Left;
+                        float y = ev.MarginBounds.Top;
+                        float rong = ev.MarginBounds.Width;
+
+                        while (dongHienTai < noiDung.Count)
+                        {
+                            string dong = noiDung[dongHienTai];
+                            Font font = fontChu;
+
+                            if (dongHienTai < 2 || dong.StartsWith("TẠM TÍNH"))
+                                font = fontDam;
+
+                            float cao = ev.Graphics.MeasureString(dong, font, (int)rong).Height + 8;
+
+                            if (y + cao > ev.MarginBounds.Bottom)
+                            {
+                                ev.HasMorePages = true;
+                                return;
+                            }
+
+                            ev.Graphics.DrawString(dong, font, Brushes.Black,
+                                new RectangleF(x, y, rong, cao));
+                            y += cao;
+                            dongHienTai++;
+                        }
+
+                        ev.HasMorePages = false;
+                    };
+
+                    preview.Document = pd;
+                    preview.Width = 1000;
+                    preview.Height = 750;
+                    preview.StartPosition = FormStartPosition.CenterScreen;
+                    preview.ShowDialog();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi in: " + ex.Message, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
-}
+ }

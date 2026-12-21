@@ -21,6 +21,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             InitializeComponent();
         }
         private string maHoaDonDaTinh = "";
+        private bool tuDong = false;
         private void btnTinhtongtien_Click(object sender, EventArgs e)
         {
             maHoaDonDaTinh = "";
@@ -190,9 +191,9 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                     else
                     {
                         maHoaDonDaTinh = maHoaDon;
-
-                        MessageBox.Show("Tính tổng tiền thành công!\n" +"Tổng thanh toán: " +
-                        txtTongthanhtoan.Text + " VNĐ");
+                        if(!tuDong)
+                            MessageBox.Show("Tính tổng tiền thành công!\n" +"Tổng thanh toán: " +
+                            txtTongthanhtoan.Text + " VNĐ");
                     }
                 }
             }
@@ -389,7 +390,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
-                        cmd.Parameters.AddWithValue("@MaThanhToan","TT" + Guid.NewGuid().ToString("N"));
+                        cmd.Parameters.AddWithValue("@MaThanhToan", "TT" + Guid.NewGuid().ToString("N"));
                         cmd.Parameters.AddWithValue("@MaHoaDon", maHoaDon);
                         cmd.Parameters.AddWithValue("@PhuongThuc", phuongThuc);
                         SqlParameter p = cmd.Parameters.Add("@TongTien", SqlDbType.Decimal);
@@ -405,14 +406,21 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
                 maHoaDonDaTinh = "";
 
-                MessageBox.Show("Thanh toán thành công!" +"\nMã hóa đơn: " + maHoaDon +
-                    "\nTổng tiền: " +tongTien.ToString("N0", vi) + " VNĐ","Thông báo",
-                    MessageBoxButtons.OK,MessageBoxIcon.Information);
+                MessageBox.Show("Thanh toán thành công!" + "\nMã hóa đơn: " + maHoaDon +
+                    "\nTổng tiền: " + tongTien.ToString("N0", vi) + " VNĐ", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                btnIn_Click(null, EventArgs.Empty);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi thanh toán: " + ex.Message,"Thông báo",
-                    MessageBoxButtons.OK,MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi thanh toán: " + ex.Message, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            if (!string.IsNullOrEmpty(maHoaDonTuGoiMon))
+            {
+                this.DialogResult = DialogResult.OK;
+                this.Close();
             }
         }
         private void btnLammoi_Click(object sender, EventArgs e)
@@ -525,10 +533,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
                 DataRow hd = dt.Rows[0];
 
-                decimal tongTienHang =Convert.ToDecimal(hd["TongTienHang"]);
-                decimal giamGia =Convert.ToDecimal(hd["GiamGia"]);
-                decimal tongThanhToan =Convert.ToDecimal(hd["TongThanhToan"]);
-                decimal soTien =Convert.ToDecimal(hd["SoTien"]);
+                decimal tongTienHang = Convert.ToDecimal(hd["TongTienHang"]);
+                decimal giamGia = Convert.ToDecimal(hd["GiamGia"]);
+                decimal tongThanhToan = Convert.ToDecimal(hd["TongThanhToan"]);
+                decimal soTien = Convert.ToDecimal(hd["SoTien"]);
 
                 // Kiểm tra số tiền thanh toán
                 if (soTien != tongThanhToan)
@@ -608,57 +616,57 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                 using (Font fontDam = new Font("Arial", 14, FontStyle.Bold))
                 using (PrintPreviewDialog preview = new PrintPreviewDialog())
                 {
-                // Kiểm tra máy in
-                if (!pd.PrinterSettings.IsValid)
-                {
-                      MessageBox.Show("Không tìm thấy máy in hợp lệ!");
-                      return;
-                }
-                pd.DocumentName = "HoaDon_" + maHoaDon;
+                    // Kiểm tra máy in
+                    if (!pd.PrinterSettings.IsValid)
+                    {
+                        MessageBox.Show("Không tìm thấy máy in hợp lệ!");
+                        return;
+                    }
+                    pd.DocumentName = "HoaDon_" + maHoaDon;
 
-                pd.DefaultPageSettings.Margins = new Margins(50, 50, 50, 50);
+                    pd.DefaultPageSettings.Margins = new Margins(50, 50, 50, 50);
 
-                // Đặt lại vị trí khi bắt đầu in
-                pd.BeginPrint += (s, ev) =>
-                {
-                    dongHienTai = 0;
-                };
-        // Vẽ nội dung lên trang giấy
-        pd.PrintPage += (s, ev) =>
-        {
-            float x = ev.MarginBounds.Left;
-            float y = ev.MarginBounds.Top;
-            float rong = ev.MarginBounds.Width;
+                    // Đặt lại vị trí khi bắt đầu in
+                    pd.BeginPrint += (s, ev) =>
+                    {
+                        dongHienTai = 0;
+                    };
+                    // Vẽ nội dung lên trang giấy
+                    pd.PrintPage += (s, ev) =>
+                    {
+                        float x = ev.MarginBounds.Left;
+                        float y = ev.MarginBounds.Top;
+                        float rong = ev.MarginBounds.Width;
 
-        while (dongHienTai < noiDung.Count)
-            {
-                string dong = noiDung[dongHienTai];
-                Font font = fontChu;
-
-                // In đậm tiêu đề và tổng thanh toán
-                if (dongHienTai < 2 ||dong.StartsWith("TỔNG THANH TOÁN"))
-                {
-                    font = fontDam;
-                }
-                    float cao = ev.Graphics.MeasureString(dong, font, (int)rong).Height + 8;
-
-                // Chuyển trang nếu không đủ chỗ
-                if (y + cao > ev.MarginBounds.Bottom)
-                {
-                    if (y == ev.MarginBounds.Top)
+                        while (dongHienTai < noiDung.Count)
                         {
-                             throw new Exception("Khổ giấy không đủ để in!");
-                        }
-                            ev.HasMorePages = true;
+                            string dong = noiDung[dongHienTai];
+                            Font font = fontChu;
+
+                            // In đậm tiêu đề và tổng thanh toán
+                            if (dongHienTai < 2 || dong.StartsWith("TỔNG THANH TOÁN"))
+                            {
+                                font = fontDam;
+                            }
+                            float cao = ev.Graphics.MeasureString(dong, font, (int)rong).Height + 8;
+
+                            // Chuyển trang nếu không đủ chỗ
+                            if (y + cao > ev.MarginBounds.Bottom)
+                            {
+                                if (y == ev.MarginBounds.Top)
+                                {
+                                    throw new Exception("Khổ giấy không đủ để in!");
+                                }
+                                ev.HasMorePages = true;
                                 return;
-                }
-                            ev.Graphics.DrawString( dong,font,Brushes.Black,
-                            new RectangleF(x, y, rong, cao));
+                            }
+                            ev.Graphics.DrawString(dong, font, Brushes.Black,
+                new RectangleF(x, y, rong, cao));
                             y += cao;
                             dongHienTai++;
-            }
+                        }
                         ev.HasMorePages = false;
-        };
+                    };
 
                     // Hiển thị bản xem trước
                     preview.Document = pd;
@@ -682,11 +690,10 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
                     MessageBoxIcon.Error);
             }
         }
+        
         private void ApDungQuyen()
         {
-            btnTinhtongtien.Enabled = PhanQuyen.CoQuyen(5, PhanQuyen.XEM);
             btnXacnhan.Enabled = PhanQuyen.CoQuyen(5, PhanQuyen.SUA);
-            btnIn.Enabled = PhanQuyen.CoQuyen(5, PhanQuyen.XACNHAN);
         }
 
         private void FrmQLBan_Load(object sender, EventArgs e)
@@ -694,11 +701,38 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
             ApDungQuyen();
         }
 
-        private string maHoaDon;
+        private string maHoaDonTuGoiMon;
 
+        // Mở từ form gọi món: tự điền mã hóa đơn rồi tính tổng tiền luôn
         public FrmThanhToan(string maHoaDon) : this()
         {
-            this.maHoaDon = maHoaDon;
+            maHoaDonTuGoiMon = maHoaDon;
+            this.Load += (s, e) => TuDongTinhTien();
+        }
+
+        private void TuDongTinhTien()
+        {
+            if (string.IsNullOrEmpty(maHoaDonTuGoiMon))
+                return;
+
+            if (cboPhuongthuc.Items.Count == 0)
+            {
+                cboPhuongthuc.Items.Add("Tiền mặt");
+                cboPhuongthuc.Items.Add("Chuyển khoản");
+            }
+            cboPhuongthuc.Text = "Tiền mặt";
+
+            txtMahoadon.Text = maHoaDonTuGoiMon;
+
+            tuDong = true;
+            try
+            {
+                btnTinhtongtien_Click(null, EventArgs.Empty);
+            }
+            finally
+            {
+                tuDong = false;
+            }
         }
     }
 }
