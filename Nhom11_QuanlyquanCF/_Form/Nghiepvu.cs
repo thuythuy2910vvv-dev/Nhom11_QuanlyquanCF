@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Windows.Forms;
 
 namespace Nhom11_QuanlyquanCF.Class
 {
@@ -284,6 +285,29 @@ namespace Nhom11_QuanlyquanCF.Class
                 UPDATE ChiTietHoaDon SET TrangThaiCheBien = N'DaCheBien'
                 WHERE MaHoaDon = @HD AND TrangThaiCheBien = N'ChoCheBien'",
                 new SqlParameter("@HD", maHoaDon));
+        }
+
+        // Bàn không còn món nào (đã hủy hết) thì hủy hóa đơn rỗng và trả bàn về Trống
+        public static void DonBanNeuHetMon(int maBan)
+        {
+            ChayGiaoDich((conn, tran) =>
+            {
+                Chay(conn, tran, @"
+                    UPDATE h SET h.TrangThai = N'DaHuy'
+                    FROM HoaDon h
+                    WHERE h.MaBan = @Ban AND h.TrangThai = N'ChuaThanhToan'
+                      AND NOT EXISTS (SELECT 1 FROM ChiTietHoaDon c
+                                      WHERE c.MaHoaDon = h.MaHoaDon
+                                        AND c.TrangThaiCheBien <> N'DaHuy')",
+                    new SqlParameter("@Ban", maBan));
+
+                Chay(conn, tran, @"
+                    UPDATE Ban SET TrangThai = N'Trống'
+                    WHERE MaBan = @Ban
+                      AND NOT EXISTS (SELECT 1 FROM HoaDon
+                                      WHERE MaBan = @Ban AND TrangThai = N'ChuaThanhToan')",
+                    new SqlParameter("@Ban", maBan));
+            });
         }
 
         // ===== 3. HỦY MÓN =====

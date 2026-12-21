@@ -491,7 +491,7 @@ namespace Nhom11_QuanlyquanCF._Form.Quanlyhoadon
 
                 INNER JOIN dbo.ChiTietHoaDon ct
                     ON hd.MaHoaDon = ct.MaHoaDon
-
+                   AND ct.TrangThaiCheBien <> N'DaHuy'
                 CROSS APPLY
                 (
                     SELECT TOP 1
