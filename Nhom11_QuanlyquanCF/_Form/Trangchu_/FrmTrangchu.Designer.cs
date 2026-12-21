@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.pnlSideBar = new System.Windows.Forms.Panel();
+            this.btnQuanlyCT = new System.Windows.Forms.Button();
             this.btnDangxuat = new System.Windows.Forms.Button();
             this.btnQuanlynguyenlieu = new System.Windows.Forms.Button();
             this.btnQuanlytaikhoan = new System.Windows.Forms.Button();
@@ -48,8 +49,6 @@
             this.pnlText = new System.Windows.Forms.Panel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.btnThanhtoan = new System.Windows.Forms.Button();
-            this.btnQuanlyCT = new System.Windows.Forms.Button();
             this.pnlSideBar.SuspendLayout();
             this.pnlHeader.SuspendLayout();
             this.pnlTrangchu.SuspendLayout();
@@ -61,7 +60,6 @@
             // 
             this.pnlSideBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(118)))), ((int)(((byte)(94)))));
             this.pnlSideBar.Controls.Add(this.btnQuanlyCT);
-            this.pnlSideBar.Controls.Add(this.btnThanhtoan);
             this.pnlSideBar.Controls.Add(this.btnDangxuat);
             this.pnlSideBar.Controls.Add(this.btnQuanlynguyenlieu);
             this.pnlSideBar.Controls.Add(this.btnQuanlytaikhoan);
@@ -81,6 +79,22 @@
             this.pnlSideBar.Padding = new System.Windows.Forms.Padding(8, 12, 8, 8);
             this.pnlSideBar.Size = new System.Drawing.Size(142, 544);
             this.pnlSideBar.TabIndex = 5;
+            // 
+            // btnQuanlyCT
+            // 
+            this.btnQuanlyCT.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnQuanlyCT.FlatAppearance.BorderSize = 0;
+            this.btnQuanlyCT.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnQuanlyCT.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnQuanlyCT.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
+            this.btnQuanlyCT.Location = new System.Drawing.Point(8, 364);
+            this.btnQuanlyCT.Name = "btnQuanlyCT";
+            this.btnQuanlyCT.Size = new System.Drawing.Size(128, 35);
+            this.btnQuanlyCT.TabIndex = 19;
+            this.btnQuanlyCT.Text = "Quản lý công thức";
+            this.btnQuanlyCT.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnQuanlyCT.UseVisualStyleBackColor = true;
+            this.btnQuanlyCT.Click += new System.EventHandler(this.btnQuanlyCT_Click);
             // 
             // btnDangxuat
             // 
@@ -338,38 +352,6 @@
             this.label1.TabIndex = 1;
             this.label1.Text = "QUẢN LÝ QUÁN CÀ PHÊ MÂY COFFEE";
             // 
-            // btnThanhtoan
-            // 
-            this.btnThanhtoan.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnThanhtoan.FlatAppearance.BorderSize = 0;
-            this.btnThanhtoan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnThanhtoan.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnThanhtoan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
-            this.btnThanhtoan.Location = new System.Drawing.Point(8, 477);
-            this.btnThanhtoan.Name = "btnThanhtoan";
-            this.btnThanhtoan.Size = new System.Drawing.Size(128, 35);
-            this.btnThanhtoan.TabIndex = 18;
-            this.btnThanhtoan.Text = "Quản lý thanh toán";
-            this.btnThanhtoan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnThanhtoan.UseVisualStyleBackColor = true;
-            this.btnThanhtoan.Click += new System.EventHandler(this.btnThanhtoan_Click);
-            // 
-            // btnQuanlyCT
-            // 
-            this.btnQuanlyCT.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnQuanlyCT.FlatAppearance.BorderSize = 0;
-            this.btnQuanlyCT.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnQuanlyCT.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnQuanlyCT.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(249)))), ((int)(((byte)(238)))));
-            this.btnQuanlyCT.Location = new System.Drawing.Point(8, 364);
-            this.btnQuanlyCT.Name = "btnQuanlyCT";
-            this.btnQuanlyCT.Size = new System.Drawing.Size(128, 35);
-            this.btnQuanlyCT.TabIndex = 19;
-            this.btnQuanlyCT.Text = "Quản lý công thức";
-            this.btnQuanlyCT.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnQuanlyCT.UseVisualStyleBackColor = true;
-            this.btnQuanlyCT.Click += new System.EventHandler(this.btnQuanlyCT_Click);
-            // 
             // FrmTrangchu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -415,7 +397,6 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Panel pnlText;
-        private System.Windows.Forms.Button btnThanhtoan;
         private System.Windows.Forms.Button btnQuanlyCT;
     }
 }
